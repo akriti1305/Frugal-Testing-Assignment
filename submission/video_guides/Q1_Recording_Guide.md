@@ -14,10 +14,10 @@
 
 1. Open VS Code / Antigravity with `Frugal-Testing-Assignment` workspace.
 2. Open two split terminal panes:
-   - **Terminal 1 (Server):**
-     ```bash
-     .venv\Scripts\activate
-     python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+   - **Terminal 1 (Backend Sandbox Server):**
+     ```powershell
+     cd "D:\Frugal Testing\Frugal-Testing-Assignment"
+     .\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir Q1-UI-Automation --host 127.0.0.1 --port 8000
      ```
    - **Terminal 2 (Test Execution):**
      ```bash

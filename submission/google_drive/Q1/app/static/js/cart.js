@@ -165,7 +165,7 @@
       .map(
         item => `
       <div class="cart-item-card" data-testid="cart-item-${item.item_id}" data-item-id="${item.item_id}">
-        <img src="${item.image}" alt="${item.name}" class="cart-item-thumb" />
+        <img src="${item.image}" alt="${item.name}" class="cart-item-thumb" onerror="if (!this.dataset.fallbackTried) { this.dataset.fallbackTried = '1'; this.src = '/static/assets/products/' + '${item.product_id}' + '.jpg'; } else if (this.dataset.fallbackTried === '1') { this.dataset.fallbackTried = '2'; this.src = '/static/assets/' + '${item.product_id}' + '.svg'; }" />
         <div class="cart-item-details">
           <div class="cart-item-header">
             <h4 class="cart-item-title">${item.name}</h4>

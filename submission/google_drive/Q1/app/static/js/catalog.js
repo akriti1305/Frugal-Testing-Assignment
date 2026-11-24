@@ -64,9 +64,10 @@
         ${product.tag ? `<span class="badge-tag">${product.tag}</span>` : ''}
         <img
           src="${product.image}"
-          alt="${product.name}"
+          alt="${product.name} - ${product.category}"
           class="product-image"
           loading="lazy"
+          onerror="if (!this.dataset.fallbackTried) { this.dataset.fallbackTried = '1'; this.src = '/static/assets/products/' + '${product.id}' + '.jpg'; } else if (this.dataset.fallbackTried === '1') { this.dataset.fallbackTried = '2'; this.src = '/static/assets/' + '${product.id}' + '.svg'; }"
         />
       </div>
       <div class="card-content">

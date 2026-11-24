@@ -252,10 +252,11 @@ All evidence is preserved in both `Q1-UI-Automation/evidence/` and the root `evi
 ## 8. How to Reproduce & Run Tests
 
 ```powershell
-# From workspace root with activated .venv:
-.\.venv\Scripts\Activate.ps1
+# 1. Launch the local FrugalMart sandbox from repository root:
+cd "D:\Frugal Testing\Frugal-Testing-Assignment"
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir Q1-UI-Automation --host 127.0.0.1 --port 8000
 
-# 1. Run the entire Q1 test suite (all 12 tests):
+# 2. Run the entire Q1 test suite (all 12 tests):
 pytest Q1-UI-Automation/tests -v -s
 
 # 2. Run the Cart Mutator and Fault Injection suite:

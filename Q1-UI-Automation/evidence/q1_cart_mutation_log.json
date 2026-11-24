@@ -17,7 +17,7 @@
               "price": 2499,
               "quantity": 2,
               "total": 4998,
-              "image": "/static/assets/prod-101.svg"
+              "image": "/static/assets/products/prod-101.webp"
             }
           ],
           "subtotal": 4998,
@@ -36,7 +36,7 @@
               "price": 2499,
               "quantity": 2.5,
               "total": 4998,
-              "image": "/static/assets/prod-101.svg"
+              "image": "/static/assets/products/prod-101.webp"
             }
           ],
           "subtotal": 4998,
@@ -65,7 +65,7 @@
               "price": 2499,
               "quantity": 2,
               "total": 4998,
-              "image": "/static/assets/prod-101.svg"
+              "image": "/static/assets/products/prod-101.webp"
             }
           ],
           "subtotal": 4998,
@@ -84,7 +84,7 @@
               "price": 2499,
               "quantity": 2,
               "total": 99999,
-              "image": "/static/assets/prod-101.svg"
+              "image": "/static/assets/products/prod-101.webp"
             }
           ],
           "subtotal": 99999,
@@ -107,8 +107,8 @@
     },
     {
       "test_case": "complete_sequential_q1_e2e_workflow",
-      "latency_ms": 4128,
-      "reaction_delta_ms": 39.19999999925494,
+      "latency_ms": 3789,
+      "reaction_delta_ms": 57.70000000298023,
       "circuit_breaker_transitions": [
         "CLOSED",
         "OPEN",
