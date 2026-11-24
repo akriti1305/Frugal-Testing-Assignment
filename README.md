@@ -27,12 +27,17 @@ Frugal-Testing-Assignment/
 ├── requirements.txt              # Verified dependency manifest
 ├── README.md                     # Project architecture, environment, and setup guide
 │
-├── Q1-UI-Automation/             # [Sandbox Built & Verified — Full Automation Pending]
+├── Q1-UI-Automation/             # [Latency, Async State Polling & Circuit Breaker Verified]
 │   ├── app/                      # FrugalMart fashion marketplace application
 │   │   ├── main.py               # FastAPI backend & state store
 │   │   └── static/               # HTML5, CSS3, modular JS & SVG assets
-│   ├── tests/                    # Playwright smoke & sanity test suite
-│   ├── evidence/                 # UI screenshots and verification captures
+│   ├── circuit_breaker.py        # Explicit Circuit Breaker (CLOSED, OPEN, HALF_OPEN)
+│   ├── async_poller.py           # Custom non-blocking DOM state polling engine
+│   ├── tests/
+│   │   ├── conftest.py           # Pytest session setup & shared server fixtures
+│   │   ├── test_sandbox_smoke.py # Preliminary sandbox verification (4 passed)
+│   │   └── test_q1_race_and_circuit_breaker.py # Multi-run race condition & recovery suite (4 passed)
+│   ├── evidence/                 # UI screenshots, execution logs & Playwright trace
 │   └── README.md                 # Detailed Q1 architecture & testbed documentation
 │
 ├── Q2-API-Automation/            # [Pending Implementation]
@@ -42,7 +47,7 @@ Frugal-Testing-Assignment/
 │   └── .gitkeep                  # Closed Shadow DOM piercing script & accessibility tree CoT system prompt
 │
 └── evidence/                     # [Evidence Archive]
-    └── q1/                       # FrugalMart catalog, cart, and structural drift captures
+    └── q1/                       # FrugalMart screenshots, metrics logs, and run records
 ```
 
 ---
@@ -51,14 +56,14 @@ Frugal-Testing-Assignment/
 
 | Module | Focus Area | Technology | Status |
 | :--- | :--- | :--- | :--- |
-| **Q1** | UI Race Conditions & Multi-Modal Visual Regressions | Python, Playwright, FastAPI, Vanilla JS | **Sandbox Built & Verified** *(Automation Pending)* |
+| **Q1** | UI Race Conditions & Multi-Modal Visual Regressions | Python, Playwright, FastAPI, Vanilla JS | **Latency, Async Polling & Circuit Breaker Verified** *(Cart Mutation Pending)* |
 | **Q2** | Cryptographic API Chaining & Idempotency Testing | Python, FastAPI, Requests, Pytest, Cryptography | **Pending Implementation** |
 | **Q3** | Dynamic Shadow DOM Pathfinding & Semantic Prompting | Vanilla JavaScript, Non-Visual Accessibility Tree Prompts | **Pending Implementation** |
-| **Evidence** | Run Logs, Execution Output, Walkthrough Proofs | Execution Logs, Screenshots, Artifact Records | **Q1 Evidence Captured** |
+| **Evidence** | Run Logs, Execution Output, Walkthrough Proofs | Execution Logs, Screenshots, Artifact Records | **Q1 Trace & Logs Captured** |
 
 ---
 
-## Quick Start: Running the FrugalMart Sandbox
+## Quick Start: Running the Q1 Test Automation
 
 ### 1. Activate Virtual Environment
 ```powershell
@@ -66,16 +71,23 @@ Frugal-Testing-Assignment/
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 2. Start the Local Server
+### 2. Run the Complete Q1 Test Suite (8 Tests)
 ```powershell
-python -m uvicorn Q1-UI-Automation.app.main:app --host 127.0.0.1 --port 8000 --reload
+pytest Q1-UI-Automation/tests -v -s
 ```
-Navigate to `http://127.0.0.1:8000` to interact with FrugalMart.  
-To test controlled structural drift mode, visit `http://127.0.0.1:8000/?drift=true`.
 
-### 3. Run Q1 Smoke Verification Suite
+### 3. Run Specific Test Suites
 ```powershell
+# Run the multi-run race condition and circuit breaker recovery suite:
+pytest Q1-UI-Automation/tests/test_q1_race_and_circuit_breaker.py -v -s
+
+# Run the preliminary sandbox smoke suite:
 pytest Q1-UI-Automation/tests/test_sandbox_smoke.py -v -s
+```
+
+### 4. Inspect the Playwright Trace
+```powershell
+playwright show-trace Q1-UI-Automation/evidence/trace_q1_race_recovery.zip
 ```
 
 ---
@@ -84,4 +96,4 @@ pytest Q1-UI-Automation/tests/test_sandbox_smoke.py -v -s
 
 - All tests and API workflows are designed to run against authorized local sandboxes and localized mock gateways.
 - Secrets, tokens, credentials, virtual environment files (`.venv/`), and raw reference documents (`*.pdf`) are strictly excluded via `.gitignore`.
-- Practical implementations will be developed in subsequent phases following modular, reproducible engineering standards.
+- Practical implementations are developed in modular, reproducible engineering steps.

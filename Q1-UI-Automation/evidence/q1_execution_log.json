@@ -1,0 +1,60 @@
+{
+  "test_suite": "Q1 UI Race Conditions & Circuit Breaker Recovery",
+  "total_runs": 3,
+  "runs": [
+    {
+      "run_id": 1,
+      "selected_delay_ms": 4806,
+      "actual_delay_ms": 4812,
+      "persistence_samples": 18,
+      "poll_iterations": 1,
+      "poll_duration_ms": 3235.837100000026,
+      "reaction_delta_ms": 40.40000000037253,
+      "circuit_breaker_states": [
+        "CLOSED",
+        "OPEN",
+        "HALF_OPEN",
+        "HALF_OPEN",
+        "CLOSED"
+      ],
+      "cart_verified": true,
+      "status": "PASSED"
+    },
+    {
+      "run_id": 2,
+      "selected_delay_ms": 3269,
+      "actual_delay_ms": 3271,
+      "persistence_samples": 24,
+      "poll_iterations": 1,
+      "poll_duration_ms": 1843.3107999999265,
+      "reaction_delta_ms": 21,
+      "circuit_breaker_states": [
+        "CLOSED",
+        "OPEN",
+        "HALF_OPEN",
+        "HALF_OPEN",
+        "CLOSED"
+      ],
+      "cart_verified": true,
+      "status": "PASSED"
+    },
+    {
+      "run_id": 3,
+      "selected_delay_ms": 4378,
+      "actual_delay_ms": 4393,
+      "persistence_samples": 21,
+      "poll_iterations": 1,
+      "poll_duration_ms": 2968.400499999916,
+      "reaction_delta_ms": 28.600000000558794,
+      "circuit_breaker_states": [
+        "CLOSED",
+        "OPEN",
+        "HALF_OPEN",
+        "HALF_OPEN",
+        "CLOSED"
+      ],
+      "cart_verified": true,
+      "status": "PASSED"
+    }
+  ]
+}

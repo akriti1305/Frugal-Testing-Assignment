@@ -44,7 +44,15 @@ class UvicornTestServer(threading.Thread):
 
 @pytest.fixture(scope="session", autouse=True)
 def start_sandbox_server():
-    """Starts local FastAPI sandbox server on a daemon thread for the test session."""
+    """Starts local FastAPI sandbox server on a daemon thread for the test session if not already running."""
+    try:
+        res = requests.get(f"{BASE_URL}/api/health", timeout=0.5)
+        if res.status_code == 200:
+            yield
+            return
+    except Exception:
+        pass
+
     server = UvicornTestServer()
     server.start()
 
@@ -275,3 +283,4 @@ def test_controlled_structural_drift_mode():
         assert screenshot_drift.exists()
 
         browser.close()
+

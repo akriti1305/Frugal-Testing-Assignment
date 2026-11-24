@@ -242,7 +242,12 @@
    * ~40ms after skeleton removal.
    */
   function simulateStructuralDrift(firstProduct) {
-    const driftDelayMs = 45; // 40-50ms window reproduces the <100ms click collision
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramDelay = urlParams.get('driftDelay');
+    const driftDelayMs = paramDelay
+      ? parseInt(paramDelay, 10)
+      : (window.__OVERRIDE_DRIFT_DELAY__ !== undefined ? window.__OVERRIDE_DRIFT_DELAY__ : 100);
+
     logDiagnostic('drift:scheduled', {
       target: firstProduct.id,
       driftDelayMs: driftDelayMs,
@@ -281,3 +286,4 @@
     simulateStructuralDrift
   };
 })();
+
