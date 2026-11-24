@@ -1,28 +1,29 @@
-# START HERE: Candidate Submission & Action Guide
+# START HERE: Candidate Action & Submission Guide
 
 Welcome! Your technical screening assignment for **Frugal Testing × BuildNexTech AI-Native Software Engineer Intern** has been engineered, verified, and packaged with 100% compliance.
 
 All 25 automated tests across Q1, Q2, and Q3 are passing. Section B answers, the Q21 technical article, and the master dossier have been compiled.
 
-Before you submit tonight, follow this simple 4-step checklist to finalize your personal details.
+> **CRITICAL SUBMISSION NOTICE:**  
+> The assignment cannot be submitted as-is. You must review and customize personal information, complete the four required screen/video recordings, upload the Google Drive folders, and verify sharing permissions. Follow the four action steps below.
 
 ---
 
-## 1. Quick Summary of What Has Been Completed for You
+## 1. Quick Summary of Technical Accomplishments
 
 | Component | Status | Deliverables Generated |
 | :--- | :---: | :--- |
-| **Q1 (15 Pts)** | **100% Passing (12/12 Tests)** | FrugalMart sandbox, 3–6s latency injection, 6-stage DOM poller, <100ms click, Circuit Breaker (`CLOSED` ↔ `OPEN` ↔ `HALF_OPEN`), cart mutation fallback. |
-| **Q2 (4 Pts)** | **100% Passing (10/10 Tests)** | FastAPI booking gateway, Asia/Kolkata ISO timestamp, SHA-256 HMAC idempotency digest, sub-millisecond replay defense (HTTP 401 in 0.08ms). |
+| **Q1 (15 Pts)** | **100% Passing (12/12 Tests)** | FrugalMart sandbox, 3–6s latency injection, 6-stage DOM poller, <100ms click, 3-state Circuit Breaker (`CLOSED` ↔ `OPEN` ↔ `HALF_OPEN`), cart mutation fallback. |
+| **Q2 (4 Pts)** | **100% Passing (10/10 Tests)** | FastAPI booking gateway, Asia/Kolkata ISO 8601 timestamping, SHA-256 cryptographic hash digest, sub-millisecond replay defense (HTTP 401 in 0.12–0.24ms). |
 | **Q3 (1 Pt)** | **100% Passing (3/3 Tests)** | Closed Shadow DOM monkeypatch, cross-document iframe traverser, semantic heuristic scoring, 7-stage Chain-of-Thought prompt. |
 | **Section B (70 Pts)** | **100% Passing (21/21 Audited)** | Q4 through Q20 + Situations A–D answered concisely, strictly $\le 150$ words each. |
-| **Q21 (5 Pts)** | **100% Compliant (1,444 Words)** | Professional technical article on Playwright network interception and chaos engineering. |
-| **Q23 (5 Pts)** | **Script Ready** | 2–3 minute speaking script for your candidate video CV. |
-| **PDF Dossier** | **Compiled (546 KB)** | `submission/Name_of_Candidate_CollegeName_Roll_Number_DRAFT.pdf` generated via headless Playwright. |
+| **Q21 (5 Pts)** | **100% Compliant (1,403 Words)** | Professional technical article on Playwright network interception and chaos engineering. |
+| **Section 0** | **Updated & Verified** | 36-month service agreement (12-month internship @ ₹20k/mo + 24-month @ ₹6.0 LPA CTC) and Gachibowli relocation. |
+| **DRAFT PDF** | **Compiled (546 KB)** | `submission/Name_of_Candidate_CollegeName_Roll_Number_DRAFT.pdf` generated via headless Playwright. |
 
 ---
 
-## 2. Your 4 Final Manual Action Steps
+## 2. Your 4 Mandatory Candidate Action Steps
 
 ### Action Step 1: Update Your Personal Details (5 Minutes)
 Open `submission/Q22_Candidate_Information.md` and replace the bracketed placeholders with your real details:
@@ -33,51 +34,51 @@ Open `submission/Q22_Candidate_Information.md` and replace the bracketed placeho
 - Roll Number / Student ID
 - Email Address & Phone Number
 - Current City / State
-- LinkedIn Profile URL
-
-*(Once edited, run `.venv\Scripts\python.exe submission/compile_master.py && .venv\Scripts\python.exe submission/generate_pdf.py` to regenerate your master PDF!)*
+- LinkedIn Profile URL & Resume Download Link
 
 ---
 
-### Action Step 2: Record Your 2–3 Minute Video Presentation (Q23) (15 Minutes)
-The evaluation criteria allocate 5 points to a candidate video CV:
-1. Open `submission/video_guides/Q23_Personal_Video_Script.md`.
-2. Review the speaking script and practice once.
-3. Record a 2 to 3 minute video of yourself speaking to the camera (using Loom, OBS Studio, or your phone).
-4. Upload the recording to Loom, YouTube (as *Unlisted* or *Public*), or Google Drive.
-5. Paste the link into `submission/Q22_Candidate_Information.md`.
+### Action Step 2: Record the Four Mandatory Videos (30 Minutes)
+The official assignment requires four distinct recordings:
+1. **Q1 Walkthrough Video:** Follow `submission/video_guides/Q1_Recording_Guide.md` showing Terminal, Source Code (`async_poller.py`), and GenAI prompt history.
+2. **Q2 Walkthrough Video:** Follow `submission/video_guides/Q2_Recording_Guide.md` showing `run_q2_demo.py` terminal execution, source code, and GenAI prompt history.
+3. **Q3 Walkthrough Video:** Follow `submission/video_guides/Q3_Recording_Guide.md` showing Shadow DOM testbed, Playwright tests, and GenAI prompt history.
+4. **Q23 Video Presentation (Video CV, 2–3 mins):** Follow `submission/video_guides/Q23_Personal_Video_Script.md` addressing the 4 official prompts direct-to-camera.
 
-*(Optional but strongly recommended: If you also want to show code walkthroughs for Q1, Q2, and Q3, use the step-by-step guides in `submission/video_guides/Q1_Recording_Guide.md`, `Q2_Recording_Guide.md`, and `Q3_Recording_Guide.md`.)*
+Upload these videos to Google Drive, Loom, or YouTube (Unlisted), and paste the shareable links into `submission/Q22_Candidate_Information.md`.
 
 ---
 
 ### Action Step 3: Upload the Google Drive Package (5 Minutes)
 1. Open [Google Drive](https://drive.google.com/).
 2. Create a folder named: `[YourName]_[YourCollege]_Frugal_Testing_Assignment`.
-3. Drag and drop the three pre-packaged folders from your local machine:
+3. Drag and drop the three pre-packaged standalone folders from your local machine:
    - `submission/google_drive/Q1`
    - `submission/google_drive/Q2`
    - `submission/google_drive/Q3`
 4. Also upload your video presentation (`Q23_Video_CV.mp4`).
-5. **Important:** Right-click the folder $\rightarrow$ Share $\rightarrow$ Change General Access to **"Anyone with the link can view"**.
-6. Copy the link and paste it into `submission/Q22_Candidate_Information.md`.
-*(See `submission/google_drive/GOOGLE_DRIVE_UPLOAD_GUIDE.md` for full instructions.)*
+5. **CRITICAL:** Right-click the folder $\rightarrow$ Share $\rightarrow$ Change General Access to **"Anyone with the link can view"**.
+6. Copy the link and paste it into `submission/Q22_Candidate_Information.md` under *Master Google Drive Package URL*.
 
 ---
 
-### Action Step 4: Social Media Engagement & Final Check (5 Minutes)
-1. Review `submission/Q22_Social_Media_Checklist.md`.
-2. Follow Frugal Testing on LinkedIn and subscribe on YouTube.
-3. Check the respective boxes `[x]` in the checklist.
-4. Rename `submission/Name_of_Candidate_CollegeName_Roll_Number_DRAFT.pdf` to match your actual details:
-   ```text
-   FirstName_LastName_CollegeName_RollNumber.pdf
+### Action Step 4: Recompile Dossier & Rename PDF (5 Minutes)
+1. After editing `Q22_Candidate_Information.md` and `Section_0.md`, recompile your master document:
+   ```powershell
+   .venv\Scripts\python.exe submission/compile_master.py
+   .venv\Scripts\python.exe submission/generate_pdf.py
    ```
-5. Submit this PDF and your GitHub repository link via the official submission portal or email!
+2. Rename the generated PDF to match the exact official naming convention:
+   ```text
+   <Name_of_Candidate>_<CollegeName>_<Roll_Number>.pdf
+   ```
+   *Example:* `Akriti_Kumari_NIT_Trichy_106121001.pdf`
+3. Deliver the PDF to your placement cell officer or upload it to the official submission portal before tonight's deadline.
 
 ---
 
-## 3. Important Reference Files in This Repository
-- `submission/FINAL_SUBMISSION_CHECKLIST.md`: Full item-by-item submission checklist.
-- `submission/PROJECT_EXPLANATION.md`: Deep technical walkthrough for your interview preparation.
-- `ASSIGNMENT_CHECKLIST.md`: Complete tracking of every single assignment requirement.
+## 3. Reference Files in This Workspace
+- `submission/FINAL_SUBMISSION_CHECKLIST.md`: Comprehensive step-by-step submission checklist.
+- `submission/PROJECT_EXPLANATION.md`: Technical guide explaining all 3 questions for your interview.
+- `submission/Section_B_Word_Count_Audit.md`: Verification that every answer is $\le 150$ words.
+- `ASSIGNMENT_CHECKLIST.md`: Full master assignment tracking document.

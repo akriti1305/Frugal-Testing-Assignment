@@ -100,3 +100,4 @@ Modern micro-frontend platforms encapsulate web components inside Shadow DOM roo
 ### Key Interview Talking Points
 - *"W3C closed Shadow DOM is designed for encapsulation, not security. For authorized test automation, hooking `Element.prototype.attachShadow` before component hydration allows seamless traversal while preserving production encapsulation."*
 - *"In AI-native testing, relying on syntactic CSS selectors or UUID attributes is fragile. Semantic heuristic scoring based on ARIA roles and accessible names creates self-healing test automation that survives structural refactoring."*
+

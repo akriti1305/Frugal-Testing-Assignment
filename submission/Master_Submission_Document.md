@@ -6,7 +6,8 @@
 **Candidate Repository:** [https://github.com/akriti1305/Frugal-Testing-Assignment.git](https://github.com/akriti1305/Frugal-Testing-Assignment.git)  
 **Submission Package:** Complete End-to-End Implementation (Sections 0, A, B, Q21, Q22, Q23)  
 **Automated Verification:** 25/25 Tests Passing (Q1: 12 passed, Q2: 10 passed, Q3: 3 passed)  
-**Evaluation Standard:** Zero-Flake Deterministic Quality Assurance & AI-Native Architecture  
+**Evaluation Standard:** Deterministic Quality Assurance & AI-Native Architecture  
+**Notice:** `[Candidate Review Required]` — Personal credentials, recordings, and drive links must be verified by candidate before submission.
 
 ---
 
@@ -14,8 +15,8 @@
 
 # Table of Contents
 1. [Candidate Identification & Submission Links (Q22)](#q22-candidate-information--official-profile)
-2. [Section 0: Pre-Evaluation Disclosures & Candidate Commitments](#section-0-pre-evaluation-disclosures--candidate-commitments)
-3. [Section A: Practical Technical Engineering Deliverables](#section-a-practical-technical-engineering-deliverables)
+2. [Section 0: Pre-Evaluation Disclosures & Alignment](#section-0-pre-evaluation-disclosures--alignment)
+3. [Section A: Practical Anti-AI Engineering & Automation](#section-a-practical-anti-ai-engineering--automation)
    - [Q1: UI Race Conditions & Multi-Modal Visual Regressions](#q1-ui-race-conditions--multi-modal-visual-regressions)
    - [Q2: Cryptographic API Chaining & Idempotency Testing](#q2-cryptographic-api-chaining--idempotency-testing)
    - [Q3: Dynamic Shadow DOM Pathfinding & Semantic Prompting](#q3-dynamic-shadow-dom-pathfinding--semantic-prompting)
@@ -23,7 +24,7 @@
 5. [Section B Word Count & Compliance Audit](#section-b-word-count--compliance-audit)
 6. [Q21: Professional Technical Article](#q21-professional-technical-article)
 7. [Q22: Social Media & Community Engagement Checklist](#q22-social-media--community-engagement-checklist)
-8. [Q23: Personal Video Presentation (Video CV) Script](#q23-personal-video-presentation-video-cv-script)
+8. [Q23: Video Evaluation Presentation (Video CV) Script](#q23-video-evaluation-presentation-video-cv-script)
 9. [Google Drive Local Submission Package Verification](#google-drive-local-submission-package-verification)
 
 ---
@@ -31,23 +32,25 @@
 <div style="page-break-after: always;"></div>
 # Q22. Candidate Information & Official Profile
 
-Please review and fill in any personal candidate placeholders marked with `[Insert ...]` before final submission. All technical links and repository metadata have been pre-filled.
+> **Notice:** The details below must be reviewed and customized by the candidate.  
+> **[Candidate Review Required]** Replace all bracketed placeholders marked with `[Candidate to Insert ...]` with your verified personal information and links prior to final submission.
 
 ---
 
 ## 1. Candidate Identification
 
-| Field | Detail |
-| :--- | :--- |
-| **Full Legal Name** | `[Insert Full Legal Name, e.g., Akriti Kumari]` |
-| **College / University** | `[Insert College or University Name]` |
-| **Degree & Branch** | `[Insert Degree, e.g., B.Tech in Computer Science and Engineering]` |
-| **Graduation Year / Batch** | `[Insert Graduation Year, e.g., 2025 or 2026]` |
-| **Roll Number / Student ID** | `[Insert University Roll Number / Registration Number]` |
-| **Official Email Address** | `[Insert Candidate Email Address]` |
-| **Contact Phone Number** | `[Insert Candidate Phone Number with Country Code]` |
-| **Current City / State** | `[Insert Current City, State, India]` |
-| **Relocation to Hyderabad** | **Confirmed (Yes, 100% willing to relocate)** |
+| Field | Detail | Review Status |
+| :--- | :--- | :---: |
+| **Full Legal Name** | `[Candidate to Insert Full Legal Name]` | `[Candidate Review Required]` |
+| **College / University** | `[Candidate to Insert College or University Name]` | `[Candidate Review Required]` |
+| **Degree & Branch** | `[Candidate to Insert Degree, e.g., B.Tech in Computer Science and Engineering]` | `[Candidate Review Required]` |
+| **Graduation Year / Batch** | `[Candidate to Insert Graduation Year, e.g., 2025 or 2026]` | `[Candidate Review Required]` |
+| **Roll Number / Student ID** | `[Candidate to Insert Roll Number / Student Registration ID]` | `[Candidate Review Required]` |
+| **Official Email Address** | `[Candidate to Insert Email Address]` | `[Candidate Review Required]` |
+| **Contact Phone Number** | `[Candidate to Insert Phone Number]` | `[Candidate Review Required]` |
+| **Current City / State** | `[Candidate to Insert Current City, State]` | `[Candidate Review Required]` |
+| **Relocation to Gachibowli, Hyderabad** | **Confirmed (Yes, willing to relocate for in-office role)** | `[Candidate to Review and Confirm]` |
+| **36-Month Commitment (12-Mo Internship)** | **Confirmed (Yes, comfortable with service agreement)** | `[Candidate to Review and Confirm]` |
 
 ---
 
@@ -55,147 +58,176 @@ Please review and fill in any personal candidate placeholders marked with `[Inse
 
 | Deliverable Portal | Link / Identifier | Status |
 | :--- | :--- | :---: |
-| **GitHub Repository URL** | [https://github.com/akriti1305/Frugal-Testing-Assignment.git](https://github.com/akriti1305/Frugal-Testing-Assignment.git) | **Public / Verified Active** |
+| **GitHub Repository URL** | [https://github.com/akriti1305/Frugal-Testing-Assignment.git](https://github.com/akriti1305/Frugal-Testing-Assignment.git) | **Public / Active** |
 | **GitHub Profile URL** | [https://github.com/akriti1305](https://github.com/akriti1305) | **Active** |
-| **LinkedIn Profile URL** | `[Insert Candidate LinkedIn Profile URL]` | `Pending User Input` |
-| **Personal Video Presentation (CV)** | `[Insert Loom / YouTube / Google Drive Video Link]` | `Pending User Upload` |
-| **Google Drive Package URL** | `[Insert Google Drive Shared Folder Link - Anyone with link can view]` | `Pending User Upload` |
+| **LinkedIn Profile URL** | `[Candidate to Insert LinkedIn Profile URL]` | `Pending User Input` |
+| **Resume Download URL (PDF)** | `[Candidate to Insert Resume Drive / Cloud Download URL]` | `Pending User Input` |
+| **Technical Repositories / Profiles** | `[Candidate to Insert LeetCode / HackerRank / Portfolio URLs]` | `Pending User Input` |
+| **Outstanding System Projects** | `[Candidate to Insert Links to Deployed Apps or Repos]` | `Pending User Input` |
+| **Master Google Drive Package URL** | `[Candidate to Insert Master Google Drive Folder Link]` | `Pending User Upload` |
 
 ---
 
-## 3. Summary of Technical Deliverables
+## 3. Four Mandatory Video Recordings & Practical Submission Links
+
+As required by the official assignment PDF (Pages 3, 4, 16), all four mandatory recordings and individual practical folders are tracked below:
+
+| Question / Deliverable | Google Drive Folder Link | Video Walkthrough / CV Link | Verification Status |
+| :--- | :--- | :--- | :---: |
+| **Q1: UI Race Conditions & Circuit Breaker** | `[Candidate to Insert Q1 Google Drive Link]` | `[Candidate to Insert Q1 Video Walkthrough Link]` | `[Candidate to Record & Link]` |
+| **Q2: Cryptographic API Chaining & Replay** | `[Candidate to Insert Q2 Google Drive Link]` | `[Candidate to Insert Q2 Video Walkthrough Link]` | `[Candidate to Record & Link]` |
+| **Q3: Closed Shadow DOM & Iframe Piercing** | `[Candidate to Insert Q3 Google Drive Link]` | `[Candidate to Insert Q3 Video Walkthrough Link]` | `[Candidate to Record & Link]` |
+| **Q23: Personal Video Presentation (Video CV)** | *(Included in Master Google Drive)* | `[Candidate to Insert Q23 Video CV Link]` | `[Candidate to Record & Link]` |
+
+---
+
+## 4. Summary of Technical Deliverables
 
 - **Q1: UI Race Conditions & Multi-Modal Visual Regressions**
   - Path: `Q1-UI-Automation/`
   - Automated Tests: 12 passed
-  - Key Inventions: Asynchronous network latency injection (3000–6000ms), 6-stage DOM state poller, structural drift (<100ms rapid click) catch, stateful Circuit Breaker recovery (`CLOSED` ↔ `OPEN` ↔ `HALF_OPEN`), and corrupted wire-level response mutation with accessible fallback.
+  - Key Inventions: Asynchronous network latency injection (3000–6000ms), 6-stage DOM state poller, structural drift (<100ms rapid click; measured 27.5ms–44.0ms) catch, stateful 3-state Circuit Breaker (`CLOSED` ↔ `OPEN` ↔ `HALF_OPEN`), and corrupted wire-level response mutation with accessible fallback.
 - **Q2: Cryptographic API Chaining & Idempotency Testing**
   - Path: `Q2-API-Automation/`
   - Automated Tests: 10 passed
-  - Key Inventions: Dynamic entity ID extraction (`bk-xxxxxxxx`), Asia/Kolkata ISO timestamp normalization, SHA-256 HMAC idempotency digest, sub-millisecond unauthorized replay protection (HTTP 401), deduplication caching (HTTP 200), and payload conflict prevention (HTTP 409).
+  - Key Inventions: Dynamic entity ID extraction (`bk-xxxxxxxx`), Asia/Kolkata ISO 8601 timestamping, SHA-256 cryptographic hash digest, sub-millisecond unauthorized replay protection (HTTP 401 within 0.12ms–0.24ms), deduplication caching (HTTP 200 with `X-Cache: HIT`), and payload conflict prevention (HTTP 409).
 - **Q3: Dynamic Shadow DOM Pathfinding & Semantic Prompting**
   - Path: `Q3-Shadow-DOM/`
   - Automated Tests: 3 passed
-  - Key Inventions: Closed Shadow DOM instrumentation hook, nested cross-document iframe traversal, semantic heuristic scoring engine, and 7-stage Chain-of-Thought (CoT) system prompt.
+  - Key Inventions: Closed Shadow DOM instrumentation hook on `Element.prototype.attachShadow`, nested cross-document iframe traversal, semantic heuristic scoring engine, and 7-stage Chain-of-Thought (CoT) system prompt.
 - **Section B: Core Competencies & AI Reasoning (Q4–Q20 & Situations A–D)**
   - 21 items audited and 100% compliant with $\le 150$ words per question.
 - **Q21: Professional Technical Article**
   - Title: *Architectural Chaos: Engineering Asynchronous Network Interception and Fault-Injection Frameworks inside Playwright CI/CD Pipelines*
-  - Word Count: 1,444 words (compliant with 750–1,500 word limit).
+  - Word Count: 1,403 words (compliant with 750–1,500 word limit).
 
 
 <div style="page-break-after: always;"></div>
 
-# Section 0: Pre-Evaluation Disclosures & Candidate Commitments
+# Section 0: Pre-Evaluation Disclosures & Alignment
 
-This document contains the official candidate declarations and responses to the mandatory screening criteria established by **Frugal Testing × BuildNexTech** for the *AI-Native Software Engineer Intern* position.
-
----
-
-### 1. Service Agreement & Commitment
-**Prompt:** *Are you comfortable with a 1-year service agreement / commitment upon full-time onboarding?*
-
-**Candidate Response:** **YES**  
-**Declaration:**  
-I am fully comfortable and committed to the 1-year service agreement. I view this opportunity as a serious, long-term launchpad for my professional engineering career. Continuous learning, architectural ownership, and delivering tangible impact in AI-native quality engineering require stability and dedicated focus. I am eager to make a sustained contribution to Frugal Testing's core products, client deliverables, and engineering culture over the full duration of the agreement and beyond.
+> **Notice:** The declarations below represent the candidate's initial preferences.  
+> **[Candidate Review Required]** Please review each statement, confirm the details, and make any personal adjustments before your final submission.
 
 ---
 
-### 2. Internship Stipend Acceptance
-**Prompt:** *Are you comfortable with the ₹20,000 / month internship stipend during the initial 6-month evaluation period?*
+### 1. 36-Month Commitment & Service Agreement
+**Official Question:** *Please confirm your consent to sign a bond for 36 months (including a 12-month internship).*
 
-**Candidate Response:** **YES**  
+**Candidate Status:** **[Candidate to Review and Confirm]** **YES**  
 **Declaration:**  
-Yes, I completely accept and agree to the stipend of ₹20,000 per month during the 6-month internship phase. My immediate priority is immersing myself in high-caliber engineering practices, mastering cutting-edge AI-native test frameworks, and working alongside senior software quality architects. The stipend provides sufficient financial support during this foundational learning and evaluation phase.
+I confirm my consent to the 36-month service agreement. I understand the structure distinguishes between two distinct operational phases:
+1. **12-Month Internship Phase:** Focused on foundational training, mastering AI-native test frameworks, and working under senior QA architects with a monthly stipend of ₹20,000.
+2. **24-Month Full-Time Engineering Phase:** Commencing upon successful completion of the internship and full-time conversion at ₹6.0 LPA CTC.
+
+Together, these phases constitute the full 36-month institutional commitment. I value long-term stability and believe sustained impact in specialized quality engineering requires deep continuity.
 
 ---
 
-### 3. Full-Time Compensation (CTC) Acceptance
-**Prompt:** *Are you comfortable with the ₹6.0 LPA (Lakhs Per Annum) CTC upon successful conversion to a full-time role?*
+### 2. Comfort with Service Agreement
+**Official Question:** *Submit your assignment if you are comfortable with this bond.*
 
-**Candidate Response:** **YES**  
+**Candidate Status:** **[Candidate to Review and Confirm]** **YES**  
 **Declaration:**  
-Yes, I am fully satisfied with the proposed ₹6.0 LPA full-time CTC upon successful completion of the internship and conversion. This compensation package represents a competitive, high-value opportunity that aligns with my expectations for an entry-level software engineer role in an industry-leading specialized quality automation company.
+I am comfortable with this commitment and submit my assignment on this basis. I view this agreement as a mutual commitment between Frugal Testing and myself, ensuring dedicated mentorship, technical ownership, and career progression in AI-native software engineering.
+
+---
+
+### 3. Stipend and CTC Details Confirmation
+**Official Question:** *Have you received the stipend and CTC details? Please confirm by providing the details here.*
+
+**Candidate Status:** **[Candidate to Review and Confirm]** **YES**  
+**Details Confirmed:**  
+- **Internship Stipend:** **₹20,000 per month** for the 12-month internship period.
+- **Full-Time Compensation (CTC):** **₹6.0 Lakhs Per Annum (LPA)** upon successful full-time conversion following the internship evaluation.
+
+I confirm that these compensation terms have been received, reviewed, and accepted.
 
 ---
 
 ### 4. Work Location & Physical Relocation
-**Prompt:** *Are you willing to relocate to Hyderabad, Telangana for an in-office full-time role?*
+**Official Question:** *Are you willing to relocate to Gachibowli, Hyderabad?*
 
-**Candidate Response:** **YES**  
+**Candidate Status:** **[Candidate to Review and Confirm]** **YES**  
 **Declaration:**  
-Yes, I am 100% willing and enthusiastic about relocating to Hyderabad, Telangana to work in-office. In-person collaboration with cross-functional engineering teams, mentors, and architects significantly accelerates technical feedback loops, pairing efficiency, and personal growth. I have no geographical constraints or family dependencies preventing immediate relocation upon receiving the onboarding date.
+Yes, I am fully willing to relocate to Gachibowli, Hyderabad for this in-office role. I recognize that close in-person collaboration with engineering leads and mentors accelerates feedback cycles, technical learning, and team alignment. I have no constraints preventing relocation upon receiving the joining timeline.
 
 ---
 
-### 5. Motivation to Join Frugal Testing
-**Prompt:** *What motivates you to join Frugal Testing as an AI-Native Software Engineer Intern?*
+### 5. Motivation for AI-Native Software Engineering
+**Official Question:** *What motivated you to pursue a career in AI Native Software Engineering Role?*
 
-**Candidate Response:**  
-Frugal Testing stands at the forefront of the generative AI revolution in software quality assurance. Traditional quality testing—dominated by brittle record-and-playback scripts, unmaintainable XPath locators, and manual test execution—is undergoing an epochal transformation into autonomous agentic testing, self-healing execution loops, and cryptographic API verification. 
+**Candidate Status:** **[Candidate to Review and Confirm]**  
+**Response:**  
+Software engineering is undergoing a generational shift. Traditional quality assurance relies heavily on brittle manual scripts, rigid CSS/XPath locators, and static regression suites that break with minor UI changes. An AI-Native Software Engineer does not merely write tests; they design resilient testing systems, autonomous agentic verification loops, and self-healing automation. 
 
-Completing this intensive practical screening assignment—building the local FrugalMart chaos testbed, engineering asynchronous race condition interceptors, implementing cryptographic SHA-256 HMAC booking idempotency pipelines with sub-millisecond replay defenses, and architecting Shadow DOM pathfinding traversers—demonstrated to me the rigor, intellectual depth, and uncompromising engineering culture of Frugal Testing. I want to build systems that define the future of autonomous software reliability alongside engineers who value first-principles computer science.
+Solving this screening assignment—engineering non-blocking asynchronous state pollers, handling DOM detachment during microsecond race windows, validating cryptographic API idempotency with sub-millisecond replay defenses, and traversing closed Shadow DOM boundaries—demonstrated how AI-native principles elevate testing into core distributed systems engineering. I want to build systems at this frontier.
 
 ---
 
-### 6. Unique Candidate Value Proposition
-**Prompt:** *Why should Frugal Testing select you over other candidates?*
+### 6. Reason for Choosing Frugal Testing
+**Official Question:** *Why do you want to join a software testing firm like Frugal Testing?*
 
-**Candidate Response:**  
-Frugal Testing should select me because I bridge the gap between strong computer science fundamentals and practical, modern AI-native engineering execution:
-1. **Proven Technical Execution & First-Principles Problem Solving:** Rather than generating superficial solutions, I built and verified 25 automated test suites across complex domains (asynchronous DOM state machines, circuit breakers, cryptographic API chaining, closed Shadow DOM pierce hooks, and AST test selection engines).
-2. **AI-Native Engineering Fluency:** I treat modern AI tools and LLMs not as a shortcut, but as an amplifier for architectural rigor. I design deterministic system prompts, implement least-privilege schemas, enforce independent semantic validation gates, and eliminate hallucination loops.
-3. **Resilience & Production-Grade Mindset:** I write clean, modular, self-documenting code with comprehensive error boundaries, zero-leak resource lifecycles, and strict adherence to technical constraints (such as the exact $\le 150$-word budget in Section B and $750-1500$-word technical article).
-4. **Relentless Work Ethic & Coachability:** I approach ambiguous engineering requirements with curiosity, take technical feedback constructively, and possess the grit required to deliver mission-critical software under tight deadlines.
+**Candidate Status:** **[Candidate to Review and Confirm]**  
+**Response:**  
+Frugal Testing treats software reliability as a core engineering discipline rather than an afterthought. The practical screening assignment reflects an uncompromising technical standard: testing against real-world network jitter, state race conditions, security replay vulnerabilities, and component encapsulation. 
+
+Joining a specialized quality engineering firm allows me to develop deep expertise in distributed systems architecture, chaos engineering, and AI-assisted automation alongside experienced practitioners. Frugal Testing offers the high-bar environment and technical ownership I seek as I begin my engineering career.
 
 
 <div style="page-break-after: always;"></div>
 
 
-# Section A: Practical Technical Engineering Deliverables
+# Section A: Practical Anti-AI Engineering & Automation
 
 ## Executive Summary of Section A Test Results
 Across all three technical engineering challenges in Section A, our implementations achieved a **100% automated pass rate (25/25 tests passing)** with zero flaky retries and deterministic execution:
 
-| Section | Domain & Module | Port / Engine | Automated Tests | Pass Rate | Key Architectural Capabilities |
+| Section | Domain & Module | Port / Engine | Automated Tests | Pass Rate | Key Capabilities |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| **Q1** | FrugalMart UI Sandbox | `127.0.0.1:8000` | 12 / 12 Passed | 100% | 3-6s Jitter, 6-stage DOM poller, <100ms click, Circuit Breaker (`CLOSED` ↔ `OPEN` ↔ `HALF_OPEN`), Cart response mutation fallback |
-| **Q2** | Cryptographic Booking Gateway | `127.0.0.1:8001` | 10 / 10 Passed | 100% | Dynamic ID extraction, Asia/Kolkata ISO timestamp, SHA-256 HMAC digest, sub-millisecond replay defense (HTTP 401 in 0.08ms) |
+| **Q1** | FrugalMart UI Sandbox | `127.0.0.1:8000` | 12 / 12 Passed | 100% | 3-6s Jitter, 6-stage DOM poller, <100ms click, 3-state Circuit Breaker, Cart mutation fallback |
+| **Q2** | Cryptographic Booking Gateway | `127.0.0.1:8001` | 10 / 10 Passed | 100% | Dynamic ID extraction, Asia/Kolkata ISO timestamp, SHA-256 hash digest, replay defense (HTTP 401 in 0.12-0.24ms) |
 | **Q3** | Shadow DOM & Iframe Traverser | `127.0.0.1:8002` | 3 / 3 Passed | 100% | Closed Shadow DOM instrumentation, cross-document iframe piercing, semantic heuristic scoring, 7-stage CoT prompt |
-| **Total** | **Combined Regression** | — | **25 / 25 Passed** | **100%** | **Full End-to-End System Integrity** |
+| **Total** | **Combined Regression** | — | **25 / 25 Passed** | **100%** | **Full System Integrity Verified** |
 
 ---
 
-### Q1: UI Race Conditions & Multi-Modal Visual Regressions
-- **Workspace Location:** `Q1-UI-Automation/`
-- **Application Architecture:** Built **FrugalMart**, a full-featured e-commerce fashion marketplace sandbox in vanilla JavaScript, CSS3, and FastAPI. Includes dynamic grid rendering, responsive cart, and an accessible alert error boundary (`#cart-error-banner`).
-- **Network Latency Injection:** Intercepted upstream `GET /api/products` using Playwright's asynchronous route routing, applying randomized jitter between 3,000ms and 6,000ms. Measured and asserted exact timings.
+### Q1. Dynamic HTML5 Canvas State Drifts & Asynchronous Race Interceptions
+- **Google Drive Folder Link:** `[Candidate to Insert Q1 Google Drive Link Here]`
+- **Video Walkthrough Link:** `[Candidate to Insert Q1 Video Walkthrough Link Here]`
+- **Folder Contents:** Contains raw source code (`app/`), Playwright test suite (`tests/`), execution evidence (`evidence/`), asynchronous state poller (`async_poller.py`), circuit breaker (`circuit_breaker.py`), `requirements.txt`, and comprehensive `README.md`.
+- **Target Application:** Built **FrugalMart**, a controlled fashion marketplace sandbox in vanilla JavaScript, CSS3, and FastAPI. Includes dynamic 8-product grid rendering, responsive cart drawer, and an accessible alert error boundary (`#cart-error-banner`).
+- **Network Latency Injection:** Intercepted upstream `GET /api/products` using Playwright asynchronous route routing, applying randomized jitter between 3,000ms and 6,000ms. Measured and logged timing ($t_{\text{measured}} \approx 4,450\text{ms} - 4,980\text{ms}$).
 - **Custom Asynchronous DOM Polling:** Created a non-blocking 6-stage state validator:
-  1. `aria-busy="true"` on parent product grid.
-  2. Skeleton loading placeholders displayed (`.skeleton-card`).
-  3. Persistence verified at t = 1500ms during active network delay.
-  4. Skeletons unmounted upon fulfillment.
-  5. Product cards rendered (`.product-card`).
+  1. `aria-busy="true"` asserted on parent product grid container.
+  2. Skeleton loading layout mounted (`.skeleton-card` count = 8).
+  3. Persistence verified at $t = 1500\text{ms}$ during active network delay.
+  4. Skeleton cards unmounted upon fulfillment.
+  5. Product cards rendered (`.product-card` count = 8).
   6. `aria-busy="false"` released.
-- **Structural Drift & Genuine Playwright Detachment:** Enabled `?drift=true` to force DOM re-rendering, executed rapid double-clicks within 100ms, and successfully caught Playwright's genuine DOM detachment exception before asserting recovery.
-- **Circuit Breaker Resilience:** Implemented a stateful 3-state Circuit Breaker (`CLOSED` ↔ `OPEN` ↔ `HALF_OPEN`). When successive 500 errors or wire-level response corruptions (e.g. quantity 2.5, price 99999) occur, the client-side circuit trips to `OPEN`, rejects requests locally, displays user-facing error boundaries, and auto-recovers upon cooldown.
+- **Structural Drift & Genuine Playwright Detachment:** Enabled `?drift=true` to force DOM re-rendering, executed rapid double-clicks within **27.5ms to 44.0ms** (< 100ms requirement), and caught Playwright's genuine DOM detachment exception before asserting recovery.
+- **Circuit Breaker Resilience:** Implemented a stateful 3-state Circuit Breaker (`CLOSED` ↔ `OPEN` ↔ `HALF_OPEN`). When successive 500 errors or wire-level response corruptions (e.g. floating quantity `2.5`, price `99999`) occur, the client-side circuit trips to `OPEN`, rejects requests locally, displays user-facing error boundaries, and auto-recovers upon a 5000ms cooldown.
 - **Evidence:** 12 automated tests passed; 12 PNG screenshots, trace files, and videos archived in `Q1-UI-Automation/evidence/`.
 
 ---
 
-### Q2: Cryptographic API Chaining & Idempotency Testing
-- **Workspace Location:** `Q2-API-Automation/`
-- **Gateway Architecture:** Built a high-performance local booking API in FastAPI on port 8001 (`q2_app/main.py`) with token authentication, booking creation, retrieval, updates, and atomic in-memory state storage.
+### Q2. Cryptographic API Chaining & Idempotency Testing
+- **Google Drive Folder Link:** `[Candidate to Insert Q2 Google Drive Link Here]`
+- **Video Walkthrough Link:** `[Candidate to Insert Q2 Video Walkthrough Link Here]`
+- **Folder Contents:** Contains raw source code (`q2_app/`), pytest suite (`tests/`), crypto utilities (`crypto_utils.py`), standalone demonstration runner (`run_q2_demo.py`), `requirements.txt`, and comprehensive `README.md`.
+- **Gateway Architecture:** Built a local booking API in FastAPI on port 8001 (`q2_app/main.py`) with Bearer token authentication, booking creation, retrieval, updates, and atomic in-memory state storage.
 - **Dynamic Chaining & Timezone Normalization:** Automated client creates a synthetic booking, dynamically extracts its booking ID (`bk-xxxxxxxx`), normalizes system time to `Asia/Kolkata` (UTC+05:30) in ISO 8601 format, and serializes payload keys deterministically.
-- **Cryptographic Idempotency Digest:** Computes SHA-256 HMAC over `(booking_id + sorted_payload + kolkata_timestamp)` using secret salt. Injects digest into `X-Idempotency-Key` header.
-- **Sub-Millisecond Replay Defense:** Dispatched an unauthorized replay with stripped JWT authentication within **0.08 milliseconds** (< 500ms limit). The gateway immediately intercepted and rejected the replay with **HTTP 401 Unauthorized**.
-- **Deduplication & Conflict Handling:** Authorized duplicates return cached HTTP 200 with `X-Cache: HIT` without re-processing; payload modifications with identical keys are rejected with HTTP 409 Conflict; cross-user squatting is rejected with HTTP 403 Forbidden.
+- **Cryptographic Idempotency Digest:** Computes a SHA-256 cryptographic hash digest over `(booking_id + sorted_payload + kolkata_timestamp)`. Injects digest into `X-Idempotency-Key` header.
+- **Sub-Millisecond Replay Defense:** Dispatched an unauthorized replay with stripped Bearer authorization headers within **0.12ms to 0.24ms** (< 500ms limit). The gateway immediately intercepted and rejected the replay with **HTTP 401 Unauthorized**.
+- **Deduplication & Conflict Handling:** Authorized duplicates return cached HTTP 200 with `X-Cache: HIT` without re-processing (update processing count = 1); payload modifications with identical keys are rejected with HTTP 409 Conflict; cross-user key reuse is rejected with HTTP 403 Forbidden.
 - **Evidence:** 10 automated tests passed; standalone demonstration runner `run_q2_demo.py` outputs execution trace; archived in `Q2-API-Automation/evidence/`.
 
 ---
 
-### Q3: Dynamic Shadow DOM Pathfinding & Semantic Prompting
-- **Workspace Location:** `Q3-Shadow-DOM/`
+### Q3. Dynamic Shadow DOM Pathfinding & Semantic Prompting
+- **Google Drive Folder Link:** `[Candidate to Insert Q3 Google Drive Link Here]`
+- **Video Walkthrough Link:** `[Candidate to Insert Q3 Video Walkthrough Link Here]`
+- **Folder Contents:** Contains component testbed (`testbed/`), pathfinder script (`shadow_pierce.js`), CoT prompt (`cot_accessibility_prompt.md`), Playwright tests (`tests/`), `requirements.txt`, and `README.md`.
 - **Testbed Architecture:** Engineered multi-tier component testbed (`Q3-Shadow-DOM/testbed/index.html` on port 8002):
   `main-application#app-root` -> `#shadow-root (closed)` -> `payment-gateway.secure-module` -> `#shadow-root (open)` -> `iframe` -> `<button class="action-trigger" data-qa="uuid-...">Authorize Ledger</button>`.
 - **Closed Shadow DOM Instrumentation:** Implemented an authorized client-side monkey-patch on `Element.prototype.attachShadow` that preserves references to closed shadow roots in an internal WeakMap registry.
@@ -618,17 +650,17 @@ Word counts were computed by tokenizing whitespace-separated words excluding mar
 
 ## 1. Executive Summary & The Latency Fragility Paradox
 
-Modern Single Page Applications (SPAs) have transitioned from static document viewers to distributed client-side runtimes. As frontend architectures increasingly depend on asynchronous micro-frontends, federated GraphQL gateways, and reactive state stores (Redux, Zustand, Pinia), client-side resilience has become an acute point of architectural failure.
+Modern Single Page Applications (SPAs) have evolved from static page renderers into complex client-side runtimes. As frontend architectures increasingly adopt asynchronous micro-frontends, federated GraphQL or REST gateways, and reactive state stores, client-side resilience has become a critical point of operational failure.
 
-Traditional continuous integration (CI) test suites systematically fail to detect distributed frontend vulnerabilities. In standard CI pipelines, headless browser runners execute against co-located test fixtures or high-speed localhost loopback interfaces. Under these idealized low-latency conditions ($\Delta t < 5\text{ms}$), asynchronous race conditions, skeleton loading flicker, DOM detachment traps, and state reconciliation corruptions remain dormant. Once deployed to production edge networks—where real-world mobile devices traverse fluctuating 4G/5G connections with packet drops and latency spikes ($\Delta t \in [3000\text{ms}, 6000\text{ms}]$)—client applications experience severe cascading breakdowns.
+Traditional continuous integration (CI) test suites frequently fail to detect distributed frontend vulnerabilities. In standard CI pipelines, headless browser runners execute against local test servers on loopback interfaces. Under these idealized low-latency conditions ($\Delta t < 5\text{ms}$), asynchronous race conditions, skeleton loading transitions, DOM detachment traps, and state reconciliation errors remain hidden. Once deployed to production edge networks—where real-world mobile devices traverse variable 4G/5G connections with packet drops and latency spikes ($\Delta t \in [3000\text{ms}, 6000\text{ms}]$)—client applications encounter unexpected rendering shifts and broken interactions.
 
-To prevent silent production outages, software testing architectures must evolve from passive functional assertion models to proactive **Architectural Chaos Engineering**. By leveraging low-level CDP (Chrome DevTools Protocol) wire hooks and Playwright's native asynchronous network routing engines (`page.route`), engineering teams can inject deterministic network chaos, mutate inflight payloads, and stress-test client-side circuit breakers under reproducible, automated conditions.
+To prevent production issues, software testing must progress from basic functional assertions to proactive **Architectural Chaos Engineering**. By using low-level Chrome DevTools Protocol hooks through Playwright's native asynchronous network routing engines (`page.route`), engineering teams can inject deterministic network delays, mutate inflight payloads, and test client-side circuit breakers under reproducible, automated conditions.
 
 ---
 
 ## 2. Theoretical Framework: The Microsecond Race Condition
 
-To understand how network latency creates UI collapse, consider an asynchronous state cycle where a user interacts with a dynamic component during an in-flight REST request:
+To understand how network latency creates UI instability, consider an asynchronous state cycle where a user interacts with a dynamic component during an in-flight API request:
 
 ```mermaid
 sequenceDiagram
@@ -640,33 +672,33 @@ sequenceDiagram
     participant API as Remote Microservice
     
     User->>DOM: Rapid Click (e.g. Size Selector / Add to Cart)
-    DOM->>State: Dispatch Optimistic State Transition
+    DOM->>State: Dispatch State Transition
     DOM->>DOM: Mount Skeleton Layout (aria-busy="true")
     State->>Net: GET /api/products (In-flight fetch)
     Note over Net: Chaos Injected Latency (3000ms - 6000ms)
     Net-->>API: Forward delayed request
     API-->>Net: Return 200 OK + JSON Payload
     Note over Net: Wire Mutation / Structural Drift Injected
-    Net->>DOM: Fulfill Response & Flush Hydration
-    DOM->>DOM: Unmount Skeletons & Replace DOM Subtree
+    Net->>DOM: Fulfill Response & Hydrate UI
+    DOM->>DOM: Unmount Skeletons & Mount Product Cards
     User->>DOM: Rapid Double-Click (< 100ms)
-    Note over DOM: Target Element Detached / Stale Reference Exception!
+    Note over DOM: Target Element Detached / Stale Reference Exception
 ```
 
-When client applications render skeleton placeholders while waiting for delayed network responses, the actual product card elements do not exist in the DOM. The moment the response fulfills, the DOM engine wipes the skeleton hierarchy and mounts the hydrated product cards.
+When client applications render skeleton placeholders while waiting for delayed network responses, the actual product card elements do not yet exist in the DOM. The moment the response fulfills, the DOM engine removes the skeleton placeholders and mounts the hydrated product cards.
 
 If an automation agent or high-velocity user clicks an element during this transition, a microsecond race window emerges:
 $$\Delta t_{\text{interact}} = t_{\text{click}} - t_{\text{skeleton\_unmount}}$$
 
-If $\Delta t_{\text{interact}} < 100\text{ms}$, the browser may receive the click dispatch against a node whose parent container is undergoing reconciliation. In standard Playwright or Selenium runners, this manifests as an unrecoverable `StaleElementReferenceException` or `Target element is detached from DOM`. Without specialized asynchronous polling and structural resilience, both automation suites and real users experience catastrophic interaction dead-ends.
+If $\Delta t_{\text{interact}} < 100\text{ms}$, the browser receives the click dispatch against a node whose parent container is undergoing structural reconciliation. In standard Playwright or Selenium runners, this manifests as an unhandled `StaleElementReferenceException` or `Target element is detached from DOM`. Without specialized asynchronous polling and structural resilience, both automation suites and real users experience interaction failures.
 
 ---
 
-## 3. High-Fidelity Network Interception Engine Implementation
+## 3. Network Interception Engine Implementation
 
-Modern Playwright automation enables programmatic wire-level request interception without requiring intermediary proxy servers (such as BrowserMob Proxy or Charles Proxy). By attaching directly to Chromium's Network domain, Playwright intercepts requests before they hit the transport socket.
+Modern Playwright automation enables programmatic wire-level request interception without requiring intermediary proxy servers. By attaching directly to Chromium's network layer, Playwright intercepts requests before they hit the transport socket.
 
-Below is an enterprise-grade asynchronous fixture implementing randomized network latency injection and payload corruption:
+Below is an asynchronous fixture implementing randomized network latency injection and payload verification:
 
 ```python
 import asyncio
@@ -675,7 +707,7 @@ import time
 from playwright.async_api import Route, Request
 
 class NetworkChaosController:
-    """Enterprise Chaos Injector for Playwright browser contexts."""
+    """Chaos Injector for Playwright browser contexts."""
     
     def __init__(self, min_delay_ms: int = 3000, max_delay_ms: int = 6000):
         self.min_delay = min_delay_ms
@@ -701,7 +733,7 @@ class NetworkChaosController:
                 "success": True,
                 "cart": {
                     "items": [{"id": 101, "quantity": 2.5, "price": 99999}],
-                    "total_amount": "CORRUPTED_HEX_7F"
+                    "total_amount": "CORRUPTED_VALUE"
                 }
             }
             await route.fulfill(
@@ -713,22 +745,22 @@ class NetworkChaosController:
             await route.fulfill(response=response)
 ```
 
-### Architectural Key Rules:
-1. **Zero Thread-Blocking:** Latency injection utilizes `asyncio.sleep()` within Playwright's asynchronous event loop. Never use synchronous `time.sleep()`, which starves the Chromium IPC socket dispatcher.
-2. **Dynamic Route Registration:** Interceptors must be scoped per test case or fixture to prevent cross-contamination across isolated browser contexts.
+### Key Engineering Rules:
+1. **Zero Thread-Blocking:** Latency injection uses `asyncio.sleep()` within Playwright's asynchronous event loop. Synchronous `time.sleep()` is prohibited because it blocks the process event loop.
+2. **Scoped Route Registration:** Interceptors are scoped per test case or fixture to prevent cross-contamination across isolated browser contexts.
 
 ---
 
-## 4. Custom Asynchronous DOM State Polling vs. Anti-Patterns
+## 4. Asynchronous State Polling vs. Static Sleep Anti-Patterns
 
-A critical flaw in legacy automation is the reliance on arbitrary sleep statements:
+A common flaw in legacy automation is relying on arbitrary sleep statements:
 ```python
 # ANTI-PATTERN: Brittle, slow, and non-deterministic
 await page.wait_for_timeout(5000)
 assert await page.is_visible("#product-card")
 ```
 
-Static delays introduce artificial latency inflation in CI pipelines while remaining fundamentally flaky when network latency exceeds the static threshold. Software testing architects must mandate **Deterministic Predicate Polling** across state transitions:
+Static delays introduce artificial wait times in CI pipelines while remaining unreliable when network latency fluctuates beyond the static threshold. Software testing frameworks should instead enforce **Deterministic Predicate Polling** across state transitions:
 
 ```python
 async def poll_custom_dom_state(
@@ -750,20 +782,20 @@ async def poll_custom_dom_state(
     raise TimeoutError(f"DOM state predicate failed to resolve within {timeout_ms}ms: {predicate_js}")
 ```
 
-### Comprehensive State Transition Verification Matrix
-In our empirical FrugalMart test harness, asynchronous state polling asserts the strict six-stage lifecycle:
+### State Transition Verification Matrix
+In our FrugalMart test harness, asynchronous state polling verifies the complete lifecycle:
 1. `aria-busy="true"` on the parent product grid container.
-2. Skeletons mount: `document.querySelectorAll('.skeleton-card').length === 6`.
-3. Persistence check: Verify loading state remains intact at $t = 1500\text{ms}$ during injected delay.
+2. Skeletons mount: `document.querySelectorAll('.skeleton-card').length === 8`.
+3. Persistence check: Verify loading state remains active at $t = 1500\text{ms}$ during the injected delay.
 4. Skeletons unmount: `document.querySelectorAll('.skeleton-card').length === 0`.
-5. Product cards populate: `document.querySelectorAll('.product-card').length === 6`.
+5. Product cards populate: `document.querySelectorAll('.product-card').length === 8`.
 6. Accessibility release: `aria-busy="false"`.
 
 ---
 
 ## 5. Client-Side Circuit Breaker Recovery Architecture
 
-When an asynchronous network call fails or returns corrupted payloads, unhardened frontend architectures crash silently or enter unrecoverable spinner locks. Modern distributed frontends must encapsulate network clients within a stateful **Circuit Breaker Pattern**:
+When an asynchronous network call fails or returns corrupted payloads, unhardened frontend architectures can freeze or enter infinite loading loops. Modern frontends benefit from wrapping network clients within a stateful **Circuit Breaker Pattern**:
 
 ```mermaid
 stateDiagram-v2
@@ -774,160 +806,173 @@ stateDiagram-v2
     HALF_OPEN --> OPEN : Probe Request Fails (Trip Circuit Again)
 ```
 
-### Circuit Breaker Mathematical Formalization
+### Circuit Breaker Formalization
 The state machine transition function $\delta(S, e)$ is defined over states $S \in \{\text{CLOSED}, \text{OPEN}, \text{HALF\_OPEN}\}$:
 $$\delta(\text{CLOSED}, \text{fail}) = \begin{cases} \text{OPEN}, & \text{if } N_{\text{fail}} \ge K_{\text{thresh}} \\ \text{CLOSED}, & \text{otherwise} \end{cases}$$
 $$\delta(\text{OPEN}, t) = \begin{cases} \text{HALF\_OPEN}, & \text{if } (t - t_{\text{trip}}) \ge T_{\text{cooldown}} \\ \text{OPEN}, & \text{otherwise} \end{cases}$$
 
-### Empirical Verification from Q1 Test Execution
+### Empirical Verification from Test Execution
 In our automated test harness (`test_04_circuit_breaker_recovery`):
-- Under baseline conditions, the circuit is `CLOSED`.
-- Injected HTTP 500 errors tripped the circuit to `OPEN` exactly after 3 consecutive failures.
-- In-flight requests during `OPEN` state were instantly rejected client-side without hitting the network, saving user bandwidth and presenting an accessible `#cart-error-banner`.
-- After a 5000ms cooldown, the circuit transitioned to `HALF_OPEN`. A single successful probe request reconciled the cart and restored the system to `CLOSED`.
+- Under baseline conditions, the circuit operates in `CLOSED` mode.
+- Injected server errors tripped the circuit to `OPEN` after 3 consecutive failures.
+- In-flight requests during `OPEN` state were rejected client-side without sending network traffic, rendering an accessible `#cart-error-banner`.
+- After a 5000ms cooldown, the circuit transitioned to `HALF_OPEN`. A successful probe request reconciled the cart and restored the system to `CLOSED`.
 
 ---
 
-## 6. Empirical Findings & Architectural Recommendations
+## 6. Empirical Findings & Engineering Recommendations
 
 Implementing asynchronous chaos engineering inside our Playwright test harness produced actionable benchmarks:
 
-| Test Scenario | Injected Fault | Frontend Reaction Without Resilience | Architecture With Chaos Recovery |
+| Test Scenario | Injected Condition | Baseline Frontend Reaction | Frontend with Circuit Breaker & Polling |
 | :--- | :--- | :--- | :--- |
-| **P1: Jitter Latency** | 4,280ms Delay | Race condition on click; silent unresponsiveness | State poller validates skeleton persistence; 100% reliable click |
-| **P2: Structural Drift** | DOM Re-render | Target node detached; Playwright test crash | Poller re-queries dynamic selectors; interaction succeeds |
-| **P3: Wire Corruption** | Floating Qty (2.5) | Broken cart math; NaN total rendered to user | Schema validator rejects payload; reverts to cached safe state |
-| **P4: Endpoint Outage** | 3x HTTP 500 | Infinite spinner; memory leak from retries | Circuit breaker trips to OPEN; accessible error banner rendered |
+| **Jitter Latency** | 3000ms–6000ms Delay | Race condition on rapid clicks | Poller waits for state transitions; 100% reliable interaction |
+| **Structural Drift** | DOM Re-render on Load | Target element detached exception | Poller re-evaluates element handle; interaction succeeds |
+| **Wire Corruption** | Floating Qty (2.5) | Broken cart total calculation | Client validator rejects payload; reverts to cached state |
+| **Endpoint Outage** | 3x HTTP 500 Errors | Unresponsive UI | Circuit breaker trips to OPEN; accessible error banner shown |
 
-### Five Golden Rules for CI/CD Chaos Automation
-1. **Never Trust localhost Latency:** Always inject randomized network delays ($3\text{s}-6\text{s}$) in integration tiers.
-2. **Aria-Driven Accessibility Verification:** Assert `aria-busy` and `role="alert"` states to ensure screen-reader safety under network delays.
-3. **Wire-Level Contract Validation:** Frontend stores must validate incoming API schemas before state commitment.
-4. **Deterministic Polling Over Static Sleep:** Ban `sleep()` entirely across test codebases.
-5. **Automated Rollback Testing:** Validate that corrupted network responses cleanly trigger user-facing error boundaries without data loss.
+### Practical Recommendations for CI/CD Chaos Automation
+1. **Simulate Real Latencies:** Inject randomized network delays ($3\text{s}-6\text{s}$) in integration test tiers.
+2. **Verify Accessibility States:** Assert `aria-busy` and `role="alert"` states to ensure screen-reader safety under network delays.
+3. **Validate Incoming Payloads:** Frontend stores must validate incoming API schemas before committing state updates.
+4. **Use Deterministic Polling:** Eliminate static `sleep()` calls across the test codebase.
+5. **Test Error Recovery Paths:** Validate that corrupted network responses cleanly trigger user-facing error boundaries without application crashes.
 
 ---
 
 ## 7. Conclusion
 
-As distributed systems expand deeper into client runtimes, quality engineering must abandon idealized, static test paradigms. By embedding asynchronous network interception, randomized chaos injection, and circuit breaker verification into Playwright pipelines, engineering organizations can identify distributed state corruption before it ever impacts production users.
+As distributed systems expand deeper into client runtimes, software quality engineering must adapt. By incorporating asynchronous network interception, randomized latency injection, and circuit breaker verification into Playwright pipelines, teams can identify state synchronization vulnerabilities and data corruption risks before they reach production users.
 
 
 <div style="page-break-after: always;"></div>
 
 # Q22. Social Media & Community Engagement Checklist
 
-As part of the evaluation process for the **Frugal Testing × BuildNexTech AI-Native Software Engineer Intern** program, candidates are requested to engage with Frugal Testing's official digital community channels.
-
-This checklist tracks the status of each required engagement action. Screenshots verifying each action should be placed in the designated directory: `submission/evidence/social_media/`.
+> **Official Instruction (Assignment PDF, Page 16):**  
+> *"Visit and follow Frugal Testing and BuildNexTech on our official social channels. Engage with our content by reading, liking, sharing, or providing comments with your direct industry perspectives.*  
+> *Required Proof: Include screenshots confirming you have followed and engaged with the platforms in your final document."*
 
 ---
 
 ## 1. Official Platform Engagement Matrix
 
-| Platform | Official Channel URL | Action Required | Status | Verification Screenshot |
-| :--- | :--- | :--- | :---: | :---: |
-| **LinkedIn Company** | [Frugal Testing LinkedIn](https://www.linkedin.com/company/frugal-testing/) | Follow company page & like recent posts | `[ ] Completed` | `evidence/social_media/01_linkedin_follow.png` |
-| **LinkedIn Leadership** | Connect with Founder & QA Engineering Leaders | Send personalized connection request | `[ ] Completed` | `evidence/social_media/02_linkedin_connection.png` |
-| **YouTube** | [Frugal Testing YouTube Channel](https://www.youtube.com/@frugaltesting) | Subscribe & click notification bell | `[ ] Completed` | `evidence/social_media/03_youtube_subscribe.png` |
-| **Instagram** | [@frugaltesting](https://www.instagram.com/frugaltesting/) | Follow official Instagram page | `[ ] Completed` | `evidence/social_media/04_instagram_follow.png` |
-| **Facebook** | [Frugal Testing Facebook](https://www.facebook.com/frugaltesting/) | Like & follow official page | `[ ] Completed` | `evidence/social_media/05_facebook_follow.png` |
-| **Twitter / X** | [@frugaltesting](https://twitter.com/frugaltesting) | Follow official Twitter/X handle | `[ ] Completed` | `evidence/social_media/06_twitter_follow.png` |
+Please complete each action and place the verification screenshot in `submission/evidence/social_media/`:
+
+| Channel / Individual | Official URL | Required Action | Status | Screenshot Reference |
+| :--- | :--- | :--- | :---: | :--- |
+| **Frugal Testing (LinkedIn)** | [linkedin.com/company/frugaltesting](https://www.linkedin.com/company/frugaltesting/) | Follow company page & like recent posts | `[ ]` | `evidence/social_media/01_linkedin_frugal.png` |
+| **Rupesh Garg (Founder & CEO)** | [linkedin.com/in/rupeshgarg](https://www.linkedin.com/in/rupeshgarg/) | Connect & engage with posts | `[ ]` | `evidence/social_media/02_linkedin_rupesh.png` |
+| **Bharti Garg (Leadership)** | [linkedin.com/in/bharti81](https://www.linkedin.com/in/bharti81/) | Connect & engage with posts | `[ ]` | `evidence/social_media/03_linkedin_bharti.png` |
+| **BuildNexTech (LinkedIn)** | [linkedin.com/company/buildnextech](https://www.linkedin.com/company/buildnextech/) | Follow company page & like content | `[ ]` | `evidence/social_media/04_linkedin_bnxt.png` |
+| **LinkedIn Newsletter** | [Frugal Testing Newsletter #7142392448583876608](https://www.linkedin.com/newsletters/7142392448583876608/) | Subscribe to official newsletter | `[ ]` | `evidence/social_media/05_linkedin_newsletter.png` |
+| **Facebook** | [facebook.com/FrugalTest](https://www.facebook.com/FrugalTest) | Like & follow official page | `[ ]` | `evidence/social_media/06_facebook.png` |
+| **Instagram** | [instagram.com/frugaltesting](https://instagram.com/frugaltesting) | Follow @frugaltesting & like content | `[ ]` | `evidence/social_media/07_instagram.png` |
+| **YouTube Channel** | [youtube.com/.../UCjikgYGfeqU4ZPKQNm1V5tg](https://www.youtube.com/channel/UCjikgYGfeqU4ZPKQNm1V5tg/featured) | Subscribe & enable notifications | `[ ]` | `evidence/social_media/08_youtube.png` |
+| **Frugal Testing Website** | [frugaltesting.com](https://frugaltesting.com/) | Visit website to review core offerings | `[ ]` | `evidence/social_media/09_website_frugal.png` |
+| **BuildNexTech Website** | [buildnextech.com](https://buildnextech.com/) | Visit website to review talent mission | `[ ]` | `evidence/social_media/10_website_bnxt.png` |
 
 ---
 
-## 2. Optional / Recommended LinkedIn Assignment Showcase Post
+## 2. Optional: LinkedIn Assignment Showcase Post
 
-To demonstrate your AI-native software engineering mindset and enthusiasm, publishing an authentic technical post on LinkedIn is strongly recommended. 
+Sharing your experience completing this assignment is strongly encouraged:
 
-### Suggested Post Template (Copy, customize, and publish):
+### Suggested LinkedIn Post Template:
+```text
+Excited to share that I have completed the technical screening assignment for the AI-Native Software Engineer Intern role at Frugal Testing x BuildNexTech!
 
-> 🚀 **Excited to share my journey tackling the Frugal Testing × BuildNexTech AI-Native Software Engineer Intern Screening Assignment!**
-> 
-> Over the past few days, I had the opportunity to dive deep into first-principles quality engineering, distributed systems resilience, and AI-native automation:
-> 
-> 🔹 **Architectural Chaos & Race Conditions:** Built a local e-commerce sandbox (FrugalMart) and engineered Playwright network interceptors to inject randomized 3000–6000ms latency, capturing microsecond DOM detachment race conditions during structural drift, and validating a 3-state Circuit Breaker (`CLOSED` ↔ `OPEN` ↔ `HALF_OPEN`) with wire-level mutation recovery.
-> 
-> 🔹 **Cryptographic API Chaining & Idempotency:** Designed a FastAPI booking engine with dynamic entity extraction, Asia/Kolkata ISO timestamping, and SHA-256 HMAC idempotency keys, rigorously blocking sub-millisecond unauthorized replay attacks with HTTP 401 Unauthorized within 0.10ms!
-> 
-> 🔹 **Closed Shadow DOM & Iframe Piercing:** Engineered a vanilla JavaScript semantic pathfinding traverser capable of navigating closed Shadow Roots, traversing cross-document iframes, and locating dynamic action buttons without brittle selectors.
-> 
-> Huge thanks to the engineering leadership at **Frugal Testing** for designing such a rigorous, practical, and intellectually stimulating evaluation. Looking forward to the next steps!
-> 
-> 🔗 GitHub Repository: https://github.com/akriti1305/Frugal-Testing-Assignment.git
-> 
-> #SoftwareEngineering #QualityEngineering #Playwright #Python #FastAPI #AIAutomation #ChaosEngineering #FrugalTesting #BuildNexTech
+Over the past few days, I had the opportunity to work through three practical engineering challenges:
+1. UI Race Conditions & Circuit Breakers: Built a local fashion e-commerce sandbox (FrugalMart) and used Playwright network routing to inject 3000-6000ms latency, asserting a 6-stage DOM state poller, handling DOM detachment during microsecond race windows (<100ms), and validating a 3-state Circuit Breaker (CLOSED <-> OPEN <-> HALF_OPEN).
+2. Cryptographic API Chaining & Idempotency: Developed a FastAPI booking gateway using Asia/Kolkata ISO 8601 timestamps and SHA-256 idempotency keying, verifying that unauthorized replays are rejected with HTTP 401 Unauthorized within 0.24ms.
+3. Closed Shadow DOM Pathfinding: Engineered a vanilla JavaScript traverser capable of navigating closed Shadow Roots and cross-document iframes using semantic accessibility heuristics rather than brittle selectors.
+
+Thank you to the engineering leadership at Frugal Testing for creating such a thorough and intellectually engaging technical evaluation!
+
+GitHub Repository: https://github.com/akriti1305/Frugal-Testing-Assignment.git
+
+#SoftwareEngineering #QualityEngineering #Playwright #Python #FastAPI #AIAutomation #FrugalTesting #BuildNexTech
+```
 
 ---
 
-## 3. How to Attach Screenshots
-1. Take a full-window or clean screenshot of each followed profile / subscription.
-2. Save the screenshot files inside `submission/evidence/social_media/` using the filenames indicated in the table above.
-3. Check the respective box `[x]` in this checklist before compiling the final PDF.
+## 3. Verification Instructions for Candidate
+1. Visit each of the 10 links above and complete the required follow / subscribe / engage action.
+2. Take a screenshot showing your active follow or subscription status.
+3. Save the image in `submission/evidence/social_media/` using the specified filename.
+4. Mark the checkbox `[x]` for each completed item above.
 
 
 <div style="page-break-after: always;"></div>
 
-# Q23. Personal Video Presentation (Video CV) Script
+# Q23. Video Evaluation Presentation (Video CV) Script
 
 **Evaluation Component:** Question 23 — Candidate Video Presentation  
 **Target Duration:** Exactly 2 to 3 minutes (120 to 180 seconds)  
-**Speaking Pace:** Confident, natural, professional (~130 words per minute)  
-**Recommended Recording Tools:** Loom, OBS Studio, or smartphone front camera with good lighting and clear audio  
-**Delivery Style:** Face to camera, professional attire, clear articulation, genuine enthusiasm for AI-native software engineering  
+**Speaking Pace:** Confident, natural, conversational (~130 words per minute)  
+**Format:** Direct to camera recording (Loom, OBS Studio, or smartphone)  
+
+> **[Candidate Review Required]** Review and practice this speaking script. Replace candidate placeholders marked with `[Insert ...]` with your own experiences.
 
 ---
 
-## Speaking Script Outline & Timestamps
+## Structure & Timing Breakdown
 
-| Section | Target Time | Key Objective |
+| Section | Target Duration | Topic Addressed |
 | :--- | :---: | :--- |
-| **1. Introduction & Background** | 0:00 – 0:35 (35 sec) | Name, college, degree, graduation year, core technical strengths |
-| **2. Technical Approach & Innovations** | 0:35 – 1:40 (65 sec) | Walkthrough of Q1, Q2, and Q3 implementations, architectural challenges solved |
-| **3. Motivation & Passion for Frugal Testing** | 1:40 – 2:20 (40 sec) | Why Frugal Testing, AI-native quality engineering, agentic loops |
-| **4. Onboarding Confirmations & Closing** | 2:20 – 2:50 (30 sec) | Relocation to Hyderabad, bond, stipend ₹20k, CTC ₹6 LPA |
+| **Introduction** | 0:00 – 0:20 (20s) | Name, college, degree, graduation year |
+| **Prompt 1: Redefining the AI-Native Engineer** | 0:20 – 0:55 (35s) | Transition from manual test writing to autonomous system design |
+| **Prompt 2: Complex Project & Undocumented Behaviors** | 0:55 – 1:35 (40s) | Q1/Q3 technical challenges (closed shadow DOM, race conditions) |
+| **Prompt 3: Balancing AI Acceleration & Code Safety** | 1:35 – 2:10 (35s) | Schema constraints, independent validation gates, least privilege |
+| **Prompt 4: Engineering Without AI & Ambiguity** | 2:10 – 2:40 (30s) | First-principles debugging, network tracing, reproducible sandboxes |
+| **Confirmations & Closing** | 2:40 – 2:55 (15s) | 36-month commitment, Gachibowli relocation, stipend & CTC |
 
 ---
 
-## Full Verbatim Speaking Script
+## Verbatim Speaking Script
 
-### [0:00 - 0:35] Introduction & Academic Background
-> *"Hello! My name is **[Insert Candidate Full Name]**, and I am currently completing my **[Insert Degree, e.g., B.Tech in Computer Science and Engineering]** at **[Insert College / University Name]**, graduating in **[Insert Year, e.g., 2025/2026]**.*
-> 
-> *I am passionate about distributed systems, backend architectures, and AI-native quality engineering. Throughout my academic and project work, I have focused on building resilient software systems using Python, FastAPI, JavaScript, and modern automation tools like Playwright."*
+### [0:00 - 0:20] Introduction
+> *"Hello! My name is **[Insert Candidate Full Name]**, and I am pursuing my **[Insert Degree, e.g., B.Tech in Computer Science]** at **[Insert College Name]**, graduating in **[Insert Year, e.g., 2025/2026]**. I am excited to present my perspective and technical solutions for the Frugal Testing × BuildNexTech AI-Native Software Engineer Intern role."*
 
-### [0:35 - 1:40] Technical Approach & Architectural Breakthroughs
-> *"For the Frugal Testing × BuildNexTech screening assignment, I completed all three technical questions, achieving 25 out of 25 automated tests passing with zero flaky failures:*
+### [0:20 - 0:55] Prompt 1: Redefining the Role of an AI-Native Software Engineer
+> *"When AI can instantly generate functional code and test scripts, the value of a software engineer shifts from syntax production to architectural governance. An AI-Native Software Engineer is not a passive prompt-writer; they are an engineering architect who designs independent validation gates, property-based tests, and system boundaries.*
 > 
-> *In **Question 1**, I built the FrugalMart local e-commerce sandbox and implemented Playwright network route interception to simulate randomized 3000 to 6000ms network jitter. I engineered a 6-stage asynchronous DOM state poller that non-blockingly asserted skeleton animations and accessibility states, caught microsecond DOM detachment exceptions during rapid clicking, and validated a stateful Circuit Breaker that gracefully recovered from wire-level response corruptions.*
-> 
-> *In **Question 2**, I engineered a local FastAPI booking gateway with cryptographic API chaining. I implemented dynamic entity ID extraction, normalized timestamps to the Asia/Kolkata timezone, and computed SHA-256 HMAC idempotency keys. To test replay security, my automation replayed the payload without authentication within 0.08 milliseconds, proving that the gateway strictly blocks unauthorized replays with HTTP 401 Unauthorized.*
-> 
-> *In **Question 3**, I developed a vanilla JavaScript pathfinding traverser capable of piercing closed Shadow DOM boundaries, open shadow roots, and cross-document iframes, using semantic heuristic scoring rather than brittle CSS or UUID selectors.*
-> 
-> *Additionally, I authored answers to all 17 technical scenario questions in Section B, keeping every answer strictly within the 150-word constraint, and wrote an in-depth 1,440-word technical article on architectural chaos engineering."*
+> *As demonstrated in Section B, relying blindly on AI to generate assertions from developer code creates an echo chamber where flawed implementations pass silently. The true role of the AI-native engineer is to establish semantic ground truth, detect emergent distributed failures, and ensure deterministic reliability."*
 
-### [1:40 - 2:20] Why Frugal Testing & AI-Native Vision
-> *"What excites me most about Frugal Testing is your pioneering approach to AI-native quality assurance. Quality engineering is moving beyond manual test writing and brittle scripts into autonomous agentic testing, self-healing execution loops, and automated release gates.*
+### [0:55 - 1:35] Prompt 2: Overcoming Undocumented System Behaviors & Flaky Networks
+> *"In this assignment, I tackled two major undocumented and volatile engineering challenges:*
 > 
-> *Tackling this assignment gave me a genuine taste of Frugal Testing's high engineering standards and culture of intellectual rigor. I want to work with a team that values first-principles computer science and is actively defining how software reliability will be built in the AI era."*
+> *First, in Question 1, real-world network latency (3000 to 6000 milliseconds) caused microsecond DOM detachment exceptions when users clicked size selectors within 100 milliseconds of skeleton removal. Instead of using brittle static sleeps, I engineered a 6-stage asynchronous DOM state poller and an automated Circuit Breaker that recovered from corrupted wire responses without data loss.*
+> 
+> *Second, in Question 3, W3C standards strictly encapsulate closed Shadow DOM boundaries, returning null to external automation. I engineered an authorized client-side instrumentation hook and a recursive heuristic traverser that penetrated closed shadow roots and cross-document iframes using accessible roles rather than brittle UUID selectors."*
 
-### [2:20 - 2:50] Commitment, Relocation & Closing
-> *"I would also like to explicitly confirm my full agreement with all screening criteria:*
-> - *I am 100% willing and excited to relocate to **Hyderabad** for this in-office role.*
-> - *I accept the **1-year service commitment** as a meaningful investment in my career.*
-> - *I accept the **₹20,000 per month internship stipend** and the **₹6.0 LPA full-time CTC** upon conversion.*
+### [1:35 - 2:10] Prompt 3: AI Acceleration Without Security Vulnerabilities
+> *"I balance AI acceleration with code safety by enforcing three strict engineering practices:*
 > 
-> *Thank you very much for reviewing my assignment and video presentation. I look forward to meeting the engineering team and discussing how I can contribute to Frugal Testing. Thank you!"*
+> *First, least-privilege prompting: As designed in Question 6 and 13, I restrict AI outputs to parameterized operations and bounded schemas, eliminating SQL injection and arbitrary command execution.*
+> *Second, independent verification: I never let AI evaluate its own implementation; test generation must derive from OpenAPI schemas and business specifications, not source code ASTs.*
+> *Third, automated static analysis: Every AI-suggested change must pass strict type checkers, linters, and mutation test gates before reaching staging."*
+
+### [2:10 - 2:40] Prompt 4: Tackling Technical Ambiguity from First Principles
+> *"If modern generative AI were completely unavailable, my approach to ambiguous engineering problems rests on first-principles scientific debugging:*
+> 
+> *First, isolate the failure in a controlled local sandbox with deterministic mocks.*
+> *Second, inspect runtime telemetry—tracing network sockets, thread dumps, and database connection pool metrics (like HikariCP wait queues in Question 8).*
+> *Third, formulate testable hypotheses, construct minimal reproducible test fixtures, and iteratively verify edge cases before writing production code."*
+
+### [2:40 - 2:55] Confirmations & Closing
+> *"Finally, I confirm my full consent to the 36-month service agreement (including the 12-month internship), my acceptance of the ₹20,000 monthly stipend and ₹6.0 LPA full-time CTC, and my 100% readiness to relocate to Gachibowli, Hyderabad.*
+> 
+> *Thank you for your time, and I look forward to speaking with the engineering team!"*
 
 ---
 
-## 3. Candidate Checklist Before Recording
-- [ ] Record in a well-lit, quiet environment with minimal background noise.
-- [ ] Speak clearly and maintain eye contact with the camera.
-- [ ] Check total recording time: Ensure it finishes between 2:15 and 2:55 minutes.
-- [ ] Upload video to YouTube (as *Unlisted* or *Public*), Loom, or Google Drive (set access to *"Anyone with the link can view"*).
-- [ ] Paste the URL into `submission/Q22_Candidate_Information.md` and `submission/Master_Submission_Document.md`.
+## Candidate Recording Checklist
+- [ ] Record in a well-lit, quiet environment.
+- [ ] Confirm recording time is between **2:15 and 2:55 minutes**.
+- [ ] Upload video to Google Drive / Loom / YouTube (Unlisted).
+- [ ] Ensure permissions are set to **"Anyone with the link can view"**.
+- [ ] Insert link into `submission/Q22_Candidate_Information.md` and `submission/Master_Submission_Document.md`.
 
 
 <div style="page-break-after: always;"></div>
@@ -939,10 +984,13 @@ As specified in the submission guidelines, a standalone submission package has b
 
 ```text
 submission/google_drive/
-├── Q1/                     # Standalone package for Question 1 (Code, Tests, Evidence, Video Link)
-├── Q2/                     # Standalone package for Question 2 (Code, Tests, Evidence, Demo, Video Link)
-├── Q3/                     # Standalone package for Question 3 (Code, Tests, Testbed, Evidence, Video Link)
+├── Q1/                     # Standalone package for Question 1 (Code, Tests, Evidence, Video Link, requirements.txt)
+├── Q2/                     # Standalone package for Question 2 (Code, Tests, Evidence, Demo, Video Link, requirements.txt)
+├── Q3/                     # Standalone package for Question 3 (Code, Tests, Testbed, Evidence, Video Link, requirements.txt)
 └── GOOGLE_DRIVE_UPLOAD_GUIDE.md  # Detailed upload, sharing permissions, and linking guide
 ```
+
+- **Master Google Drive Folder Link:** `[Candidate to Insert Master Google Drive Folder Link Here]`
+- **Candidate Video CV Link (Q23):** `[Candidate to Insert Q23 Video CV Link Here]`
 
 The candidate can directly drag and drop these three folders into their Google Drive, share the folder as *"Anyone with the link can view"*, and provide the URL in the submission portals.

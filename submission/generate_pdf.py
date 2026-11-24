@@ -171,3 +171,4 @@ async def generate_pdf():
 
 if __name__ == "__main__":
     asyncio.run(generate_pdf())
+
