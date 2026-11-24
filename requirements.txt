@@ -1,0 +1,9 @@
+# Core Testing & Automation Frameworks
+playwright==1.65.2
+pytest==9.2.0
+pytest-asyncio==1.5.0
+
+# API Development & HTTP Client
+fastapi==0.165.0
+uvicorn==0.54.0
+requests==2.34.2
