@@ -55,12 +55,21 @@ Frugal-Testing-Assignment/
 │   ├── evidence/                 # Execution log, security audit log & demonstration output
 │   └── README.md                 # Complete Q2 architecture, security, and verification documentation
 │
-├── Q3-Shadow-DOM/                # [Pending Implementation]
-│   └── .gitkeep                  # Closed Shadow DOM piercing script & accessibility tree CoT system prompt
+├── Q3-Shadow-DOM/                # [100% COMPLETE & VERIFIED - 3/3 Tests Passed]
+│   ├── testbed/                  # Interactive closed/open Shadow DOM & iframe testbed (Port 8002)
+│   │   └── index.html            # Web component payment ledger sandbox with dynamic UUIDs
+│   ├── shadow_pierce.js          # Raw vanilla ECMAScript semantic traversal script
+│   ├── cot_accessibility_prompt.md # Advanced CoT non-visual accessibility system prompt
+│   ├── tests/                    # Automated Playwright test suite (3 passed)
+│   │   ├── conftest.py           # Daemon testbed server on port 8002
+│   │   └── test_q3_shadow_dom.py # Pathfinding, click action, and multi-refresh resilience
+│   ├── evidence/                 # UI screenshots and structured execution logs
+│   └── README.md                 # Complete Q3 architecture & semantic prompt documentation
 │
 └── evidence/                     # [Master Evidence Archive]
     ├── q1/                       # Mirrored FrugalMart screenshots (01-12), logs, and trace archives
-    └── q2/                       # Mirrored Q2 execution log, security audit log, and demo output
+    ├── q2/                       # Mirrored Q2 execution log, security audit log, and demo output
+    └── q3/                       # Mirrored Q3 pathfinding screenshots and execution log
 ```
 
 ---
@@ -71,8 +80,8 @@ Frugal-Testing-Assignment/
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Q1** | UI Race Conditions & Multi-Modal Visual Regressions | Python, Playwright, FastAPI, Vanilla JS | **100% Complete & Verified** | **12 / 12 (100%)** | 12 Screenshots, 2 JSONs, 2 Traces |
 | **Q2** | Cryptographic API Chaining & Idempotency Testing | Python, FastAPI, Requests, Pytest, Cryptography | **100% Complete & Verified** | **10 / 10 (100%)** | Execution Log, Audit Log, Demo Log |
-| **Q3** | Dynamic Shadow DOM Pathfinding & Semantic Prompting | Vanilla JavaScript, Non-Visual Accessibility Tree Prompts | **Pending Implementation** | Scheduled | Scheduled |
-| **Total** | **Combined Test Suite** | **Playwright + Requests + Pytest** | **22 / 22 Tests Passed** | **100% (22/22)** | All Evidence Mirrored |
+| **Q3** | Dynamic Shadow DOM Pathfinding & Semantic Prompting | Vanilla JavaScript, Non-Visual Accessibility Tree Prompts | **100% Complete & Verified** | **3 / 3 (100%)** | 2 Screenshots, Execution Log, CoT Prompt |
+| **Total** | **Combined Section A Test Suite** | **Playwright + Requests + Pytest** | **25 / 25 Tests Passed** | **100% (25/25)** | All Evidence Mirrored |
 
 ---
 

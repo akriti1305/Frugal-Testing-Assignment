@@ -1,0 +1,31 @@
+{
+  "test_suite": "Q3 Dynamic Shadow DOM Pathfinding & Semantic Prompting",
+  "total_tests": 3,
+  "results": [
+    {
+      "test_case": "nested_shadow_dom_pathfinding_and_ledger_authorization",
+      "semantic_text": "Authorize Ledger",
+      "detected_uuid": "uuid-91eef04c-253a-42e3-bcfd-70bd9a7e6ab7",
+      "role": "button",
+      "status": "PASSED"
+    },
+    {
+      "test_case": "dynamic_uuid_resilience_across_page_refreshes",
+      "refreshes_executed": 3,
+      "unique_uuids_captured": [
+        "uuid-5fbf6e98-44c5-4d7f-8de3-375266679566",
+        "uuid-307c7ea2-0bee-4c3d-bb4b-cd3a3c0aab42",
+        "uuid-cbc803c5-4982-4915-9fee-c16ab8d6f62c"
+      ],
+      "all_unique": true,
+      "pathfinding_success_rate": "100%",
+      "status": "PASSED"
+    },
+    {
+      "test_case": "closed_shadow_boundary_security_enforcement",
+      "native_shadow_root_null": true,
+      "internal_element_hidden_from_document": true,
+      "status": "PASSED"
+    }
+  ]
+}
