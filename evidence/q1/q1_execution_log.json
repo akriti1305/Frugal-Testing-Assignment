@@ -4,12 +4,12 @@
   "runs": [
     {
       "run_id": 1,
-      "selected_delay_ms": 5084,
-      "actual_delay_ms": 5089,
-      "persistence_samples": 18,
+      "selected_delay_ms": 3473,
+      "actual_delay_ms": 3482,
+      "persistence_samples": 20,
       "poll_iterations": 1,
-      "poll_duration_ms": 3497.6716000001034,
-      "reaction_delta_ms": 42.59999999962747,
+      "poll_duration_ms": 1958.068899999489,
+      "reaction_delta_ms": 40.69999999925494,
       "circuit_breaker_states": [
         "CLOSED",
         "OPEN",
@@ -22,12 +22,12 @@
     },
     {
       "run_id": 2,
-      "selected_delay_ms": 3903,
-      "actual_delay_ms": 3916,
-      "persistence_samples": 25,
+      "selected_delay_ms": 4529,
+      "actual_delay_ms": 4540,
+      "persistence_samples": 24,
       "poll_iterations": 1,
-      "poll_duration_ms": 3148.158300000432,
-      "reaction_delta_ms": 33.5,
+      "poll_duration_ms": 3158.9689000011276,
+      "reaction_delta_ms": 40.90000000037253,
       "circuit_breaker_states": [
         "CLOSED",
         "OPEN",
@@ -40,12 +40,12 @@
     },
     {
       "run_id": 3,
-      "selected_delay_ms": 3960,
-      "actual_delay_ms": 3968,
+      "selected_delay_ms": 4740,
+      "actual_delay_ms": 4750,
       "persistence_samples": 23,
       "poll_iterations": 1,
-      "poll_duration_ms": 5107.559699999911,
-      "reaction_delta_ms": 65.20000000111759,
+      "poll_duration_ms": 3319.0214000005653,
+      "reaction_delta_ms": 32.59999999962747,
       "circuit_breaker_states": [
         "CLOSED",
         "OPEN",
