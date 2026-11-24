@@ -1,0 +1,60 @@
+{
+  "test_suite": "Q2 Cryptographic API Chaining & Unauthorized Replay Testing",
+  "total_runs": 3,
+  "runs": [
+    {
+      "run_id": 1,
+      "booking_id": "bk-a3ae9448",
+      "customer_name": "Aditya Sharma 1",
+      "localized_timestamp": "2026-11-24T16:43:44.024357+05:30",
+      "sha256_idempotency_key": "3ea5e3593ded203dc526c6fb95d5f58f0a280072b0884180b26efbbea97dabe5",
+      "auth_token_masked": "ft_sec_...e3ac",
+      "put1_status": 200,
+      "put1_duration_ms": 15.29,
+      "replay_initiation_delta_ms": 0.24,
+      "replay_duration_ms": 8.78,
+      "replay_status": 401,
+      "replay_rejection_reason": "Unauthorized: Missing Authorization header",
+      "final_booking_version": 2,
+      "final_processing_count": 1,
+      "security_verdict": "SECURE_AUTH_GATE_ENFORCED (401)",
+      "status": "PASSED"
+    },
+    {
+      "run_id": 2,
+      "booking_id": "bk-555e2dc4",
+      "customer_name": "Aditya Sharma 2",
+      "localized_timestamp": "2026-11-24T16:43:44.091462+05:30",
+      "sha256_idempotency_key": "1a553a1832671dcf70005d54915d580e60907f797fe2b8148787b270b54af047",
+      "auth_token_masked": "ft_sec_...2352",
+      "put1_status": 200,
+      "put1_duration_ms": 8.5,
+      "replay_initiation_delta_ms": 0.24,
+      "replay_duration_ms": 7.38,
+      "replay_status": 401,
+      "replay_rejection_reason": "Unauthorized: Missing Authorization header",
+      "final_booking_version": 2,
+      "final_processing_count": 1,
+      "security_verdict": "SECURE_AUTH_GATE_ENFORCED (401)",
+      "status": "PASSED"
+    },
+    {
+      "run_id": 3,
+      "booking_id": "bk-b6d5776e",
+      "customer_name": "Aditya Sharma 3",
+      "localized_timestamp": "2026-11-24T16:43:44.149147+05:30",
+      "sha256_idempotency_key": "51c23fa240bf811838a1567121c2aedd560d4d05975c5d33fcc7a75c0af28b2b",
+      "auth_token_masked": "ft_sec_...f28e",
+      "put1_status": 200,
+      "put1_duration_ms": 8.07,
+      "replay_initiation_delta_ms": 0.12,
+      "replay_duration_ms": 8.27,
+      "replay_status": 401,
+      "replay_rejection_reason": "Unauthorized: Missing Authorization header",
+      "final_booking_version": 2,
+      "final_processing_count": 1,
+      "security_verdict": "SECURE_AUTH_GATE_ENFORCED (401)",
+      "status": "PASSED"
+    }
+  ]
+}

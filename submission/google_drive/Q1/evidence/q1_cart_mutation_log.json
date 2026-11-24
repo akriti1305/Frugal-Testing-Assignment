@@ -1,0 +1,128 @@
+{
+  "test_suite": "Q1 Cart Mutator State & Corrupted API Response Testing",
+  "total_scenarios": 4,
+  "scenarios": [
+    {
+      "test_case": "fractional_quantity_corruption",
+      "interception": {
+        "url": "http://127.0.0.1:8000/api/cart/items/cart-prod-101-M/quantity",
+        "method": "PUT",
+        "original_payload": {
+          "items": [
+            {
+              "item_id": "cart-prod-101-M",
+              "product_id": "prod-101",
+              "name": "Classic Oversized Heavyweight Hoodie",
+              "size": "M",
+              "price": 2499,
+              "quantity": 2,
+              "total": 4998,
+              "image": "/static/assets/prod-101.svg"
+            }
+          ],
+          "subtotal": 4998,
+          "shipping": 0,
+          "discount": 0,
+          "total": 4998,
+          "item_count": 2
+        },
+        "corrupted_payload": {
+          "items": [
+            {
+              "item_id": "cart-prod-101-M",
+              "product_id": "prod-101",
+              "name": "Classic Oversized Heavyweight Hoodie",
+              "size": "M",
+              "price": 2499,
+              "quantity": 2.5,
+              "total": 4998,
+              "image": "/static/assets/prod-101.svg"
+            }
+          ],
+          "subtotal": 4998,
+          "shipping": 0,
+          "discount": 0,
+          "total": 4998,
+          "item_count": 2
+        },
+        "corruption_type": "FRACTIONAL_QUANTITY (2.5)"
+      },
+      "retained_valid_qty": "1",
+      "backend_authoritative_qty": 2,
+      "reconciled_qty": "2",
+      "status": "PASSED"
+    },
+    {
+      "test_case": "mismatched_price_corruption",
+      "interception": {
+        "original_payload": {
+          "items": [
+            {
+              "item_id": "cart-prod-101-M",
+              "product_id": "prod-101",
+              "name": "Classic Oversized Heavyweight Hoodie",
+              "size": "M",
+              "price": 2499,
+              "quantity": 2,
+              "total": 4998,
+              "image": "/static/assets/prod-101.svg"
+            }
+          ],
+          "subtotal": 4998,
+          "shipping": 0,
+          "discount": 0,
+          "total": 4998,
+          "item_count": 2
+        },
+        "corrupted_payload": {
+          "items": [
+            {
+              "item_id": "cart-prod-101-M",
+              "product_id": "prod-101",
+              "name": "Classic Oversized Heavyweight Hoodie",
+              "size": "M",
+              "price": 2499,
+              "quantity": 2,
+              "total": 99999,
+              "image": "/static/assets/prod-101.svg"
+            }
+          ],
+          "subtotal": 99999,
+          "shipping": 0,
+          "discount": 0,
+          "total": 99999,
+          "item_count": 2
+        },
+        "corruption_type": "MISMATCHED_PRICE_CALCULATION (99999)"
+      },
+      "rendered_item_total": "\n              \u20b92,499\n            ",
+      "status": "PASSED"
+    },
+    {
+      "test_case": "normal_response_control",
+      "quantity_after_increment": 2,
+      "subtotal": "\u20b94,998",
+      "error_banner_mounted": false,
+      "status": "PASSED"
+    },
+    {
+      "test_case": "complete_sequential_q1_e2e_workflow",
+      "latency_ms": 3969,
+      "reaction_delta_ms": 41.09999999962747,
+      "circuit_breaker_transitions": [
+        "CLOSED",
+        "OPEN",
+        "HALF_OPEN",
+        "HALF_OPEN",
+        "CLOSED"
+      ],
+      "circuit_breaker_final": "CLOSED",
+      "initial_cart_qty": 1,
+      "corrupted_qty_injected": 2.5,
+      "retained_qty_during_alert": 1,
+      "final_reconciled_qty": 2,
+      "final_subtotal": "\u20b94,998",
+      "status": "PASSED"
+    }
+  ]
+}

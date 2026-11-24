@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FrugalMart — AI-Native Fashion Marketplace Sandbox</title>
+  <meta name="description" content="Controlled fashion e-commerce sandbox for Q1 UI race conditions, structural drift, and payload corruption testing." />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="top-nav">
+    <div class="nav-container">
+      <div class="brand-section">
+        <a href="/" class="brand-logo" aria-label="FrugalMart Home">
+          <span>🛍️</span>
+          <span>Frugal<span class="brand-highlight">Mart</span></span>
+        </a>
+        <span class="brand-pill">Q1 Sandbox</span>
+      </div>
+
+      <div class="search-section">
+        <div class="search-wrapper">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="search-products"
+            class="search-input"
+            data-testid="search-input"
+            placeholder="Search apparel, footwear, accessories..."
+            aria-label="Search products"
+          />
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <!-- Controlled Structural Drift Test Mode Toggle -->
+        <button
+          type="button"
+          id="test-mode-drift-pill"
+          class="drift-mode-pill"
+          data-testid="test-mode-drift-pill"
+          aria-pressed="false"
+          title="Toggle controlled Q1 structural drift (element re-hydration within 50ms)"
+        >
+          <span class="drift-dot" aria-hidden="true"></span>
+          <span class="pill-status">DRIFT: OFF</span>
+        </button>
+
+        <!-- Cart Drawer Toggle -->
+        <button
+          type="button"
+          id="btn-cart-toggle"
+          class="btn-cart"
+          data-testid="cart-toggle-btn"
+          aria-label="View Shopping Cart"
+        >
+          <span class="cart-icon" aria-hidden="true">🛒</span>
+          <span class="cart-label">Bag</span>
+          <span
+            id="cart-badge-count"
+            class="cart-badge"
+            data-testid="cart-badge"
+            aria-label="0 items in cart"
+          >0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Category Filter Strip -->
+  <nav class="filter-strip" aria-label="Product categories">
+    <div class="filter-container">
+      <button type="button" class="cat-pill active" data-category="all">All Styles</button>
+      <button type="button" class="cat-pill" data-category="Hoodies">Hoodies</button>
+      <button type="button" class="cat-pill" data-category="Shirts">Shirts</button>
+      <button type="button" class="cat-pill" data-category="Trousers">Trousers</button>
+      <button type="button" class="cat-pill" data-category="Footwear">Footwear</button>
+      <button type="button" class="cat-pill" data-category="T-Shirts">T-Shirts</button>
+      <button type="button" class="cat-pill" data-category="Jackets">Jackets</button>
+      <button type="button" class="cat-pill" data-category="Knitwear">Knitwear</button>
+    </div>
+  </nav>
+
+  <!-- Main Content Layout -->
+  <main class="main-layout">
+    <div class="catalog-header">
+      <div>
+        <h1 class="catalog-title">Curated Contemporary Fashion</h1>
+        <p class="catalog-subtitle">High-concurrency micro-frontend sandbox engineered for asynchronous race validation</p>
+      </div>
+    </div>
+
+    <!-- Product Grid Container with aria-busy for anti-AI state assertions -->
+    <section
+      id="product-catalog-container"
+      class="product-grid"
+      data-testid="product-grid"
+      role="region"
+      aria-label="Product Catalog"
+      aria-busy="true"
+      aria-live="polite"
+    >
+      <!-- Pre-rendered SSR loading skeletons (verified during network latency injection) -->
+      <article class="product-card skeleton-card" data-testid="product-skeleton" aria-hidden="true"><div class="skeleton-image skeleton-shimmer"></div><div class="skeleton-body"><div class="skeleton-line skeleton-tag skeleton-shimmer"></div><div class="skeleton-line skeleton-title skeleton-shimmer"></div><div class="skeleton-line skeleton-subtitle skeleton-shimmer"></div><div class="skeleton-line skeleton-price skeleton-shimmer"></div><div class="skeleton-sizes"><span class="skeleton-size-pill skeleton-shimmer"></span><span class="skeleton-size-pill skeleton-shimmer"></span><span class="skeleton-size-pill skeleton-shimmer"></span><span class="skeleton-size-pill skeleton-shimmer"></span></div><div class="skeleton-line skeleton-btn skeleton-shimmer"></div></div></article>
+      <article class="product-card skeleton-card" data-testid="product-skeleton" aria-hidden="true"><div class="skeleton-image skeleton-shimmer"></div><div class="skeleton-body"><div class="skeleton-line skeleton-tag skeleton-shimmer"></div><div class="skeleton-line skeleton-title skeleton-shimmer"></div><div class="skeleton-line skeleton-subtitle skeleton-shimmer"></div><div class="skeleton-line skeleton-price skeleton-shimmer"></div><div class="skeleton-sizes"><span class="skeleton-size-pill skeleton-shimmer"></span><span class="skeleton-size-pill skeleton-shimmer"></span><span class="skeleton-size-pill skeleton-shimmer"></span><span class="skeleton-size-pill skeleton-shimmer"></span></div><div class="skeleton-line skeleton-btn skeleton-shimmer"></div></div></article>
+      <article class="product-card skeleton-card" data-testid="product-skeleton" aria-hidden="true"><div class="skeleton-image skeleton-shimmer"></div><div class="skeleton-body"><div class="skeleton-line skeleton-tag skeleton-shimmer"></div><div class="skeleton-line skeleton-title skeleton-shimmer"></div><div class="skeleton-line skeleton-subtitle skeleton-shimmer"></div><div class="skeleton-line skeleton-price skeleton-shimmer"></div><div class="skeleton-sizes"><span class="skeleton-size-pill skeleton-shimmer"></span><span class="skeleton-size-pill skeleton-shimmer"></span><span class="skeleton-size-pill skeleton-shimmer"></span><span class="skeleton-size-pill skeleton-shimmer"></span></div><div class="skeleton-line skeleton-btn skeleton-shimmer"></div></div></article>
+      <article class="product-card skeleton-card" data-testid="product-skeleton" aria-hidden="true"><div class="skeleton-image skeleton-shimmer"></div><div class="skeleton-body"><div class="skeleton-line skeleton-tag skeleton-shimmer"></div><div class="skeleton-line skeleton-title skeleton-shimmer"></div><div class="skeleton-line skeleton-subtitle skeleton-shimmer"></div><div class="skeleton-line skeleton-price skeleton-shimmer"></div><div class="skeleton-sizes"><span class="skeleton-size-pill skeleton-shimmer"></span><span class="skeleton-size-pill skeleton-shimmer"></span><span class="skeleton-size-pill skeleton-shimmer"></span><span class="skeleton-size-pill skeleton-shimmer"></span></div><div class="skeleton-line skeleton-btn skeleton-shimmer"></div></div></article>
+      <article class="product-card skeleton-card" data-testid="product-skeleton" aria-hidden="true"><div class="skeleton-image skeleton-shimmer"></div><div class="skeleton-body"><div class="skeleton-line skeleton-tag skeleton-shimmer"></div><div class="skeleton-line skeleton-title skeleton-shimmer"></div><div class="skeleton-line skeleton-subtitle skeleton-shimmer"></div><div class="skeleton-line skeleton-price skeleton-shimmer"></div><div class="skeleton-sizes"><span class="skeleton-size-pill skeleton-shimmer"></span><span class="skeleton-size-pill skeleton-shimmer"></span><span class="skeleton-size-pill skeleton-shimmer"></span><span class="skeleton-size-pill skeleton-shimmer"></span></div><div class="skeleton-line skeleton-btn skeleton-shimmer"></div></div></article>
+      <article class="product-card skeleton-card" data-testid="product-skeleton" aria-hidden="true"><div class="skeleton-image skeleton-shimmer"></div><div class="skeleton-body"><div class="skeleton-line skeleton-tag skeleton-shimmer"></div><div class="skeleton-line skeleton-title skeleton-shimmer"></div><div class="skeleton-line skeleton-subtitle skeleton-shimmer"></div><div class="skeleton-line skeleton-price skeleton-shimmer"></div><div class="skeleton-sizes"><span class="skeleton-size-pill skeleton-shimmer"></span><span class="skeleton-size-pill skeleton-shimmer"></span><span class="skeleton-size-pill skeleton-shimmer"></span><span class="skeleton-size-pill skeleton-shimmer"></span></div><div class="skeleton-line skeleton-btn skeleton-shimmer"></div></div></article>
+      <article class="product-card skeleton-card" data-testid="product-skeleton" aria-hidden="true"><div class="skeleton-image skeleton-shimmer"></div><div class="skeleton-body"><div class="skeleton-line skeleton-tag skeleton-shimmer"></div><div class="skeleton-line skeleton-title skeleton-shimmer"></div><div class="skeleton-line skeleton-subtitle skeleton-shimmer"></div><div class="skeleton-line skeleton-price skeleton-shimmer"></div><div class="skeleton-sizes"><span class="skeleton-size-pill skeleton-shimmer"></span><span class="skeleton-size-pill skeleton-shimmer"></span><span class="skeleton-size-pill skeleton-shimmer"></span><span class="skeleton-size-pill skeleton-shimmer"></span></div><div class="skeleton-line skeleton-btn skeleton-shimmer"></div></div></article>
+      <article class="product-card skeleton-card" data-testid="product-skeleton" aria-hidden="true"><div class="skeleton-image skeleton-shimmer"></div><div class="skeleton-body"><div class="skeleton-line skeleton-tag skeleton-shimmer"></div><div class="skeleton-line skeleton-title skeleton-shimmer"></div><div class="skeleton-line skeleton-subtitle skeleton-shimmer"></div><div class="skeleton-line skeleton-price skeleton-shimmer"></div><div class="skeleton-sizes"><span class="skeleton-size-pill skeleton-shimmer"></span><span class="skeleton-size-pill skeleton-shimmer"></span><span class="skeleton-size-pill skeleton-shimmer"></span><span class="skeleton-size-pill skeleton-shimmer"></span></div><div class="skeleton-line skeleton-btn skeleton-shimmer"></div></div></article>
+    </section>
+
+    <!-- Empty Search Results State -->
+    <div id="catalog-empty-search" style="display: none; text-align: center; padding: 3rem 1rem;">
+      <p style="font-size: 1.1rem; font-weight: 600; color: var(--text-muted);">No products match your search query.</p>
+    </div>
+  </main>
+
+  <!-- Shopping Cart Slide-Over Drawer -->
+  <div
+    id="cart-drawer-backdrop"
+    class="cart-drawer-backdrop"
+    aria-hidden="true"
+    role="presentation"
+  >
+    <aside
+      id="cart-drawer"
+      class="cart-drawer"
+      data-testid="cart-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cart-heading"
+    >
+      <div class="cart-header">
+        <h2 id="cart-heading" class="cart-header-title">Your Shopping Bag</h2>
+        <button
+          type="button"
+          id="btn-close-cart"
+          class="btn-close-cart"
+          data-testid="close-cart-btn"
+          aria-label="Close Shopping Bag"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Accessible Defensive Cart Error Boundary Banner -->
+      <div
+        id="cart-error-banner"
+        class="cart-error-banner"
+        data-testid="cart-error-banner"
+        role="alert"
+        aria-live="assertive"
+      >
+        <!-- Populated dynamically when payload corruption is detected -->
+      </div>
+
+      <!-- Cart Body: Items List or Empty State -->
+      <div class="cart-body">
+        <div id="cart-empty-state" class="cart-empty">
+          <span class="cart-empty-icon">🛍️</span>
+          <p>Your bag is currently empty</p>
+          <small>Add items from the catalog to see them here.</small>
+        </div>
+        <div id="cart-items-container" class="cart-items-list" data-testid="cart-items-list">
+          <!-- Cart items rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Cart Footer / Summary -->
+      <div id="cart-footer-summary" class="cart-footer" style="display: none;">
+        <div class="cart-summary-line">
+          <span>Subtotal</span>
+          <span id="cart-subtotal-val" data-testid="cart-subtotal-val">₹0</span>
+        </div>
+        <div class="cart-summary-line">
+          <span>Standard Delivery</span>
+          <span id="cart-shipping-val" data-testid="cart-shipping-val">FREE</span>
+        </div>
+        <div class="cart-summary-line cart-summary-total">
+          <span>Estimated Total</span>
+          <span id="cart-total-val" data-testid="cart-total-val">₹0</span>
+        </div>
+        <button
+          type="button"
+          class="btn-checkout"
+          data-testid="checkout-btn"
+          onclick="alert('Sandbox checkout: transaction validated.')"
+        >
+          Proceed to Checkout
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Accessible Toast Announcer -->
+  <div
+    id="toast-announcer"
+    class="toast-banner"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+  ></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p><strong>FrugalMart</strong> — Controlled Sandbox Environment for Frugal Testing Technical Evaluation.</p>
+    <p style="margin-top: 0.35rem; font-size: 0.78rem;">Designed to demonstrate state polling, structural drift interception, and payload corruption defense.</p>
+  </footer>
+
+  <!-- Scripts: State -> Catalog -> Cart -> Orchestrator -->
+  <script src="/static/js/state.js"></script>
+  <script src="/static/js/catalog.js"></script>
+  <script src="/static/js/cart.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
+

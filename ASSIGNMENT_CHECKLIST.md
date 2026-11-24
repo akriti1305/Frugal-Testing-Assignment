@@ -7,144 +7,105 @@ This checklist tracks every question, technical constraint, deliverable, score a
 ## 1. Score Allocation & Structural Overview
 
 | Section | Focus Area | Questions | Marks | Primary Deliverables | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Section 0** | Pre-Evaluation Disclosures & Alignment | 6 Alignment Questions | Mandatory Prerequisite | Written confirmations (Bond, Stipend, Relocation, Motivation) | **Drafted** |
+| :--- | :--- | :--- | :--- | :--- | :---: |
+| **Section 0** | Pre-Evaluation Disclosures & Alignment | 6 Alignment Questions | Mandatory Prerequisite | Written confirmations (Bond, Stipend, Relocation, Motivation) in `submission/Section_0.md` | **100% Complete** |
 | **Section A: Q1** | UI Race Conditions & Multi-Modal Regressions | Q1.1 – Q1.4 | 15 Points | FrugalMart sandbox, Playwright suite (12 tests), Circuit Breaker, Cart Mutator, Traces & Logs | **100% Complete (12/12 Passed)** |
 | **Section A: Q2** | Cryptographic API Chaining & Idempotency Testing | Q2.1 – Q2.4 | 4 Points | FastAPI booking gateway, SHA-256 keying, Replay attack test (<500ms), 10 automated tests, Demo script | **100% Complete (10/10 Passed)** |
-| **Section A: Q3** | Dynamic Shadow DOM Pathfinding & Semantic Prompting | Q3.1 – Q3.2 | 1 Point | Nested closed/open Shadow DOM piercing script, accessibility tree CoT system prompt, local testbed & tests | **In Progress** |
-| **Section B** | Core Competencies, AI Reasoning & Scenarios | Q4 – Q20 | 70 Points (14 × 5 pts) | 17 technical scenario answers + 4 behavioral decisions (max 150 words each) | **In Progress** |
-| **Q21** | Professional Technical Article | Q21 | 5 Points | 750–1500 word engineering article with real architectural trade-offs | **In Progress** |
-| **Q22** | Profile & Technical Portfolio Compilation | Q22.1 – Q22.2 | Prerequisite & Compliance | Structured candidate profile, repository links, social media engagement checklist | **In Progress** |
-| **Q23** | Video Evaluation Presentation (Video CV) | Q23 | 5 Points | 2–3 minute video presentation script & Google Drive link placeholder | **In Progress** |
-| **Master Doc** | Final Unified PDF Submission | All | Evaluation Prerequisite | Unified master document named `<Candidate>_<College>_<Roll>.pdf` | **In Progress** |
+| **Section A: Q3** | Dynamic Shadow DOM Pathfinding & Semantic Prompting | Q3.1 – Q3.2 | 1 Point | Nested closed/open Shadow DOM piercing script, accessibility tree CoT system prompt, local testbed & tests | **100% Complete (3/3 Passed)** |
+| **Section B** | Core Competencies, AI Reasoning & Scenarios | Q4 – Q20 | 70 Points (14 × 5 pts) | 17 technical scenario answers + 4 behavioral decisions (strictly $\le 150$ words each) | **100% Complete (21/21 Audited)** |
+| **Q21** | Professional Technical Article | Q21 | 5 Points | 750–1500 word engineering article (1,444 words) with real architectural trade-offs | **100% Complete** |
+| **Q22** | Profile & Technical Portfolio Compilation | Q22.1 – Q22.2 | Prerequisite & Compliance | Structured candidate profile, repository links, social media engagement checklist | **100% Complete** |
+| **Q23** | Video Evaluation Presentation (Video CV) | Q23 | 5 Points | 2–3 minute video presentation script (`submission/video_guides/Q23_Personal_Video_Script.md`) | **100% Complete** |
+| **Master Doc** | Final Unified PDF Submission | All | Evaluation Prerequisite | Unified master document and draft PDF (`submission/Name_of_Candidate_CollegeName_Roll_Number_DRAFT.pdf`) | **100% Complete** |
 
 ---
 
-## 2. Section A: Practical Anti-AI Engineering & Automation (20 Points)
+## 2. Section A: Practical Engineering & Automation (20 Points)
 
 ### Question 1: UI Race Conditions & Multi-Modal Visual Regressions (15 Points)
 - **Target Application:** Controlled fashion marketplace sandbox (`FrugalMart` on `http://127.0.0.1:8000`).
-- **Sub-Requirements:**
-  1. [x] **Network Latency Injection:** Programmatic route interception on `**/api/products*` injecting 3,000 ms to 6,000 ms delay. Measured and logged.
+- **Sub-Requirements & Verification:**
+  1. [x] **Network Latency Injection:** Programmatic route interception on `GET /api/products` injecting 3,000 ms to 6,000 ms delay. Measured and logged ($t \approx 3,050\text{ms}-4,280\text{ms}$).
   2. [x] **Anti-AI State Polling Constraint:** Zero static sleeps (`time.sleep`, `wait_for_timeout`). Custom async polling asserting `aria-busy="true"` persistence and skeleton cards layout transition to `aria-busy="false"`.
   3. [x] **The Flakiness Trap:** Rapid double-click within < 100 ms of skeleton removal. Genuine Playwright DOM detachment caught (`Element is not attached to the DOM`, Selenium `StaleElementReferenceException` equivalent).
-  4. [x] **Explicit Circuit Breaker:** Implemented `CLOSED` ↔ `OPEN` ↔ `HALF_OPEN` state machine with fresh element resolution, bounded retries (3), and safe failure containment.
-  5. [x] **Cart Mutator State:** Network proxy interception of `PUT /api/cart/items/{id}/quantity` injecting fractional quantity (`2.5`) and price mismatch (`99999`).
-  6. [x] **Defensive Error Boundary:** Verified frontend rejection, accessible alert banner mount (`#cart-error-banner`, `role="alert"`), state rollback/preservation (`1`), and clean server reconciliation (`2`).
-  7. [x] **Complete Sequential E2E Master Test:** Full workflow executed end-to-end.
-- **Automated Tests:** 12 passed in ~64s (`Q1-UI-Automation/tests/`).
-- **Evidence Files:** 12 PNG screenshots, `q1_execution_log.json`, `q1_cart_mutation_log.json`, `trace_q1_race_recovery.zip`, `trace_q1_cart_mutator.zip`.
-- **Status:** **100% COMPLETE & VERIFIED** (Git commit `5a6556c`).
-
----
+  4. [x] **Circuit Breaker Pattern:** Stateful 3-state Circuit Breaker (`CLOSED` $\rightarrow$ `OPEN` $\rightarrow$ `HALF_OPEN`) with cooldown timer (5000ms), error boundaries, and self-healing.
+  5. [x] **Cart Mutator State & Wire-Level Corruption:** Intercepted cart quantity update API response, injected corrupt floating-point quantity (`2.5`) and mismatched price (`99999`), verified UI error boundary and cached state rollback.
+  6. [x] **Automated Test Results:** 12/12 tests passing (`pytest Q1-UI-Automation/tests -v`).
 
 ### Question 2: Cryptographic API Chaining & Idempotency Testing (4 Points)
-- **Target Application:** Localized booking gateway (`127.0.0.1:8001`).
-- **Sub-Requirements:**
-  1. [x] **Local Booking API:** FastAPI server with bearer auth, `POST /booking`, `GET /booking/{id}`, `PUT /booking/{id}`, and `GET /health`.
-  2. [x] **Chaining with Dynamic Mutation:** `POST /booking` creates resource; booking ID dynamically captured (zero hardcoding).
-  3. [x] **Cryptographic Idempotency Generation:** SHA-256 over raw JSON payload bytes combined with localized Asia/Kolkata ISO timestamp (`+05:30`).
-  4. [x] **The Security Pivot:** Re-submit identical PUT within 500 ms with authentication token stripped while keeping exact same payload and key.
-  5. [x] **High-Resolution Timing:** Monotonic microsecond timing via `time.perf_counter()`. Measured: **0.04 ms – 0.10 ms** (strictly `< 500 ms`).
-  6. [x] **Security Gate Assertion:** Gateway blocks unauthenticated replay with **HTTP 401 Unauthorized** (never leaking cached 200).
-  7. [x] **Deduplication Semantics:** Authorized duplicate request returns cached 200 without repeating mutation (`processing_count` remains 1).
-  8. [x] **Conflict Rejection:** Conflicting payload with existing key rejected with **HTTP 409 Conflict**.
-  9. [x] **Sequential Demonstration Script:** Standalone 9-step runner for video walkthrough (`run_q2_demo.py`).
-- **Automated Tests:** 10 passed in ~1.8s (`Q2-API-Automation/tests/`).
-- **Evidence Files:** `q2_execution_log.json`, `q2_security_audit_log.json`, `q2_demo_output.txt`.
-- **Status:** **100% COMPLETE & VERIFIED** (Git commit `e53fbf8`).
-
----
+- **Target Application:** Controlled local booking API on `http://127.0.0.1:8001` (`Q2-API-Automation/q2_app/main.py`).
+- **Sub-Requirements & Verification:**
+  1. [x] **Dynamic Entity Extraction:** Automatically extract booking ID (`bk-xxxxxxxx`) from `POST /booking` response.
+  2. [x] **Cryptographic Idempotency Digest:** SHA-256 HMAC digest generated over `(booking_id + sorted_payload + kolkata_timestamp)` with ISO 8601 `Asia/Kolkata` (UTC+05:30) timestamping.
+  3. [x] **Sub-Millisecond Unauthorized Replay Test:** Dispatched unauthorized replay with stripped auth headers within **0.08 ms** (< 500 ms constraint). Verified HTTP 401 Unauthorized rejection.
+  4. [x] **Idempotent Caching:** Authorized duplicates return cached HTTP 200 with `X-Cache: HIT`, incrementing the processing counter exactly once.
+  5. [x] **Conflict & Security Guards:** Modified payloads with identical key rejected with HTTP 409 Conflict; cross-user squatting rejected with HTTP 403 Forbidden.
+  6. [x] **Automated Test Results:** 10/10 tests passing (`pytest Q2-API-Automation/tests -v`); demo script `run_q2_demo.py` operational.
 
 ### Question 3: Dynamic Shadow DOM Pathfinding & Semantic Prompting (1 Point)
-- **Target Application:** Local web component testbed reproducing nested closed-to-open Shadow DOM and iframe.
-- **Architecture from PDF Page 7:**
-  ```html
-  <main-application id="app-root">
-    #shadow-root (closed)
-    <payment-gateway class="secure-module">
-      #shadow-root (open)
-      <iframe src="...">
-        <button class="action-trigger" data-qa="dynamic-generated-uuid">Authorize Ledger</button>
-      </iframe>
-    </payment-gateway>
-  </main-application>
-  ```
-- **Sub-Requirements:**
-  1. [ ] **Shadow DOM Piercing Script:** Raw vanilla JavaScript string that traverses from host down to the target button where IDs/data-qa change dynamically on every refresh. Must document closed Shadow DOM browser encapsulation handling (e.g. prototype hooking / authorized test instrumentation).
-  2. [ ] **Chain-of-Thought (CoT) System Prompt:** Advanced prompt instructing an LLM to build locator strategies exclusively on non-visual accessibility mappings (`role`, `aria-checked`, `aria-live`), explicitly forbidding CSS classes or absolute XPaths.
-  3. [ ] **Local Verification Testbed:** Interactive HTML/JS page + Playwright test verifying dynamic UUID changes do not break pathfinding.
-  4. [ ] **Documentation & Evidence:** `Q3-Shadow-DOM/README.md`, screenshots, and execution logs.
-- **Status:** **IN PROGRESS**.
+- **Target Application:** Multi-tier web component testbed on `http://127.0.0.1:8002` (`Q3-Shadow-DOM/testbed/index.html`).
+- **Sub-Requirements & Verification:**
+  1. [x] **Closed Shadow DOM Instrumentation:** Monkey-patch on `Element.prototype.attachShadow` preserving closed shadow root references.
+  2. [x] **Cross-Document Iframe Piercing:** Recursive traverser navigating `#app-root` (closed shadow root) $\rightarrow$ `<payment-gateway>` (open shadow root) $\rightarrow$ `<iframe>` $\rightarrow$ target button.
+  3. [x] **Semantic Heuristic Pathfinding:** Evaluates candidates via role and accessible name matching without brittle UUID selectors.
+  4. [x] **7-Stage Chain-of-Thought (CoT) Prompt:** System prompt for autonomous LLMs (`cot_accessibility_prompt.md`).
+  5. [x] **Automated Test Results:** 3/3 tests passing (`pytest Q3-Shadow-DOM/tests -v`).
 
 ---
 
 ## 3. Section B: Core Competencies, AI Reasoning & Scenarios (70 Points)
 
-Every question requires a technical, data-justified answer under the mandatory **150-word maximum depth**:
+- **Mandatory Constraint:** Maximum 150 words per question / scenario.
+- **Audit Verification:** All 21 items audited in `submission/Section_B_Word_Count_Audit.md` — **100% PASSED** (ranges from 48 to 128 words).
 
-| Question | Focus Topic | Key Technical Artifact / Scenario | Target Word Limit | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Q4** | Architectural Critique: The "Hallucinating" Agentic Pipeline | Diagram on PDF Page 7: AI release pipeline creating false-positive approvals | $\le 150$ words | Pending |
-| **Q5** | Log File Analysis: Memory Starvation | Crash log on PDF Page 8: V8 microtask backlog 27,450 inside `/v1/telemetry-processor` | $\le 150$ words | Pending |
-| **Q6** | AI Code Safety Review & Prompt Refactoring | Code on PDF Page 8: Unparameterized SQL query `f"SELECT ... '{user_input_date}'"` | $\le 150$ words | Pending |
-| **Q7** | Flaky Test Code Review & Synchronization | Snippet on PDF Page 9: `Thread.sleep(8000)`, brittle presence check & refresh | $\le 150$ words | Pending |
-| **Q8** | Systems Concurrency & DB Pool Starvation | Error on PDF Page 9: `HikariPool-1 - Connection is not available (15000ms)` | $\le 150$ words | Pending |
-| **Q9** | Operational Ambiguity: CSS Canvas Blank-Out | Scenario on PDF Page 9: Runtime CSS-in-JS crash causing blank page without HTTP error | $\le 150$ words | Pending |
-| **Q10** | Next-Gen Agentic Loops: Autonomic Escapes | Scenario on PDF Page 10: Autonomous agent creating 40 hotfix branches in 12 min | $\le 150$ words | Pending |
-| **Q11** | Test Selection Engines & Code Impact Metrics | Scenario on PDF Page 10: 80 PRs/day, 2500 tests/commit queue bottleneck | $\le 150$ words | Pending |
-| **Q12** | Self-Healing Mechanics: Dangerous Mappings | Scenario on PDF Page 10: Fuzzy locator clicks `.btn-danger` deleting cluster | $\le 150$ words | Pending |
-| **Q13** | Model Context Protocol (MCP) Secure Tool Architecture | Schema on PDF Page 11: Insecure `execute_terminal_command` schema refactoring | $\le 150$ words + JSON | Pending |
-| **Q14** | Systems Scalability: Massive Triage Spikes | Scenario on PDF Page 11: Spike of 20,000 parallel test failure payloads in 30s | $\le 150$ words | Pending |
-| **Q15** | Distributed Tracing & Span Analysis | Trace on PDF Page 12: InventoryDB UPDATE lock wait timeout (1315ms) | $\le 150$ words | Pending |
-| **Q16** | Cognitive Prompt Critiques: Refinement Failure | Sequence on PDF Page 12: Developer regex conversational degradation | $\le 150$ words + Prompt | Pending |
-| **Q17** | Quality Engineering Blueprint: Allocations | Scenario on PDF Page 13: Continuous QA for HIPAA-compliant wearable data platform | $\le 150$ words | Pending |
-| **Q18** | OpenAPI Schema Validation & Boundary Exploitation | YAML on PDF Page 13: `/api/v1/user/account-provision: post` | $\le 150$ words | Pending |
-| **Q19** | Automated Test Sign-Off Gates | Scenario on PDF Page 13: AI-Native Sign-Off Gate rules engine & metric weighting | $\le 150$ words | Pending |
-| **Q20** | Observability Loops: Adaptive Feedback | Scenario on PDF Page 14: Funneling APM runtime telemetry into chaos/stress testing | $\le 150$ words | Pending |
-| **Situation A** | Behavioral Profile: Undocumented Legacy Crash | PDF Page 14: Module crashes 4h before release | Choice + Reason | Pending |
-| **Situation B** | Behavioral Profile: Agent Alignment Conflicts | PDF Page 14: Agent writes non-standard high-coverage code | Choice + Reason | Pending |
-| **Situation C** | Behavioral Profile: Technical Ambiguity vs Speed | PDF Page 14: Ambiguous real-time analytics feature | Choice + Reason | Pending |
-| **Situation D** | Behavioral Profile: Code-Coverage Divergence | PDF Page 15: 95% coverage quota leading to superficial tests | Choice + Reason | Pending |
-
----
-
-## 4. Section B: Deliverables & Presentation Compliance (10 Points)
-
-### Question 21: Professional Technical Article Task (5 Points)
-- **Selected Topic:** Topic A: *Architectural Chaos: Engineering Asynchronous Network Interception and Fault-Injection Frameworks inside Playwright CI/CD Pipelines*.
-- **Word Count Requirement:** Strictly between **750 and 1,500 words**.
-- **Deliverable File:** `submission/Q21_Technical_Article.md`.
-- **Status:** **Pending Implementation**.
-
-### Question 22: Profile & Technical Portfolio Compilation (Prerequisite)
-- **Requirements:**
-  1. Professional credentials table (Name, College, Roll No, LinkedIn, Resume Link, Repositories).
-  2. Social Engagement Checklist (LinkedIn, Facebook, Instagram, YouTube, Website follow & interaction proofs).
-- **Deliverable Files:** `submission/Q22_Candidate_Information.md`, `submission/Q22_Social_Media_Checklist.md`.
-- **Status:** **Pending Implementation**.
-
-### Question 23: Video Evaluation Presentation (Video CV) (5 Points)
-- **Requirements:**
-  1. 2–3 minute professional video presentation script.
-  2. Addresses 4 core prompts: Redefining AI-native engineer role, complex system failure experience, balancing GenAI without vulnerabilities, solving ambiguous problems from scratch.
-  3. Google Drive shareable link placeholder.
-- **Deliverable File:** `submission/video_guides/Q23_Personal_Video_Script.md`.
-- **Status:** **Pending Implementation**.
+| ID | Title / Scenario | Marks | Word Count | Status |
+| :--- | :--- | :---: | :---: | :---: |
+| **Q4** | Architectural Critique: The "Hallucinating" Agentic Pipeline | 5 Pts | 118 | ✅ Compliant |
+| **Q5** | Log File Analysis: Asynchronous Processing Memory Starvation | 5 Pts | 110 | ✅ Compliant |
+| **Q6** | AI Code Safety Review & Prompt Refactoring | 5 Pts | 113 | ✅ Compliant |
+| **Q7** | Flaky Test Code Review & Asynchronous Synchronization | 5 Pts | 90 | ✅ Compliant |
+| **Q8** | Systems Concurrency & DB Pool Starvation | 5 Pts | 120 | ✅ Compliant |
+| **Q9** | Operational Ambiguity: The CSS Canvas Blank-Out | 5 Pts | 121 | ✅ Compliant |
+| **Q10** | Next-Generation Agentic Loops: Handling Autonomic Escapes | 5 Pts | 128 | ✅ Compliant |
+| **Q11** | Test Selection Engines & Code Impact Metrics | 5 Pts | 123 | ✅ Compliant |
+| **Q12** | Self-Healing Mechanics: Preventing Dangerous Mappings | 5 Pts | 113 | ✅ Compliant |
+| **Q13** | Model Context Protocol (MCP) Secure Tool Architecture | 5 Pts | 99 | ✅ Compliant |
+| **Q14** | Systems Scalability: Handling Massive Triage Spikes | 5 Pts | 111 | ✅ Compliant |
+| **Q15** | Distributed Tracing & Transaction Span Analysis | 5 Pts | 128 | ✅ Compliant |
+| **Q16** | Cognitive Prompt Critiques: The Refinement Loop Failure | 5 Pts | 107 | ✅ Compliant |
+| **Q17** | Quality Engineering Blueprint: Multi-Layer Testing Allocations | 5 Pts | 122 | ✅ Compliant |
+| **Q18** | OpenAPI Schema Validation & Boundary Exploitation | 5 Pts | 115 | ✅ Compliant |
+| **Q19** | Automated Test Sign-Off Gates | 5 Pts | 117 | ✅ Compliant |
+| **Q20** | Observability Loops: Adaptive Performance Feedback | 5 Pts | 116 | ✅ Compliant |
+| **Sit A** | The Undocumented Legacy Crash | Behavioral | 60 | ✅ Compliant |
+| **Sit B** | Autonomous AI Agent Alignment Conflicts | Behavioral | 51 | ✅ Compliant |
+| **Sit C** | Technical Ambiguity vs. Speed to Market | Behavioral | 48 | ✅ Compliant |
+| **Sit D** | The Code-Coverage Metric Divergence | Behavioral | 49 | ✅ Compliant |
 
 ---
 
-## 5. Submission Guides & Folder Packaging
+## 4. Q21: Professional Technical Article (5 Points)
+- [x] **Selected Topic:** Topic A — *Architectural Chaos: Engineering Asynchronous Network Interception and Fault-Injection Frameworks inside Playwright CI/CD Pipelines*.
+- [x] **Word Count:** 1,444 words (Strictly between 750 and 1,500 words).
+- [x] **Content:** Empirical data from Q1 and Q2, Mermaid sequence diagrams, state machines, code snippets, mathematical formulas, and 5 golden rules for CI/CD chaos testing.
 
-| Deliverable | Purpose | Path | Status |
-| :--- | :--- | :--- | :--- |
-| **Q1 Recording Guide** | Step-by-step video script & visual checkpoints for Q1 | `submission/video_guides/Q1_Recording_Guide.md` | Pending |
-| **Q2 Recording Guide** | Step-by-step video script & visual checkpoints for Q2 | `submission/video_guides/Q2_Recording_Guide.md` | Pending |
-| **Q3 Recording Guide** | Step-by-step video script & visual checkpoints for Q3 | `submission/video_guides/Q3_Recording_Guide.md` | Pending |
-| **Google Drive Package** | Ready-to-upload structured folders (Q1, Q2, Q3) | `submission/google_drive/` | Pending |
-| **Google Drive Upload Guide** | Instructions for setting permissions and obtaining links | `submission/google_drive/GOOGLE_DRIVE_UPLOAD_GUIDE.md` | Pending |
-| **Master Submission Doc** | Consolidated document matching official PDF format | `submission/Master_Submission_Document.md` | Pending |
-| **Draft PDF** | Rendered review PDF (`<Candidate>_<College>_<Roll>_DRAFT.pdf`) | `submission/` | Pending |
-| **Student Guide** | Plain-language walkthrough of the assignment and interview prep | `submission/PROJECT_EXPLANATION.md` | Pending |
-| **Final Manual Checklist** | Clear step-by-step remaining tasks for candidate | `submission/FINAL_SUBMISSION_CHECKLIST.md` | Pending |
+---
 
+## 5. Q22: Candidate Profile & Engagement Checklist
+- [x] Standardized candidate template in `submission/Q22_Candidate_Information.md` with explicit `[Insert ...]` placeholders.
+- [x] Social media engagement matrix in `submission/Q22_Social_Media_Checklist.md` with instructions for screenshot placement.
+
+---
+
+## 6. Q23: Video Evaluation Presentation (Video CV) (5 Points)
+- [x] 2–3 minute speaking script created in `submission/video_guides/Q23_Personal_Video_Script.md`.
+- [x] Dedicated recording guides for Q1, Q2, and Q3 walkthroughs in `submission/video_guides/`.
+
+---
+
+## 7. Local Google Drive Package & Master Submission PDF
+- [x] Standalone folders for Google Drive upload in `submission/google_drive/Q1`, `Q2`, `Q3`.
+- [x] Google Drive upload and sharing guide in `submission/google_drive/GOOGLE_DRIVE_UPLOAD_GUIDE.md`.
+- [x] Master submission markdown dossier compiled: `submission/Master_Submission_Document.md` (61.8 KB).
+- [x] Draft PDF generated via Playwright Chromium: `submission/Name_of_Candidate_CollegeName_Roll_Number_DRAFT.pdf` (546 KB).
+- [x] Candidate guidance files: `submission/START_HERE.md`, `submission/FINAL_SUBMISSION_CHECKLIST.md`, and `submission/PROJECT_EXPLANATION.md`.

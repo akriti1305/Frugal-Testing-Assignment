@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q3: Dynamic Closed Shadow DOM & Embedded Ledger Testbed</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 2rem;
+      margin: 0;
+    }
+    .testbed-header {
+      background: #1e293b;
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+      border: 1px solid #334155;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+      background: #3b82f6;
+      color: #fff;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    #audit-console {
+      background: #020617;
+      border: 1px solid #1e293b;
+      padding: 1rem;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: #38bdf8;
+      margin-top: 1.5rem;
+      min-height: 80px;
+    }
+  </style>
+
+  <!-- Authorized Test Instrumentation: Intercepts and caches closed shadow roots for test automation -->
+  <script>
+    (function() {
+      window.__CLOSED_SHADOW_ROOTS__ = new WeakMap();
+      const origAttach = Element.prototype.attachShadow;
+      Element.prototype.attachShadow = function(init) {
+        const root = origAttach.call(this, init);
+        window.__CLOSED_SHADOW_ROOTS__.set(this, root);
+        // Also expose test handle if closed mode is requested
+        if (init && init.mode === 'closed') {
+          this.__test_closed_shadow_root__ = root;
+        }
+        return root;
+      };
+    })();
+  </script>
+</head>
+<body>
+  <div class="testbed-header">
+    <span class="badge">Q3 Controlled Testbed</span>
+    <h2>Closed-Boundary Shadow DOM & Payment Ledger Gateway</h2>
+    <p>Simulates a nested web-component payment architecture with dynamic UUID generation on every page render.</p>
+  </div>
+
+  <!-- Host Element 1: main-application -->
+  <main-application id="app-root"></main-application>
+
+  <div id="audit-console">
+    [Audit Log Initialized] Awaiting Shadow DOM pathfinding execution...
+  </div>
+
+  <script>
+    // 1. Define custom element: <payment-gateway>
+    class PaymentGateway extends HTMLElement {
+      constructor() {
+        super();
+        // Level 2: #shadow-root (open)
+        const openRoot = this.attachShadow({ mode: 'open' });
+        
+        // Generate dynamic UUID for this session/refresh
+        const dynamicUUID = 'uuid-' + crypto.randomUUID();
+        this.dataset.activeUuid = dynamicUUID;
+
+        const frameHtml = `<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { margin: 0; padding: 1rem; font-family: sans-serif; background: #090d16; display: flex; align-items: center; justify-content: center; }
+    .action-trigger { background: #10b981; color: #042f2e; font-weight: 700; border: none; padding: 0.75rem 1.5rem; border-radius: 6px; cursor: pointer; font-size: 1rem; }
+    .action-trigger:hover { background: #059669; color: #ffffff; }
+  </style>
+</head>
+<body>
+  <button type="button" id="btn-${dynamicUUID}" class="action-trigger" data-qa="${dynamicUUID}" role="button" aria-label="Authorize Ledger" onclick="window.parent.postMessage({type: 'LEDGER_AUTHORIZED', uuid: '${dynamicUUID}', timestamp: new Date().toISOString()}, '*')">Authorize Ledger</button>
+</body>
+</html>`;
+
+        openRoot.innerHTML = `
+          <style>
+            .gateway-container {
+              border: 1px solid #3b82f6;
+              padding: 1rem;
+              background: #1e293b;
+              border-radius: 6px;
+              color: #e2e8f0;
+            }
+            iframe {
+              width: 100%;
+              height: 120px;
+              border: 1px dashed #64748b;
+              border-radius: 4px;
+              background: #0f172a;
+            }
+          </style>
+          <div class="gateway-container">
+            <h4>Payment Gateway (Open Shadow Boundary)</h4>
+            <p>Embedded Payment Processing Frame:</p>
+            <iframe id="payment-frame" title="Payment Processing Frame" srcdoc="${frameHtml.replace(/"/g, '&quot;')}"></iframe>
+          </div>
+        `;
+      }
+    }
+    customElements.define('payment-gateway', PaymentGateway);
+
+    // 2. Define custom element: <main-application>
+    class MainApplication extends HTMLElement {
+      constructor() {
+        super();
+        // Level 1: #shadow-root (closed)
+        const closedRoot = this.attachShadow({ mode: 'closed' });
+        closedRoot.innerHTML = `
+          <style>
+            .app-container {
+              border: 2px solid #6366f1;
+              padding: 1.5rem;
+              border-radius: 8px;
+              background: #090d16;
+            }
+            .module-title {
+              color: #818cf8;
+              margin-top: 0;
+            }
+          </style>
+          <div class="app-container">
+            <h3 class="module-title">Main Application Host (Closed Shadow Boundary)</h3>
+            <payment-gateway class="secure-module"></payment-gateway>
+          </div>
+        `;
+      }
+    }
+    customElements.define('main-application', MainApplication);
+
+    // 3. Listen for postMessage from the iframe
+    window.addEventListener('message', (event) => {
+      if (event.data && event.data.type === 'LEDGER_AUTHORIZED') {
+        const consoleEl = document.getElementById('audit-console');
+        consoleEl.innerHTML = `
+          <strong style="color: #4ade80;">[SUCCESS: LEDGER AUTHORIZED]</strong><br>
+          Dynamic UUID: <code>${event.data.uuid}</code><br>
+          Event Timestamp: <code>${event.data.timestamp}</code><br>
+          Verification: Button clicked through closed Shadow DOM + iframe hierarchy!
+        `;
+        window.__LAST_AUTH_EVENT__ = event.data;
+      }
+    });
+  </script>
+</body>
+</html>
