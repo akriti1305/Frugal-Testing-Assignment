@@ -1,7 +1,7 @@
 # Section 0: Pre-Evaluation Disclosures & Alignment
 
-> **Notice:** The declarations below represent the candidate's initial preferences.  
-> **[Candidate Review Required]** Please review each statement, confirm the details, and make any personal adjustments before your final submission.
+> **Candidate Notice:**  
+> **[Candidate Review Required]** The responses below represent the candidate's initial declarations. Please review each item, confirm the details, and make any personal adjustments before final submission.
 
 ---
 
@@ -10,11 +10,11 @@
 
 **Candidate Status:** **[Candidate to Review and Confirm]** **YES**  
 **Declaration:**  
-I confirm my consent to the 36-month service agreement. I understand the structure distinguishes between two distinct operational phases:
-1. **12-Month Internship Phase:** Focused on foundational training, mastering AI-native test frameworks, and working under senior QA architects with a monthly stipend of ₹20,000.
-2. **24-Month Full-Time Engineering Phase:** Commencing upon successful completion of the internship and full-time conversion at ₹6.0 LPA CTC.
+I confirm my consent to the 36-month service agreement. I understand that the engagement is structured into two sequential stages:
+1. **12-Month Internship Stage:** Focused on intensive engineering training, mastering AI-native test frameworks, and working under senior QA architects with a monthly stipend of ₹20,000.
+2. **24-Month Full-Time Employment Stage:** Applicable upon successful performance evaluation and conversion to a full-time role at ₹6.0 LPA CTC.
 
-Together, these phases constitute the full 36-month institutional commitment. I value long-term stability and believe sustained impact in specialized quality engineering requires deep continuity.
+Together, these stages constitute the full 36-month institutional commitment. I understand that full-time conversion depends on meeting performance criteria during the internship. I am comfortable with this timeline and value the long-term mentorship and stability it provides.
 
 ---
 
@@ -23,7 +23,7 @@ Together, these phases constitute the full 36-month institutional commitment. I 
 
 **Candidate Status:** **[Candidate to Review and Confirm]** **YES**  
 **Declaration:**  
-I am comfortable with this commitment and submit my assignment on this basis. I view this agreement as a mutual commitment between Frugal Testing and myself, ensuring dedicated mentorship, technical ownership, and career progression in AI-native software engineering.
+I am comfortable with this commitment and submit my assignment on this basis. I view this agreement as a mutual investment between Frugal Testing and myself, ensuring dedicated technical mentorship, architectural ownership, and career growth in software quality engineering.
 
 ---
 
@@ -32,10 +32,10 @@ I am comfortable with this commitment and submit my assignment on this basis. I 
 
 **Candidate Status:** **[Candidate to Review and Confirm]** **YES**  
 **Details Confirmed:**  
-- **Internship Stipend:** **₹20,000 per month** for the 12-month internship period.
-- **Full-Time Compensation (CTC):** **₹6.0 Lakhs Per Annum (LPA)** upon successful full-time conversion following the internship evaluation.
+- **Internship Stipend:** **₹20,000 per month** during the 12-month internship, structured as **₹15,000 fixed component and ₹5,000 retention component**, payable according to the communicated company policies.
+- **Pre-Placement Offer (PPO) CTC:** **₹6.0 Lakhs Per Annum (LPA)** upon successful full-time conversion, structured as **₹5.0 LPA fixed component and ₹1.0 Lakh retention component**, subject to performance criteria and communicated conversion conditions.
 
-I confirm that these compensation terms have been received, reviewed, and accepted.
+I confirm that these compensation terms have been received, reviewed, and accepted. I understand that conversion is performance-dependent and subject to the communicated conditions.
 
 ---
 
@@ -44,7 +44,7 @@ I confirm that these compensation terms have been received, reviewed, and accept
 
 **Candidate Status:** **[Candidate to Review and Confirm]** **YES**  
 **Declaration:**  
-Yes, I am fully willing to relocate to Gachibowli, Hyderabad for this in-office role. I recognize that close in-person collaboration with engineering leads and mentors accelerates feedback cycles, technical learning, and team alignment. I have no constraints preventing relocation upon receiving the joining timeline.
+Yes, I am fully willing to relocate to Gachibowli, Hyderabad for this in-office position. Working in person alongside senior engineers and architects accelerates technical feedback, design discussions, and professional development. I have no constraints preventing relocation once onboarding timelines are confirmed.
 
 ---
 
@@ -53,9 +53,9 @@ Yes, I am fully willing to relocate to Gachibowli, Hyderabad for this in-office 
 
 **Candidate Status:** **[Candidate to Review and Confirm]**  
 **Response:**  
-Software engineering is undergoing a generational shift. Traditional quality assurance relies heavily on brittle manual scripts, rigid CSS/XPath locators, and static regression suites that break with minor UI changes. An AI-Native Software Engineer does not merely write tests; they design resilient testing systems, autonomous agentic verification loops, and self-healing automation. 
+Software engineering is evolving rapidly. Traditional quality assurance often relies on fragile manual test cases, rigid selectors, and static test suites that break with minor UI changes. An AI-Native Software Engineer approaches quality differently: designing resilient test architectures, non-blocking asynchronous state pollers, and autonomous verification workflows. 
 
-Solving this screening assignment—engineering non-blocking asynchronous state pollers, handling DOM detachment during microsecond race windows, validating cryptographic API idempotency with sub-millisecond replay defenses, and traversing closed Shadow DOM boundaries—demonstrated how AI-native principles elevate testing into core distributed systems engineering. I want to build systems at this frontier.
+Completing this screening assignment—handling microsecond race conditions during network latency, verifying API idempotency with sub-millisecond replay defenses, and navigating closed Shadow DOM boundaries—demonstrated how AI-native principles turn testing into a demanding systems engineering discipline. I want to build reliable software at this intersection of automation and systems engineering.
 
 ---
 
@@ -64,6 +64,6 @@ Solving this screening assignment—engineering non-blocking asynchronous state 
 
 **Candidate Status:** **[Candidate to Review and Confirm]**  
 **Response:**  
-Frugal Testing treats software reliability as a core engineering discipline rather than an afterthought. The practical screening assignment reflects an uncompromising technical standard: testing against real-world network jitter, state race conditions, security replay vulnerabilities, and component encapsulation. 
+Frugal Testing treats software reliability as a core engineering priority rather than a final checklist item. This screening assignment reflects that high technical bar: testing against real-world network latency, asynchronous state drift, security replay vulnerabilities, and deep DOM encapsulation. 
 
-Joining a specialized quality engineering firm allows me to develop deep expertise in distributed systems architecture, chaos engineering, and AI-assisted automation alongside experienced practitioners. Frugal Testing offers the high-bar environment and technical ownership I seek as I begin my engineering career.
+Joining a specialized quality engineering firm gives me the opportunity to build deep expertise in distributed systems testing, chaos engineering, and modern automation alongside experienced mentors. Frugal Testing offers the challenging environment and engineering ownership I am looking for to start my career.

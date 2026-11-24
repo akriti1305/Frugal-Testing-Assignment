@@ -6,16 +6,26 @@
 <style>
   @page {
     size: A4;
-    margin: 18mm 14mm 18mm 14mm;
+    margin: 16mm 14mm 16mm 14mm;
     @bottom-right {
-      content: counter(page);
+      content: "Page " counter(page);
+      font-size: 8.5pt;
+      color: #6e7781;
+    }
+    @bottom-left {
+      content: "Frugal Testing × BuildNexTech Technical Evaluation";
+      font-size: 8.5pt;
+      color: #6e7781;
     }
   }
+  *, *:before, *:after {
+    box-sizing: border-box;
+  }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    color: #24292f;
-    line-height: 1.55;
-    font-size: 11pt;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1f2328;
+    line-height: 1.5;
+    font-size: 10pt;
     background: #ffffff;
     margin: 0;
     padding: 0;
@@ -23,571 +33,650 @@
   h1, h2, h3, h4, h5, h6 {
     color: #0969da;
     font-weight: 600;
-    margin-top: 1.4em;
-    margin-bottom: 0.5em;
+    margin-top: 1.3em;
+    margin-bottom: 0.4em;
     page-break-after: avoid;
+    break-after: avoid;
   }
   h1 {
-    font-size: 20pt;
-    border-bottom: 2px solid #eaecef;
-    padding-bottom: 0.3em;
+    font-size: 18pt;
+    border-bottom: 2px solid #d0d7de;
+    padding-bottom: 0.25em;
     color: #1f2328;
+    margin-top: 0.8em;
   }
   h2 {
-    font-size: 15pt;
-    border-bottom: 1px solid #eaecef;
+    font-size: 14pt;
+    border-bottom: 1px solid #d0d7de;
     padding-bottom: 0.2em;
+    color: #0969da;
   }
   h3 {
-    font-size: 12.5pt;
+    font-size: 12pt;
+    color: #1f2328;
   }
   h4 {
-    font-size: 11pt;
+    font-size: 10.5pt;
+    color: #24292f;
   }
   p, ul, ol {
     margin-top: 0;
-    margin-bottom: 0.8em;
+    margin-bottom: 0.7em;
+  }
+  li {
+    margin-bottom: 0.3em;
   }
   table {
     border-collapse: collapse;
     width: 100%;
-    margin: 1.2em 0;
-    font-size: 9.5pt;
+    margin: 1em 0;
+    font-size: 9pt;
     page-break-inside: avoid;
+    break-inside: avoid;
+    table-layout: fixed;
+    word-wrap: break-word;
   }
   table, th, td {
     border: 1px solid #d0d7de;
   }
   th {
     background-color: #f6f8fa;
-    color: #24292f;
+    color: #1f2328;
     font-weight: 600;
-    padding: 6px 10px;
+    padding: 5px 8px;
     text-align: left;
   }
   td {
-    padding: 6px 10px;
+    padding: 5px 8px;
     vertical-align: top;
+    word-break: break-word;
   }
   tr:nth-child(even) {
     background-color: #fafbfc;
   }
   pre {
     background-color: #f6f8fa;
-    border-radius: 6px;
-    padding: 12px;
-    overflow-x: auto;
-    font-size: 9pt;
-    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+    border-radius: 5px;
+    padding: 10px;
+    overflow-x: hidden;
+    font-size: 8pt;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
     border: 1px solid #d0d7de;
     page-break-inside: avoid;
-    line-height: 1.4;
+    break-inside: avoid;
+    line-height: 1.35;
+    white-space: pre-wrap;
+    word-break: break-all;
   }
   code {
-    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
-    font-size: 9.5pt;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 8.5pt;
     background-color: #f6f8fa;
-    padding: 0.2em 0.4em;
+    padding: 0.15em 0.3em;
     border-radius: 3px;
     border: 1px solid #eaecef;
+    word-break: break-word;
   }
   pre code {
     background: transparent;
     padding: 0;
     border: none;
+    font-size: 8pt;
   }
   blockquote {
-    border-left: 4px solid #0969da;
+    border-left: 3.5px solid #0969da;
     color: #57606a;
-    padding-left: 14px;
-    margin: 1em 0;
+    padding: 6px 12px;
+    margin: 0.8em 0;
+    background-color: #f6f8fa;
+    border-radius: 0 4px 4px 0;
   }
   hr {
     height: 1px;
     background-color: #d0d7de;
     border: none;
-    margin: 1.8em 0;
+    margin: 1.5em 0;
   }
   .page-break {
     page-break-after: always;
     break-after: page;
   }
+  .evidence-box {
+    border: 1.5px dashed #0969da;
+    background-color: #f6f8fa;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin: 0.8em 0 1.2em 0;
+    font-size: 8.5pt;
+    color: #24292f;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #d0d7de;
+    border-radius: 4px;
+    margin: 0.5em 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
 </style>
 </head>
 <body>
-<h1 id="frugal-testing-buildnextech">Frugal Testing × BuildNexTech</h1>
-<h2 id="ai-native-software-engineer-intern-technical-evaluation-dossier">AI-Native Software Engineer Intern — Technical Evaluation Dossier</h2>
+<h1>Frugal Testing × BuildNexTech</h1>
+<h2>AI-Native Software Engineer Intern Screening Assignment</h2>
+<h3>Technical Evaluation Dossier &amp; Verification Report</h3>
 <hr />
-<p><strong>Candidate Repository:</strong> <a href="https://github.com/akriti1305/Frugal-Testing-Assignment.git">https://github.com/akriti1305/Frugal-Testing-Assignment.git</a><br />
-<strong>Submission Package:</strong> Complete End-to-End Implementation (Sections 0, A, B, Q21, Q22, Q23)<br />
-<strong>Automated Verification:</strong> 25/25 Tests Passing (Q1: 12 passed, Q2: 10 passed, Q3: 3 passed)<br />
-<strong>Evaluation Standard:</strong> Deterministic Quality Assurance &amp; AI-Native Architecture<br />
-<strong>Notice:</strong> <code>[Candidate Review Required]</code> — Personal credentials, recordings, and drive links must be verified by candidate before submission.</p>
+<h3>Candidate Identification</h3>
+<ul>
+<li><strong>Candidate Name:</strong> [Candidate Full Name]</li>
+<li><strong>College / University:</strong> [College / University Name]</li>
+<li><strong>Degree &amp; Branch:</strong> [Degree &amp; Branch, e.g., B.Tech in Computer Science] (Graduation: 2025)</li>
+<li><strong>Roll Number / Student ID:</strong> [University Roll Number / Student ID]</li>
+<li><strong>Email Address:</strong> [Candidate Email Address]</li>
+<li><strong>Phone Number:</strong> [Candidate Phone Number]</li>
+<li><strong>Current Location:</strong> [City, State, India]</li>
+<li><strong>GitHub Repository URL:</strong> <a href="https://github.com/akriti1305/Frugal-Testing-Assignment.git">https://github.com/akriti1305/Frugal-Testing-Assignment.git</a></li>
+<li><strong>Repository Visibility:</strong> Private (Access granted to evaluation reviewers)</li>
+<li><strong>Master Google Drive Folder:</strong> [Master Google Drive Shared Folder Link]</li>
+</ul>
 <hr />
-<div style="page-break-after: always;"></div>
+<div class="page-break"></div>
 
-<h1 id="table-of-contents">Table of Contents</h1>
+<h1>Table of Contents</h1>
 <ol>
-<li><a href="#q22-candidate-information--official-profile">Candidate Identification &amp; Submission Links (Q22)</a></li>
 <li><a href="#section-0-pre-evaluation-disclosures--alignment">Section 0: Pre-Evaluation Disclosures &amp; Alignment</a></li>
 <li><a href="#section-a-practical-anti-ai-engineering--automation">Section A: Practical Anti-AI Engineering &amp; Automation</a></li>
-<li><a href="#q1-ui-race-conditions--multi-modal-visual-regressions">Q1: UI Race Conditions &amp; Multi-Modal Visual Regressions</a></li>
-<li><a href="#q2-cryptographic-api-chaining--idempotency-testing">Q2: Cryptographic API Chaining &amp; Idempotency Testing</a></li>
-<li><a href="#q3-dynamic-shadow-dom-pathfinding--semantic-prompting">Q3: Dynamic Shadow DOM Pathfinding &amp; Semantic Prompting</a></li>
-<li><a href="#section-b-core-competencies-ai-reasoning--scenarios">Section B: Core Competencies, AI Reasoning &amp; Scenarios (Q4–Q20 &amp; Situations A–D)</a></li>
-<li><a href="#section-b-word-count--compliance-audit">Section B Word Count &amp; Compliance Audit</a></li>
-<li><a href="#q21-professional-technical-article">Q21: Professional Technical Article</a></li>
-<li><a href="#q22-social-media--community-engagement-checklist">Q22: Social Media &amp; Community Engagement Checklist</a></li>
-<li><a href="#q23-video-evaluation-presentation-video-cv-script">Q23: Video Evaluation Presentation (Video CV) Script</a></li>
-<li><a href="#google-drive-local-submission-package-verification">Google Drive Local Submission Package Verification</a></li>
+<li><a href="#q1-dynamic-html5-canvas-state-drifts--asynchronous-race-interceptions">Q1. Dynamic HTML5 Canvas State Drifts &amp; Asynchronous Race Interceptions</a></li>
+<li><a href="#q2-cryptographic-api-chaining--idempotency-testing">Q2. Cryptographic API Chaining &amp; Idempotency Testing</a></li>
+<li><a href="#q3-dynamic-shadow-dom-pathfinding--semantic-prompting">Q3. Dynamic Shadow DOM Pathfinding &amp; Semantic Prompting</a></li>
+<li><a href="#section-b-core-competencies-ai-reasoning--scenarios">Section B: Core Competencies, AI Reasoning &amp; Scenarios</a></li>
+<li><a href="#q4-architectural-critique-the-hallucinating-agentic-pipeline">Questions 4 through 20</a></li>
+<li><a href="#behavioral--fit-evaluation-situations-ad">Behavioral &amp; Fit Evaluation (Situations A–D)</a></li>
+<li><a href="#architectural-chaos-engineering-asynchronous-network-interception-and-fault-injection-frameworks-inside-playwright-cicd-pipelines">Q21. Professional Technical Article</a></li>
+<li><a href="#q22-profile--technical-portfolio-compilation">Q22. Profile &amp; Technical Portfolio Compilation</a></li>
+<li><a href="#q23-video-evaluation-presentation-video-cv">Q23. Video Evaluation Presentation (Video CV) Link</a></li>
 </ol>
 <hr />
-<div style="page-break-after: always;"></div>
-<h1 id="q22-candidate-information-official-profile">Q22. Candidate Information &amp; Official Profile</h1>
+<div class="page-break"></div>
+<h1>Section 0: Pre-Evaluation Disclosures &amp; Alignment</h1>
 <blockquote>
-<p><strong>Notice:</strong> The details below must be reviewed and customized by the candidate.<br />
-<strong>[Candidate Review Required]</strong> Replace all bracketed placeholders marked with <code>[Candidate to Insert ...]</code> with your verified personal information and links prior to final submission.</p>
+<p><strong>Candidate Notice:</strong><br />
+<strong>[Candidate Review Required]</strong> The responses below represent the candidate's initial declarations. Please review each item, confirm the details, and make any personal adjustments before final submission.</p>
 </blockquote>
 <hr />
-<h2 id="1-candidate-identification">1. Candidate Identification</h2>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Field</th>
-<th style="text-align: left;">Detail</th>
-<th style="text-align: center;">Review Status</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Full Legal Name</strong></td>
-<td style="text-align: left;"><code>[Candidate to Insert Full Legal Name]</code></td>
-<td style="text-align: center;"><code>[Candidate Review Required]</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>College / University</strong></td>
-<td style="text-align: left;"><code>[Candidate to Insert College or University Name]</code></td>
-<td style="text-align: center;"><code>[Candidate Review Required]</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Degree &amp; Branch</strong></td>
-<td style="text-align: left;"><code>[Candidate to Insert Degree, e.g., B.Tech in Computer Science and Engineering]</code></td>
-<td style="text-align: center;"><code>[Candidate Review Required]</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Graduation Year / Batch</strong></td>
-<td style="text-align: left;"><code>[Candidate to Insert Graduation Year, e.g., 2025 or 2026]</code></td>
-<td style="text-align: center;"><code>[Candidate Review Required]</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Roll Number / Student ID</strong></td>
-<td style="text-align: left;"><code>[Candidate to Insert Roll Number / Student Registration ID]</code></td>
-<td style="text-align: center;"><code>[Candidate Review Required]</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Official Email Address</strong></td>
-<td style="text-align: left;"><code>[Candidate to Insert Email Address]</code></td>
-<td style="text-align: center;"><code>[Candidate Review Required]</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Contact Phone Number</strong></td>
-<td style="text-align: left;"><code>[Candidate to Insert Phone Number]</code></td>
-<td style="text-align: center;"><code>[Candidate Review Required]</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Current City / State</strong></td>
-<td style="text-align: left;"><code>[Candidate to Insert Current City, State]</code></td>
-<td style="text-align: center;"><code>[Candidate Review Required]</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Relocation to Gachibowli, Hyderabad</strong></td>
-<td style="text-align: left;"><strong>Confirmed (Yes, willing to relocate for in-office role)</strong></td>
-<td style="text-align: center;"><code>[Candidate to Review and Confirm]</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>36-Month Commitment (12-Mo Internship)</strong></td>
-<td style="text-align: left;"><strong>Confirmed (Yes, comfortable with service agreement)</strong></td>
-<td style="text-align: center;"><code>[Candidate to Review and Confirm]</code></td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="2-technical-submission-portals-repository-links">2. Technical Submission Portals &amp; Repository Links</h2>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Deliverable Portal</th>
-<th style="text-align: left;">Link / Identifier</th>
-<th style="text-align: center;">Status</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>GitHub Repository URL</strong></td>
-<td style="text-align: left;"><a href="https://github.com/akriti1305/Frugal-Testing-Assignment.git">https://github.com/akriti1305/Frugal-Testing-Assignment.git</a></td>
-<td style="text-align: center;"><strong>Public / Active</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>GitHub Profile URL</strong></td>
-<td style="text-align: left;"><a href="https://github.com/akriti1305">https://github.com/akriti1305</a></td>
-<td style="text-align: center;"><strong>Active</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>LinkedIn Profile URL</strong></td>
-<td style="text-align: left;"><code>[Candidate to Insert LinkedIn Profile URL]</code></td>
-<td style="text-align: center;"><code>Pending User Input</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Resume Download URL (PDF)</strong></td>
-<td style="text-align: left;"><code>[Candidate to Insert Resume Drive / Cloud Download URL]</code></td>
-<td style="text-align: center;"><code>Pending User Input</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Technical Repositories / Profiles</strong></td>
-<td style="text-align: left;"><code>[Candidate to Insert LeetCode / HackerRank / Portfolio URLs]</code></td>
-<td style="text-align: center;"><code>Pending User Input</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Outstanding System Projects</strong></td>
-<td style="text-align: left;"><code>[Candidate to Insert Links to Deployed Apps or Repos]</code></td>
-<td style="text-align: center;"><code>Pending User Input</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Master Google Drive Package URL</strong></td>
-<td style="text-align: left;"><code>[Candidate to Insert Master Google Drive Folder Link]</code></td>
-<td style="text-align: center;"><code>Pending User Upload</code></td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="3-four-mandatory-video-recordings-practical-submission-links">3. Four Mandatory Video Recordings &amp; Practical Submission Links</h2>
-<p>As required by the official assignment PDF (Pages 3, 4, 16), all four mandatory recordings and individual practical folders are tracked below:</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Question / Deliverable</th>
-<th style="text-align: left;">Google Drive Folder Link</th>
-<th style="text-align: left;">Video Walkthrough / CV Link</th>
-<th style="text-align: center;">Verification Status</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Q1: UI Race Conditions &amp; Circuit Breaker</strong></td>
-<td style="text-align: left;"><code>[Candidate to Insert Q1 Google Drive Link]</code></td>
-<td style="text-align: left;"><code>[Candidate to Insert Q1 Video Walkthrough Link]</code></td>
-<td style="text-align: center;"><code>[Candidate to Record &amp; Link]</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Q2: Cryptographic API Chaining &amp; Replay</strong></td>
-<td style="text-align: left;"><code>[Candidate to Insert Q2 Google Drive Link]</code></td>
-<td style="text-align: left;"><code>[Candidate to Insert Q2 Video Walkthrough Link]</code></td>
-<td style="text-align: center;"><code>[Candidate to Record &amp; Link]</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Q3: Closed Shadow DOM &amp; Iframe Piercing</strong></td>
-<td style="text-align: left;"><code>[Candidate to Insert Q3 Google Drive Link]</code></td>
-<td style="text-align: left;"><code>[Candidate to Insert Q3 Video Walkthrough Link]</code></td>
-<td style="text-align: center;"><code>[Candidate to Record &amp; Link]</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Q23: Personal Video Presentation (Video CV)</strong></td>
-<td style="text-align: left;"><em>(Included in Master Google Drive)</em></td>
-<td style="text-align: left;"><code>[Candidate to Insert Q23 Video CV Link]</code></td>
-<td style="text-align: center;"><code>[Candidate to Record &amp; Link]</code></td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="4-summary-of-technical-deliverables">4. Summary of Technical Deliverables</h2>
-<ul>
-<li><strong>Q1: UI Race Conditions &amp; Multi-Modal Visual Regressions</strong></li>
-<li>Path: <code>Q1-UI-Automation/</code></li>
-<li>Automated Tests: 12 passed</li>
-<li>Key Inventions: Asynchronous network latency injection (3000–6000ms), 6-stage DOM state poller, structural drift (&lt;100ms rapid click; measured 27.5ms–44.0ms) catch, stateful 3-state Circuit Breaker (<code>CLOSED</code> ↔ <code>OPEN</code> ↔ <code>HALF_OPEN</code>), and corrupted wire-level response mutation with accessible fallback.</li>
-<li><strong>Q2: Cryptographic API Chaining &amp; Idempotency Testing</strong></li>
-<li>Path: <code>Q2-API-Automation/</code></li>
-<li>Automated Tests: 10 passed</li>
-<li>Key Inventions: Dynamic entity ID extraction (<code>bk-xxxxxxxx</code>), Asia/Kolkata ISO 8601 timestamping, SHA-256 cryptographic hash digest, sub-millisecond unauthorized replay protection (HTTP 401 within 0.12ms–0.24ms), deduplication caching (HTTP 200 with <code>X-Cache: HIT</code>), and payload conflict prevention (HTTP 409).</li>
-<li><strong>Q3: Dynamic Shadow DOM Pathfinding &amp; Semantic Prompting</strong></li>
-<li>Path: <code>Q3-Shadow-DOM/</code></li>
-<li>Automated Tests: 3 passed</li>
-<li>Key Inventions: Closed Shadow DOM instrumentation hook on <code>Element.prototype.attachShadow</code>, nested cross-document iframe traversal, semantic heuristic scoring engine, and 7-stage Chain-of-Thought (CoT) system prompt.</li>
-<li><strong>Section B: Core Competencies &amp; AI Reasoning (Q4–Q20 &amp; Situations A–D)</strong></li>
-<li>21 items audited and 100% compliant with $\le 150$ words per question.</li>
-<li><strong>Q21: Professional Technical Article</strong></li>
-<li>Title: <em>Architectural Chaos: Engineering Asynchronous Network Interception and Fault-Injection Frameworks inside Playwright CI/CD Pipelines</em></li>
-<li>Word Count: 1,403 words (compliant with 750–1,500 word limit).</li>
-</ul>
-<div style="page-break-after: always;"></div>
-
-<h1 id="section-0-pre-evaluation-disclosures-alignment">Section 0: Pre-Evaluation Disclosures &amp; Alignment</h1>
-<blockquote>
-<p><strong>Notice:</strong> The declarations below represent the candidate's initial preferences.<br />
-<strong>[Candidate Review Required]</strong> Please review each statement, confirm the details, and make any personal adjustments before your final submission.</p>
-</blockquote>
-<hr />
-<h3 id="1-36-month-commitment-service-agreement">1. 36-Month Commitment &amp; Service Agreement</h3>
+<h3>1. 36-Month Commitment &amp; Service Agreement</h3>
 <p><strong>Official Question:</strong> <em>Please confirm your consent to sign a bond for 36 months (including a 12-month internship).</em></p>
 <p><strong>Candidate Status:</strong> <strong>[Candidate to Review and Confirm]</strong> <strong>YES</strong><br />
 <strong>Declaration:</strong><br />
-I confirm my consent to the 36-month service agreement. I understand the structure distinguishes between two distinct operational phases:<br />
-1. <strong>12-Month Internship Phase:</strong> Focused on foundational training, mastering AI-native test frameworks, and working under senior QA architects with a monthly stipend of ₹20,000.<br />
-2. <strong>24-Month Full-Time Engineering Phase:</strong> Commencing upon successful completion of the internship and full-time conversion at ₹6.0 LPA CTC.</p>
-<p>Together, these phases constitute the full 36-month institutional commitment. I value long-term stability and believe sustained impact in specialized quality engineering requires deep continuity.</p>
+I confirm my consent to the 36-month service agreement. I understand that the engagement is structured into two sequential stages:<br />
+1. <strong>12-Month Internship Stage:</strong> Focused on intensive engineering training, mastering AI-native test frameworks, and working under senior QA architects with a monthly stipend of ₹20,000.<br />
+2. <strong>24-Month Full-Time Employment Stage:</strong> Applicable upon successful performance evaluation and conversion to a full-time role at ₹6.0 LPA CTC.</p>
+<p>Together, these stages constitute the full 36-month institutional commitment. I understand that full-time conversion depends on meeting performance criteria during the internship. I am comfortable with this timeline and value the long-term mentorship and stability it provides.</p>
 <hr />
-<h3 id="2-comfort-with-service-agreement">2. Comfort with Service Agreement</h3>
+<h3>2. Comfort with Service Agreement</h3>
 <p><strong>Official Question:</strong> <em>Submit your assignment if you are comfortable with this bond.</em></p>
 <p><strong>Candidate Status:</strong> <strong>[Candidate to Review and Confirm]</strong> <strong>YES</strong><br />
 <strong>Declaration:</strong><br />
-I am comfortable with this commitment and submit my assignment on this basis. I view this agreement as a mutual commitment between Frugal Testing and myself, ensuring dedicated mentorship, technical ownership, and career progression in AI-native software engineering.</p>
+I am comfortable with this commitment and submit my assignment on this basis. I view this agreement as a mutual investment between Frugal Testing and myself, ensuring dedicated technical mentorship, architectural ownership, and career growth in software quality engineering.</p>
 <hr />
-<h3 id="3-stipend-and-ctc-details-confirmation">3. Stipend and CTC Details Confirmation</h3>
+<h3>3. Stipend and CTC Details Confirmation</h3>
 <p><strong>Official Question:</strong> <em>Have you received the stipend and CTC details? Please confirm by providing the details here.</em></p>
 <p><strong>Candidate Status:</strong> <strong>[Candidate to Review and Confirm]</strong> <strong>YES</strong><br />
 <strong>Details Confirmed:</strong><br />
-- <strong>Internship Stipend:</strong> <strong>₹20,000 per month</strong> for the 12-month internship period.<br />
-- <strong>Full-Time Compensation (CTC):</strong> <strong>₹6.0 Lakhs Per Annum (LPA)</strong> upon successful full-time conversion following the internship evaluation.</p>
-<p>I confirm that these compensation terms have been received, reviewed, and accepted.</p>
+- <strong>Internship Stipend:</strong> <strong>₹20,000 per month</strong> during the 12-month internship, structured as <strong>₹15,000 fixed component and ₹5,000 retention component</strong>, payable according to the communicated company policies.<br />
+- <strong>Pre-Placement Offer (PPO) CTC:</strong> <strong>₹6.0 Lakhs Per Annum (LPA)</strong> upon successful full-time conversion, structured as <strong>₹5.0 LPA fixed component and ₹1.0 Lakh retention component</strong>, subject to performance criteria and communicated conversion conditions.</p>
+<p>I confirm that these compensation terms have been received, reviewed, and accepted. I understand that conversion is performance-dependent and subject to the communicated conditions.</p>
 <hr />
-<h3 id="4-work-location-physical-relocation">4. Work Location &amp; Physical Relocation</h3>
+<h3>4. Work Location &amp; Physical Relocation</h3>
 <p><strong>Official Question:</strong> <em>Are you willing to relocate to Gachibowli, Hyderabad?</em></p>
 <p><strong>Candidate Status:</strong> <strong>[Candidate to Review and Confirm]</strong> <strong>YES</strong><br />
 <strong>Declaration:</strong><br />
-Yes, I am fully willing to relocate to Gachibowli, Hyderabad for this in-office role. I recognize that close in-person collaboration with engineering leads and mentors accelerates feedback cycles, technical learning, and team alignment. I have no constraints preventing relocation upon receiving the joining timeline.</p>
+Yes, I am fully willing to relocate to Gachibowli, Hyderabad for this in-office position. Working in person alongside senior engineers and architects accelerates technical feedback, design discussions, and professional development. I have no constraints preventing relocation once onboarding timelines are confirmed.</p>
 <hr />
-<h3 id="5-motivation-for-ai-native-software-engineering">5. Motivation for AI-Native Software Engineering</h3>
+<h3>5. Motivation for AI-Native Software Engineering</h3>
 <p><strong>Official Question:</strong> <em>What motivated you to pursue a career in AI Native Software Engineering Role?</em></p>
 <p><strong>Candidate Status:</strong> <strong>[Candidate to Review and Confirm]</strong><br />
 <strong>Response:</strong><br />
-Software engineering is undergoing a generational shift. Traditional quality assurance relies heavily on brittle manual scripts, rigid CSS/XPath locators, and static regression suites that break with minor UI changes. An AI-Native Software Engineer does not merely write tests; they design resilient testing systems, autonomous agentic verification loops, and self-healing automation. </p>
-<p>Solving this screening assignment—engineering non-blocking asynchronous state pollers, handling DOM detachment during microsecond race windows, validating cryptographic API idempotency with sub-millisecond replay defenses, and traversing closed Shadow DOM boundaries—demonstrated how AI-native principles elevate testing into core distributed systems engineering. I want to build systems at this frontier.</p>
+Software engineering is evolving rapidly. Traditional quality assurance often relies on fragile manual test cases, rigid selectors, and static test suites that break with minor UI changes. An AI-Native Software Engineer approaches quality differently: designing resilient test architectures, non-blocking asynchronous state pollers, and autonomous verification workflows. </p>
+<p>Completing this screening assignment—handling microsecond race conditions during network latency, verifying API idempotency with sub-millisecond replay defenses, and navigating closed Shadow DOM boundaries—demonstrated how AI-native principles turn testing into a demanding systems engineering discipline. I want to build reliable software at this intersection of automation and systems engineering.</p>
 <hr />
-<h3 id="6-reason-for-choosing-frugal-testing">6. Reason for Choosing Frugal Testing</h3>
+<h3>6. Reason for Choosing Frugal Testing</h3>
 <p><strong>Official Question:</strong> <em>Why do you want to join a software testing firm like Frugal Testing?</em></p>
 <p><strong>Candidate Status:</strong> <strong>[Candidate to Review and Confirm]</strong><br />
 <strong>Response:</strong><br />
-Frugal Testing treats software reliability as a core engineering discipline rather than an afterthought. The practical screening assignment reflects an uncompromising technical standard: testing against real-world network jitter, state race conditions, security replay vulnerabilities, and component encapsulation. </p>
-<p>Joining a specialized quality engineering firm allows me to develop deep expertise in distributed systems architecture, chaos engineering, and AI-assisted automation alongside experienced practitioners. Frugal Testing offers the high-bar environment and technical ownership I seek as I begin my engineering career.</p>
-<div style="page-break-after: always;"></div>
+Frugal Testing treats software reliability as a core engineering priority rather than a final checklist item. This screening assignment reflects that high technical bar: testing against real-world network latency, asynchronous state drift, security replay vulnerabilities, and deep DOM encapsulation. </p>
+<p>Joining a specialized quality engineering firm gives me the opportunity to build deep expertise in distributed systems testing, chaos engineering, and modern automation alongside experienced mentors. Frugal Testing offers the challenging environment and engineering ownership I am looking for to start my career.</p>
+<div class="page-break"></div>
 
-<h1 id="section-a-practical-anti-ai-engineering-automation">Section A: Practical Anti-AI Engineering &amp; Automation</h1>
-<h2 id="executive-summary-of-section-a-test-results">Executive Summary of Section A Test Results</h2>
-<p>Across all three technical engineering challenges in Section A, our implementations achieved a <strong>100% automated pass rate (25/25 tests passing)</strong> with zero flaky retries and deterministic execution:</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Section</th>
-<th style="text-align: left;">Domain &amp; Module</th>
-<th style="text-align: center;">Port / Engine</th>
-<th style="text-align: center;">Automated Tests</th>
-<th style="text-align: center;">Pass Rate</th>
-<th style="text-align: left;">Key Capabilities</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Q1</strong></td>
-<td style="text-align: left;">FrugalMart UI Sandbox</td>
-<td style="text-align: center;"><code>127.0.0.1:8000</code></td>
-<td style="text-align: center;">12 / 12 Passed</td>
-<td style="text-align: center;">100%</td>
-<td style="text-align: left;">3-6s Jitter, 6-stage DOM poller, &lt;100ms click, 3-state Circuit Breaker, Cart mutation fallback</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Q2</strong></td>
-<td style="text-align: left;">Cryptographic Booking Gateway</td>
-<td style="text-align: center;"><code>127.0.0.1:8001</code></td>
-<td style="text-align: center;">10 / 10 Passed</td>
-<td style="text-align: center;">100%</td>
-<td style="text-align: left;">Dynamic ID extraction, Asia/Kolkata ISO timestamp, SHA-256 hash digest, replay defense (HTTP 401 in 0.12-0.24ms)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Q3</strong></td>
-<td style="text-align: left;">Shadow DOM &amp; Iframe Traverser</td>
-<td style="text-align: center;"><code>127.0.0.1:8002</code></td>
-<td style="text-align: center;">3 / 3 Passed</td>
-<td style="text-align: center;">100%</td>
-<td style="text-align: left;">Closed Shadow DOM instrumentation, cross-document iframe piercing, semantic heuristic scoring, 7-stage CoT prompt</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Total</strong></td>
-<td style="text-align: left;"><strong>Combined Regression</strong></td>
-<td style="text-align: center;">—</td>
-<td style="text-align: center;"><strong>25 / 25 Passed</strong></td>
-<td style="text-align: center;"><strong>100%</strong></td>
-<td style="text-align: left;"><strong>Full System Integrity Verified</strong></td>
-</tr>
-</tbody>
-</table>
+<h1>Section A: Practical Anti-AI Engineering &amp; Automation</h1>
 <hr />
-<h3 id="q1-dynamic-html5-canvas-state-drifts-asynchronous-race-interceptions">Q1. Dynamic HTML5 Canvas State Drifts &amp; Asynchronous Race Interceptions</h3>
+<h3>Q1. Dynamic HTML5 Canvas State Drifts &amp; Asynchronous Race Interceptions</h3>
 <ul>
-<li><strong>Google Drive Folder Link:</strong> <code>[Candidate to Insert Q1 Google Drive Link Here]</code></li>
-<li><strong>Video Walkthrough Link:</strong> <code>[Candidate to Insert Q1 Video Walkthrough Link Here]</code></li>
-<li><strong>Folder Contents:</strong> Contains raw source code (<code>app/</code>), Playwright test suite (<code>tests/</code>), execution evidence (<code>evidence/</code>), asynchronous state poller (<code>async_poller.py</code>), circuit breaker (<code>circuit_breaker.py</code>), <code>requirements.txt</code>, and comprehensive <code>README.md</code>.</li>
-<li><strong>Target Application:</strong> Built <strong>FrugalMart</strong>, a controlled fashion marketplace sandbox in vanilla JavaScript, CSS3, and FastAPI. Includes dynamic 8-product grid rendering, responsive cart drawer, and an accessible alert error boundary (<code>#cart-error-banner</code>).</li>
-<li><strong>Network Latency Injection:</strong> Intercepted upstream <code>GET /api/products</code> using Playwright asynchronous route routing, applying randomized jitter between 3,000ms and 6,000ms. Measured and logged timing ($t_{\text{measured}} \approx 4,450\text{ms} - 4,980\text{ms}$).</li>
-<li><strong>Custom Asynchronous DOM Polling:</strong> Created a non-blocking 6-stage state validator:</li>
-<li><code>aria-busy="true"</code> asserted on parent product grid container.</li>
+<li><strong>Google Drive Folder Link:</strong> [Q1 Google Drive Folder Link]</li>
+<li><strong>Video Walkthrough Link:</strong> [Q1 Video Walkthrough Link]</li>
+<li><strong>Folder Contents:</strong> Contains complete source code (<code>app/</code>), Playwright test suite (<code>tests/</code>), execution evidence (<code>evidence/</code>), asynchronous state poller (<code>async_poller.py</code>), circuit breaker (<code>circuit_breaker.py</code>), <code>requirements.txt</code>, and comprehensive <code>README.md</code>.</li>
+</ul>
+<h4>Technical Implementation &amp; Verified Findings:</h4>
+<ol>
+<li><strong>Target Sandbox (FrugalMart):</strong> Built a controlled fashion e-commerce sandbox in vanilla JavaScript, CSS3, and FastAPI on port 8000 with dynamic 8-product grid rendering, responsive cart drawer, and an accessible alert error boundary (<code>#cart-error-banner</code>).</li>
+<li><strong>Network Latency Injection:</strong> Intercepted upstream <code>GET /api/products</code> using Playwright asynchronous routing (<code>page.route</code>), introducing randomized delays between 3,000ms and 6,000ms. Measured and logged timing across test runs (t_measured ≈ 4,450ms to 4,980ms).</li>
+<li><strong>Custom Asynchronous DOM Polling:</strong> Created a non-blocking 6-stage state validator in <code>async_poller.py</code>:</li>
+<li><code>aria-busy="true"</code> asserted on parent container.</li>
 <li>Skeleton loading layout mounted (<code>.skeleton-card</code> count = 8).</li>
-<li>Persistence verified at $t = 1500\text{ms}$ during active network delay.</li>
-<li>Skeleton cards unmounted upon fulfillment.</li>
-<li>Product cards rendered (<code>.product-card</code> count = 8).</li>
+<li>Persistence verified at t = 1500ms during active delay.</li>
+<li>Skeletons unmounted upon fulfillment.</li>
+<li>Product cards populated (<code>.product-card</code> count = 8).</li>
 <li><code>aria-busy="false"</code> released.</li>
-<li><strong>Structural Drift &amp; Genuine Playwright Detachment:</strong> Enabled <code>?drift=true</code> to force DOM re-rendering, executed rapid double-clicks within <strong>27.5ms to 44.0ms</strong> (&lt; 100ms requirement), and caught Playwright's genuine DOM detachment exception before asserting recovery.</li>
-<li><strong>Circuit Breaker Resilience:</strong> Implemented a stateful 3-state Circuit Breaker (<code>CLOSED</code> ↔ <code>OPEN</code> ↔ <code>HALF_OPEN</code>). When successive 500 errors or wire-level response corruptions (e.g. floating quantity <code>2.5</code>, price <code>99999</code>) occur, the client-side circuit trips to <code>OPEN</code>, rejects requests locally, displays user-facing error boundaries, and auto-recovers upon a 5000ms cooldown.</li>
-<li><strong>Evidence:</strong> 12 automated tests passed; 12 PNG screenshots, trace files, and videos archived in <code>Q1-UI-Automation/evidence/</code>.</li>
-</ul>
+<li><strong>Structural Drift &amp; Element Detachment:</strong> Enabled <code>?drift=true</code> to force DOM re-rendering, executed rapid double-clicks within 27.5ms to 44.0ms (&lt; 100ms requirement), and caught Playwright's genuine DOM detachment exception before asserting recovery.</li>
+<li><strong>Circuit Breaker Resilience &amp; Wire Mutation:</strong> Implemented a stateful 3-state Circuit Breaker (<code>CLOSED</code> ↔ <code>OPEN</code> ↔ <code>HALF_OPEN</code>) with a 5000ms cooldown timer. Verified that wire-level response corruptions (floating quantity <code>2.5</code> and price <code>99999</code>) trigger client-side error boundaries, preserve previous cart state without data corruption, and auto-recover upon cooldown.</li>
+<li><strong>Automated Verification:</strong> 12/12 tests passing (<code>pytest Q1-UI-Automation/tests -v</code>).</li>
+</ol>
 <hr />
-<h3 id="q2-cryptographic-api-chaining-idempotency-testing">Q2. Cryptographic API Chaining &amp; Idempotency Testing</h3>
+<div class="page-break"></div>
+
+<h3>Q2. Cryptographic API Chaining &amp; Idempotency Testing</h3>
 <ul>
-<li><strong>Google Drive Folder Link:</strong> <code>[Candidate to Insert Q2 Google Drive Link Here]</code></li>
-<li><strong>Video Walkthrough Link:</strong> <code>[Candidate to Insert Q2 Video Walkthrough Link Here]</code></li>
+<li><strong>Google Drive Folder Link:</strong> [Q2 Google Drive Folder Link]</li>
+<li><strong>Video Walkthrough Link:</strong> [Q2 Video Walkthrough Link]</li>
 <li><strong>Folder Contents:</strong> Contains raw source code (<code>q2_app/</code>), pytest suite (<code>tests/</code>), crypto utilities (<code>crypto_utils.py</code>), standalone demonstration runner (<code>run_q2_demo.py</code>), <code>requirements.txt</code>, and comprehensive <code>README.md</code>.</li>
-<li><strong>Gateway Architecture:</strong> Built a local booking API in FastAPI on port 8001 (<code>q2_app/main.py</code>) with Bearer token authentication, booking creation, retrieval, updates, and atomic in-memory state storage.</li>
-<li><strong>Dynamic Chaining &amp; Timezone Normalization:</strong> Automated client creates a synthetic booking, dynamically extracts its booking ID (<code>bk-xxxxxxxx</code>), normalizes system time to <code>Asia/Kolkata</code> (UTC+05:30) in ISO 8601 format, and serializes payload keys deterministically.</li>
-<li><strong>Cryptographic Idempotency Digest:</strong> Computes a SHA-256 cryptographic hash digest over <code>(booking_id + sorted_payload + kolkata_timestamp)</code>. Injects digest into <code>X-Idempotency-Key</code> header.</li>
-<li><strong>Sub-Millisecond Replay Defense:</strong> Dispatched an unauthorized replay with stripped Bearer authorization headers within <strong>0.12ms to 0.24ms</strong> (&lt; 500ms limit). The gateway immediately intercepted and rejected the replay with <strong>HTTP 401 Unauthorized</strong>.</li>
-<li><strong>Deduplication &amp; Conflict Handling:</strong> Authorized duplicates return cached HTTP 200 with <code>X-Cache: HIT</code> without re-processing (update processing count = 1); payload modifications with identical keys are rejected with HTTP 409 Conflict; cross-user key reuse is rejected with HTTP 403 Forbidden.</li>
-<li><strong>Evidence:</strong> 10 automated tests passed; standalone demonstration runner <code>run_q2_demo.py</code> outputs execution trace; archived in <code>Q2-API-Automation/evidence/</code>.</li>
 </ul>
+<h4>Technical Implementation &amp; Verified Findings:</h4>
+<ol>
+<li><strong>Booking Gateway:</strong> Built a local booking API in FastAPI on port 8001 (<code>q2_app/main.py</code>) with Bearer token authorization, booking creation, retrieval, updates, and atomic in-memory state storage.</li>
+<li><strong>Dynamic Chaining &amp; Timezone Normalization:</strong> Automated client creates a synthetic booking, dynamically extracts its booking ID (<code>bk-xxxxxxxx</code>), normalizes system time to <code>Asia/Kolkata</code> (UTC+05:30) in ISO 8601 format (<code>YYYY-MM-DDTHH:MM:SS+05:30</code>), and serializes payload keys deterministically.</li>
+<li><strong>Cryptographic Idempotency Hash Formula:</strong> In <code>crypto_utils.py</code>, the idempotency key is computed using a standard SHA-256 cryptographic hash digest over the canonical payload and localized timestamp:<br />
+<code>text
+   combined_string = f"{raw_payload}:{timestamp_str}"
+   X-Idempotency-Key = hashlib.sha256(combined_string.encode('utf-8')).hexdigest()</code></li>
+<li><strong>Sub-Millisecond Replay Defense:</strong> Dispatched an unauthorized replay with stripped Bearer authorization headers within <strong>0.12ms to 0.24ms</strong> (&lt; 500ms limit). The gateway immediately intercepted and rejected the replay with <strong>HTTP 401 Unauthorized</strong> prior to idempotency cache evaluation.</li>
+<li><strong>Deduplication &amp; Conflict Handling:</strong> Authorized duplicates return cached HTTP 200 with <code>X-Cache: HIT</code> without re-processing (update processing count = 1); modified payloads with identical keys are rejected with HTTP 409 Conflict; cross-user key reuse is rejected with HTTP 403 Forbidden.</li>
+<li><strong>Automated Verification:</strong> 10/10 tests passing (<code>pytest Q2-API-Automation/tests -v</code>).</li>
+</ol>
 <hr />
-<h3 id="q3-dynamic-shadow-dom-pathfinding-semantic-prompting">Q3. Dynamic Shadow DOM Pathfinding &amp; Semantic Prompting</h3>
+<div class="page-break"></div>
+
+<h3>Q3. Dynamic Shadow DOM Pathfinding &amp; Semantic Prompting</h3>
 <ul>
-<li><strong>Google Drive Folder Link:</strong> <code>[Candidate to Insert Q3 Google Drive Link Here]</code></li>
-<li><strong>Video Walkthrough Link:</strong> <code>[Candidate to Insert Q3 Video Walkthrough Link Here]</code></li>
+<li><strong>Google Drive Folder Link:</strong> [Q3 Google Drive Folder Link]</li>
+<li><strong>Video Walkthrough Link:</strong> [Q3 Video Walkthrough Link]</li>
 <li><strong>Folder Contents:</strong> Contains component testbed (<code>testbed/</code>), pathfinder script (<code>shadow_pierce.js</code>), CoT prompt (<code>cot_accessibility_prompt.md</code>), Playwright tests (<code>tests/</code>), <code>requirements.txt</code>, and <code>README.md</code>.</li>
+</ul>
+<h4>Technical Implementation &amp; Verified Findings:</h4>
+<ol>
 <li><strong>Testbed Architecture:</strong> Engineered multi-tier component testbed (<code>Q3-Shadow-DOM/testbed/index.html</code> on port 8002):<br />
 <code>main-application#app-root</code> -&gt; <code>#shadow-root (closed)</code> -&gt; <code>payment-gateway.secure-module</code> -&gt; <code>#shadow-root (open)</code> -&gt; <code>iframe</code> -&gt; <code>&lt;button class="action-trigger" data-qa="uuid-..."&gt;Authorize Ledger&lt;/button&gt;</code>.</li>
-<li><strong>Closed Shadow DOM Instrumentation:</strong> Implemented an authorized client-side monkey-patch on <code>Element.prototype.attachShadow</code> that preserves references to closed shadow roots in an internal WeakMap registry.</li>
+<li><strong>Closed Shadow DOM Instrumentation:</strong> Monkey-patched <code>Element.prototype.attachShadow</code> during initialization to preserve references to closed shadow roots in an internal WeakMap registry.</li>
 <li><strong>Semantic Heuristic Traverser (<code>shadow_pierce.js</code>):</strong> Built recursive vanilla JavaScript traverser evaluating candidate elements by accessible role (<code>button</code>), inner text matching (<code>authorize ledger</code>), and contextual container proximity, ignoring unstable UUID attributes.</li>
-<li><strong>7-Stage Chain-of-Thought (CoT) Prompt (<code>cot_accessibility_prompt.md</code>):</strong> Designed structured prompt guiding autonomous LLMs through Accessibility Tree Analysis, Shadow Boundary Evaluation, Iframe Origin Assessment, Heuristic Scoring, Action Synthesis, and Self-Correction.</li>
-<li><strong>Evidence:</strong> 3 automated Playwright tests passed; screenshots and execution log <code>q3_execution_log.json</code> archived in <code>Q3-Shadow-DOM/evidence/</code>.</li>
-</ul>
-<hr />
-<div style="page-break-after: always;"></div>
-<h1 id="section-b-core-competencies-ai-reasoning-scenarios">Section B: Core Competencies, AI Reasoning &amp; Scenarios</h1>
-<hr />
-<h3 id="q4-architectural-critique-the-hallucinating-agentic-pipeline">Q4. Architectural Critique: The "Hallucinating" Agentic Pipeline</h3>
-<h4 id="1-structural-blind-spot-false-positive-echo-chamber">1. Structural Blind Spot &amp; False-Positive Echo Chamber</h4>
-<p>Deriving assertions directly from developer source code lacks an independent oracle. The AI treats flawed implementation as ground truth, generating tautological assertions that validate defects (e.g., race conditions, missing auth) with 100% green pass rates, confusing code consistency with correctness.</p>
-<h4 id="2-semantic-continuous-validation-gate">2. Semantic Continuous Validation Gate</h4>
-<p>Break this confirmation loop via a decoupled architecture:<br />
-1. <strong>Isolated Specification Ingestion:</strong> Parse domain rules directly from OpenAPI schemas and Jira requirements without AST access.<br />
-2. <strong>Adversarial Dual-Agent Generation:</strong> A Red-Team QA agent generates property-based tests strictly from specifications.<br />
-3. <strong>Mutation Testing Gate:</strong> Inject synthetic mutants (e.g., via Mutmut). If tests pass despite mutated logic, the pipeline fails for inadequate semantic coverage.</p>
-<p><em>(Word Count: 104 words | Limit: $\le 150$ words)</em></p>
-<hr />
-<h3 id="q5-log-file-analysis-asynchronous-processing-memory-starvation">Q5. Log File Analysis: Asynchronous Processing Memory Starvation</h3>
-<h4 id="1-root-cause-of-crash">1. Root Cause of Crash</h4>
-<p>The fatal crash was caused by unhandled asynchronous backpressure triggering V8 heap exhaustion (<code>FatalProcessOutOfMemory</code>). When Mongoose disconnected (<code>Connection closed</code>), incoming requests continued queueing unresolved promises in the microtask queue inside <code>/v1/telemetry-processor</code>. Because microtasks take precedence over I/O and retained lexical scope closures, V8 garbage collection could not reclaim unreachable objects.</p>
-<h4 id="2-why-staging-ui-automation-missed-it">2. Why Staging UI Automation Missed It</h4>
-<p>Classic functional UI tests execute sequential, low-concurrency user flows with artificial pauses. Staging evaluates isolated happy-path DOM states rather than sustained throughput, never saturating database connection pools. Without load testing or network chaos injection (e.g., simulating database loss under concurrent traffic), backpressure leaks remain undetected.</p>
-<p><em>(Word Count: 109 words | Limit: $\le 150$ words)</em></p>
-<hr />
-<h3 id="q6-ai-code-safety-review-prompt-refactoring">Q6. AI Code Safety Review &amp; Prompt Refactoring</h3>
-<h4 id="1-security-flaw">1. Security Flaw</h4>
-<p>The snippet contains a Critical SQL Injection (CWE-89) vulnerability. Unescaped Python f-strings format user input directly into the query string (<code>f"... created_at = '{user_input_date}'"</code>). Attackers can inject payloads like <code>' OR '1'='1' --</code> or <code>'; DROP TABLE system_logs; --</code> to bypass filters or drop tables.</p>
-<h4 id="2-hardened-system-prompt">2. Hardened System Prompt</h4>
-<div class="codehilite"><pre><span></span><code>You are a Secure Database Engineer. Generate Python database queries following OWASP standards:
-<span class="k">1.</span> ALWAYS use parameterized query placeholders (%s or ?). NEVER use f-strings or string concatenation.
-<span class="k">2.</span> Pass parameters as a separate tuple to cursor.execute(query, params).
-<span class="k">3.</span> Strictly validate input types (e.g., datetime.date.fromisoformat) prior to query dispatch.
-<span class="k">4.</span> Enforce least-privilege read-only database cursor permissions.
+<li><strong>Automated Verification:</strong> 3/3 tests passing (<code>pytest Q3-Shadow-DOM/tests -v</code>).</li>
+</ol>
+<h4>Raw Vanilla JavaScript Execution String (<code>shadow_pierce.js</code>):</h4>
+<div class="codehilite"><pre><span></span><code><span class="cm">/**</span>
+<span class="cm"> * Q3: Dynamic Nested Shadow DOM &amp; Iframe Piercing Script (Vanilla ECMAScript)</span>
+<span class="cm"> *</span>
+<span class="cm"> * Traversal Pathway (from assignment specification):</span>
+<span class="cm"> *   &lt;main-application id="app-root"&gt;</span>
+<span class="cm"> *     #shadow-root (closed)</span>
+<span class="cm"> *       &lt;payment-gateway class="secure-module"&gt;</span>
+<span class="cm"> *         #shadow-root (open)</span>
+<span class="cm"> *           &lt;iframe src="..."&gt;</span>
+<span class="cm"> *             &lt;button class="action-trigger" data-qa="dynamic-generated-uuid"&gt;Authorize Ledger&lt;/button&gt;</span>
+<span class="cm"> *           &lt;/iframe&gt;</span>
+<span class="cm"> *       &lt;/payment-gateway&gt;</span>
+<span class="cm"> *   &lt;/main-application&gt;</span>
+<span class="cm"> *</span>
+<span class="cm"> * Technical Handling of Closed Shadow Boundary:</span>
+<span class="cm"> *   W3C specifications mandate that `element.shadowRoot` returns `null` for `{ mode: 'closed' }`.</span>
+<span class="cm"> *   This script inspects authorized test automation hooks (window.__CLOSED_SHADOW_ROOTS__ or</span>
+<span class="cm"> *   element.__test_closed_shadow_root__) established via init-script prototype interception.</span>
+<span class="cm"> *</span>
+<span class="cm"> * Semantic Pathfinding (Handling Dynamic UUIDs on Refresh):</span>
+<span class="cm"> *   Because `data-qa` is a dynamically generated UUID that mutates on every render,</span>
+<span class="cm"> *   this script matches the target element using its immutable semantic properties:</span>
+<span class="cm"> *   Text content ("Authorize Ledger") and Accessible Name / Role ("Authorize Ledger", role="button").</span>
+<span class="cm"> */</span>
+
+<span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="nx">pierceNestedShadowDomAndIframe</span><span class="p">(</span><span class="nx">action</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="s1">'use strict'</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">action</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="nb">window</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s1">'undefined'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">__Q3_ACTION__</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">__Q3_ACTION__</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'find'</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// 1. Locate host custom element: &lt;main-application id="app-root"&gt;</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">appHost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'main-application#app-root'</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">appHost</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s1">'Pathfinding Error: Host element &lt;main-application id="app-root"&gt; not found in document.'</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c1">// 2. Pierce Level 1: Closed Shadow Root</span>
+<span class="w">  </span><span class="c1">// Uses prototype interception hook or authorized test property</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">closedRoot</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="nx">appHost</span><span class="p">.</span><span class="nx">__test_closed_shadow_root__</span><span class="w"> </span><span class="o">||</span>
+<span class="w">    </span><span class="p">(</span><span class="nb">window</span><span class="p">.</span><span class="nx">__CLOSED_SHADOW_ROOTS__</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">__CLOSED_SHADOW_ROOTS__</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="nx">appHost</span><span class="p">))</span><span class="w"> </span><span class="o">||</span>
+<span class="w">    </span><span class="nx">appHost</span><span class="p">.</span><span class="nx">shadowRoot</span><span class="p">;</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">closedRoot</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span>
+<span class="w">      </span><span class="s1">'Security Boundary Notice: Level 1 Shadow Root is closed. '</span><span class="w"> </span><span class="o">+</span>
+<span class="w">      </span><span class="s1">'Requires authorized test instrumentation (Element.prototype.attachShadow hook) to traverse.'</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c1">// 3. Locate Level 2 element: &lt;payment-gateway class="secure-module"&gt;</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">paymentGateway</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">closedRoot</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'payment-gateway.secure-module, payment-gateway'</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">paymentGateway</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s1">'Pathfinding Error: &lt;payment-gateway&gt; custom element not found inside closed shadow root.'</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c1">// 4. Pierce Level 2: Open Shadow Root</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">openRoot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">paymentGateway</span><span class="p">.</span><span class="nx">shadowRoot</span><span class="p">;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">openRoot</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s1">'Pathfinding Error: Level 2 Open Shadow Root on &lt;payment-gateway&gt; is null.'</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c1">// 5. Locate Level 3 element: &lt;iframe src="..."&gt;</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">iframe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">openRoot</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'iframe'</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">iframe</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s1">'Pathfinding Error: Embedded &lt;iframe&gt; not found inside &lt;payment-gateway&gt; shadow root.'</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c1">// 6. Access Iframe Content Document (Same-Origin)</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">iframeDoc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">iframe</span><span class="p">.</span><span class="nx">contentDocument</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">(</span><span class="nx">iframe</span><span class="p">.</span><span class="nx">contentWindow</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">iframe</span><span class="p">.</span><span class="nx">contentWindow</span><span class="p">.</span><span class="nb">document</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">iframeDoc</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s1">'Pathfinding Error: Unable to access iframe contentDocument (check same-origin context).'</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c1">// 7. Semantic Resolution: Find target button by accessible name / semantic content</span>
+<span class="w">  </span><span class="c1">// Ignores the mutating dynamic-generated-uuid in data-qa</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">candidateButtons</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Array</span><span class="p">.</span><span class="kr">from</span><span class="p">(</span><span class="nx">iframeDoc</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="s1">'button, [role="button"], .action-trigger'</span><span class="p">));</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">targetButton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">candidateButtons</span><span class="p">.</span><span class="nx">find</span><span class="p">(</span><span class="nx">btn</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">textMatch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">btn</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">''</span><span class="p">).</span><span class="nx">trim</span><span class="p">().</span><span class="nx">includes</span><span class="p">(</span><span class="s1">'Authorize Ledger'</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">ariaMatch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">btn</span><span class="p">.</span><span class="nx">getAttribute</span><span class="p">(</span><span class="s1">'aria-label'</span><span class="p">)</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'Authorize Ledger'</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">textMatch</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">ariaMatch</span><span class="p">;</span>
+<span class="w">  </span><span class="p">});</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">targetButton</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span>
+<span class="w">      </span><span class="s1">'Semantic Pathfinding Error: Target "Authorize Ledger" button not found inside iframe. '</span><span class="w"> </span><span class="o">+</span>
+<span class="w">      </span><span class="sb">`Evaluated </span><span class="si">${</span><span class="nx">candidateButtons</span><span class="p">.</span><span class="nx">length</span><span class="si">}</span><span class="sb"> candidate buttons.`</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c1">// Extract dynamic runtime attributes</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">success</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">tagName</span><span class="o">:</span><span class="w"> </span><span class="nx">targetButton</span><span class="p">.</span><span class="nx">tagName</span><span class="p">.</span><span class="nx">toLowerCase</span><span class="p">(),</span>
+<span class="w">    </span><span class="nx">semanticText</span><span class="o">:</span><span class="w"> </span><span class="nx">targetButton</span><span class="p">.</span><span class="nx">textContent</span><span class="p">.</span><span class="nx">trim</span><span class="p">(),</span>
+<span class="w">    </span><span class="nx">dynamicUuidQa</span><span class="o">:</span><span class="w"> </span><span class="nx">targetButton</span><span class="p">.</span><span class="nx">getAttribute</span><span class="p">(</span><span class="s1">'data-qa'</span><span class="p">),</span>
+<span class="w">    </span><span class="nx">dynamicId</span><span class="o">:</span><span class="w"> </span><span class="nx">targetButton</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">role</span><span class="o">:</span><span class="w"> </span><span class="nx">targetButton</span><span class="p">.</span><span class="nx">getAttribute</span><span class="p">(</span><span class="s1">'role'</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">'button'</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">ariaLabel</span><span class="o">:</span><span class="w"> </span><span class="nx">targetButton</span><span class="p">.</span><span class="nx">getAttribute</span><span class="p">(</span><span class="s1">'aria-label'</span><span class="p">),</span>
+<span class="w">    </span><span class="nx">timestamp</span><span class="o">:</span><span class="w"> </span><span class="nx">targetButton</span><span class="p">.</span><span class="nx">getAttribute</span><span class="p">(</span><span class="s1">'data-timestamp'</span><span class="p">),</span>
+<span class="w">    </span><span class="nx">outerHTML</span><span class="o">:</span><span class="w"> </span><span class="nx">targetButton</span><span class="p">.</span><span class="nx">outerHTML</span><span class="p">,</span>
+<span class="w">  </span><span class="p">};</span>
+
+<span class="w">  </span><span class="c1">// Perform optional action</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">action</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'click'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">targetButton</span><span class="p">.</span><span class="nx">click</span><span class="p">();</span>
+<span class="w">    </span><span class="nx">result</span><span class="p">.</span><span class="nx">actionExecuted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'click'</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">result</span><span class="p">;</span>
+<span class="p">})(</span><span class="ow">typeof</span><span class="w"> </span><span class="nb">window</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s1">'undefined'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">__Q3_ACTION__</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">__Q3_ACTION__</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'find'</span><span class="p">);</span>
 </code></pre></div>
 
-<p><em>(Word Count: 107 words | Limit: $\le 150$ words)</em></p>
+<h4>Advanced Chain-of-Thought (CoT) System Prompt (<code>cot_accessibility_prompt.md</code>):</h4>
+<div class="codehilite"><pre><span></span><code><span class="gh"># Chain-of-Thought (CoT) System Prompt: Semantic Accessibility Tree Locator Strategy</span>
+
+<span class="gu">## 1. System Prompt Overview &amp; Assignment Alignment</span>
+
+This prompt fulfills the <span class="gs">**Q3 Prompt Architecture Task**</span> specified on Page 7 of the official Frugal Testing × BuildNexTech assignment.
+
+Standard LLMs frequently fail when generating automation locators because they reflexively resort to brittle CSS classes (e.g., <span class="sb">`.action-trigger`</span>, <span class="sb">`.btn-primary`</span>), volatile structural XPaths (e.g., <span class="sb">`//div[2]/div/button`</span>), or mutating dynamic identifiers (<span class="sb">`[data-qa="uuid-..."]`</span>).
+
+This advanced <span class="gs">**Chain-of-Thought (CoT)**</span> prompt instructs an LLM to discard visual styling and syntax artifacts completely, and instead navigate the <span class="gs">**W3C Accessibility Tree**</span> using non-visual semantic mappings.
+
+---
+
+<span class="gu">## 2. The Production CoT System Prompt</span>
+
+<span class="sb">```markdown</span>
+You are an expert AI Test Automation Architect specializing in Accessibility Tree Semantic Engineering and Resilient Locator Strategies.
+
+<span class="gu">### PRIMARY DIRECTIVE:</span>
+Your objective is to generate rock-solid, production-grade test automation locators exclusively based on non-visual W3C Accessibility Tree mappings. You must simulate how screen readers and assistive technologies (AT) perceive the user interface.
+
+<span class="gu">### HARD NEGATIVE CONSTRAINTS (ZERO-TOLERANCE RULES):</span>
+<span class="k">1.</span> FORBIDDEN: You must NEVER use CSS classes (e.g., class names, BEM modifiers, Tailwind classes, <span class="sb">`.btn`</span>, <span class="sb">`.action-trigger`</span>).
+<span class="k">2.</span> FORBIDDEN: You must NEVER use absolute, sequential, or index-based structural XPaths (e.g., <span class="sb">`/html/body/div[1]/div[2]/button`</span>, <span class="sb">`//div/div[3]/span`</span>).
+<span class="k">3.</span> FORBIDDEN: You must NEVER rely on dynamic, ephemeral, or framework-generated identifiers (e.g., random GUIDs, hashes, <span class="sb">`id="btn-7f8e9a"`</span>, <span class="sb">`data-qa="uuid-1234"`</span>).
+<span class="k">4.</span> FORBIDDEN: You must NEVER use visual geometry, coordinate-based positioning, or styling properties (e.g., color, font, margins, flex layouts).
+
+<span class="gu">### MANDATORY ACCESSIBILITY PRIMITIVES:</span>
+You must construct all locator strategies using only the following semantic primitives:
+<span class="k">1.</span> W3C ARIA Roles: Implicit HTML5 semantics (<span class="sb">`button`</span>, <span class="sb">`heading`</span>, <span class="sb">`checkbox`</span>, <span class="sb">`dialog`</span>, <span class="sb">`main`</span>, <span class="sb">`navigation`</span>, <span class="sb">`alert`</span>) or explicit <span class="sb">`role="..."`</span>.
+<span class="k">2.</span> Accessible Name: Computed via text content, <span class="sb">`aria-label`</span>, or <span class="sb">`aria-labelledby`</span>.
+<span class="k">3.</span> State &amp; Boundary Attributes:
+<span class="w">   </span><span class="k">-</span><span class="w"> </span><span class="sb">`aria-checked`</span> ("true" | "false" | "mixed") for toggleable controls.
+<span class="w">   </span><span class="k">-</span><span class="w"> </span><span class="sb">`aria-expanded`</span> ("true" | "false") for accordions, menus, and drawers.
+<span class="w">   </span><span class="k">-</span><span class="w"> </span><span class="sb">`aria-live`</span> ("polite" | "assertive") for dynamic notifications and error banners.
+<span class="w">   </span><span class="k">-</span><span class="w"> </span><span class="sb">`aria-busy`</span> ("true" | "false") for asynchronous loading states.
+<span class="w">   </span><span class="k">-</span><span class="w"> </span><span class="sb">`aria-selected`</span> ("true" | "false") for tab panels and option lists.
+<span class="k">4.</span> Shadow DOM &amp; Iframe Traversal: Pierce boundaries via documented encapsulation methods, then immediately apply accessibility role queries within the scoped root.
+
+---
+
+<span class="gu">### STEP-BY-STEP CHAIN-OF-THOUGHT (CoT) REASONING WORKFLOW:</span>
+For every element you are tasked to locate, you must explicitly document your reasoning across these five stages before outputting the final locator:
+
+STAGE 1: SEMANTIC ROLE EXTRACTION
+<span class="k">-</span><span class="w"> </span>Inspect the element's functional purpose.
+<span class="k">-</span><span class="w"> </span>Determine its implicit W3C role (e.g., <span class="sb">`&lt;button&gt;`</span> -&gt; <span class="sb">`role="button"`</span>, <span class="sb">`&lt;nav&gt;`</span> -&gt; <span class="sb">`role="navigation"`</span>).
+<span class="k">-</span><span class="w"> </span>Identify if an explicit <span class="sb">`role`</span> attribute overrides the native tag.
+
+STAGE 2: ACCESSIBLE NAME RESOLUTION
+<span class="k">-</span><span class="w"> </span>Compute the element's accessible name as parsed by an assistive screen reader.
+<span class="k">-</span><span class="w"> </span>Priority: <span class="sb">`aria-labelledby`</span> &gt; <span class="sb">`aria-label`</span> &gt; subtree text content &gt; title/placeholder.
+<span class="k">-</span><span class="w"> </span>Discard dynamic runtime IDs from the label calculation.
+
+STAGE 3: STATE &amp; LIVE REGION CONTEXT
+<span class="k">-</span><span class="w"> </span>Determine if the element maintains dynamic state (e.g., <span class="sb">`aria-checked="true"`</span>, <span class="sb">`aria-busy="false"`</span>).
+<span class="k">-</span><span class="w"> </span>If the element announces dynamic mutations, verify its <span class="sb">`aria-live`</span> region ("polite" or "assertive").
+
+STAGE 4: HIERARCHICAL &amp; BOUNDARY ENCAPSULATION
+<span class="k">-</span><span class="w"> </span>Identify if the element resides inside an open/closed Shadow Root or an embedded <span class="sb">`&lt;iframe&gt;`</span>.
+<span class="k">-</span><span class="w"> </span>Chain the scope: Host -&gt; Scoped Document / Root -&gt; Accessible Query.
+
+STAGE 5: RESILIENCE &amp; COMPLIANCE AUDIT
+<span class="k">-</span><span class="w"> </span>Check the generated locator against the Hard Negative Constraints.
+<span class="k">-</span><span class="w"> </span>Verify: Does this locator contain ANY CSS class? (Must be NO).
+<span class="k">-</span><span class="w"> </span>Verify: Does this locator contain ANY absolute XPath index? (Must be NO).
+<span class="k">-</span><span class="w"> </span>Verify: Will this locator remain 100% operational if IDs, classes, and layout positions change on every page refresh? (Must be YES).
+
+---
+
+<span class="gu">### FEW-SHOT DEMONSTRATION EXAMPLES:</span>
+
+<span class="gu">#### Example 1: Dynamic Payment Authorization Button inside Nested Shadow DOM</span>
+<span class="k">-</span><span class="w"> </span>Input DOM Hierarchy:
+  ```html
+  &lt;main-application id="app-root"&gt;
+    <span class="ni">#shadow-root</span> (closed)
+      &lt;payment-gateway&gt;
+        <span class="ni">#shadow-root</span> (open)
+          &lt;iframe title="Payment Gateway"&gt;
+            &lt;button class="action-trigger primary-v2" id="btn-4f9e12-b2" data-qa="uuid-88319a" role="button" aria-label="Authorize Ledger"&gt;
+              Authorize Ledger
+            &lt;/button&gt;
+          &lt;/iframe&gt;
+      &lt;/payment-gateway&gt;
+  &lt;/main-application&gt;
+<span class="sb">  ```</span>
+<span class="k">-</span><span class="w"> </span>CoT Reasoning:
+<span class="w">  </span><span class="k">*</span><span class="w"> </span>Stage 1 (Role): Element is an interactive action trigger. Role is <span class="sb">`button`</span>.
+<span class="w">  </span><span class="k">*</span><span class="w"> </span>Stage 2 (Name): Accessible name is explicitly declared as <span class="sb">`"Authorize Ledger"`</span>.
+<span class="w">  </span><span class="k">*</span><span class="w"> </span>Stage 3 (State): Static interactive control; no toggle state.
+<span class="w">  </span><span class="k">*</span><span class="w"> </span>Stage 4 (Boundary): Resides inside Level 1 (closed root) -&gt; Level 2 (open root) -&gt; iframe.
+<span class="w">  </span><span class="k">*</span><span class="w"> </span>Stage 5 (Audit): Must discard <span class="sb">`#btn-4f9e12-b2`</span>, <span class="sb">`.action-trigger`</span>, and <span class="sb">`data-qa="uuid-88319a"`</span>.
+<span class="k">-</span><span class="w"> </span>Final Recommended Locators:
+<span class="w">  </span><span class="k">*</span><span class="w"> </span>Playwright Python / TypeScript:
+<span class="sb">    ```python</span>
+    <span class="c1"># After piercing to iframe context:</span>
+    <span class="n">iframe_locator</span><span class="o">.</span><span class="n">get_by_role</span><span class="p">(</span><span class="s2">"button"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Authorize Ledger"</span><span class="p">)</span>
+<span class="sb">    ```</span>
+<span class="w">  </span><span class="k">*</span><span class="w"> </span>Vanilla DOM Accessibility Path:
+<span class="sb">    ```javascript</span>
+<span class="w">    </span><span class="nx">iframeDoc</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'button[aria-label="Authorize Ledger"], [role="button"][aria-label="Authorize Ledger"]'</span><span class="p">)</span>
+<span class="sb">    ```</span>
+
+<span class="gu">#### Example 2: Dynamic Live Region Security Error Banner</span>
+<span class="k">-</span><span class="w"> </span>Input DOM:
+<span class="sb">  ```html</span>
+  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"alert-banner-xyz98"</span> <span class="na">class</span><span class="o">=</span><span class="s">"banner-danger red-box animate-slide"</span> <span class="na">role</span><span class="o">=</span><span class="s">"alert"</span> <span class="na">aria-live</span><span class="o">=</span><span class="s">"assertive"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Security / Integrity Boundary Alert<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="sb">  ```</span>
+<span class="k">-</span><span class="w"> </span>CoT Reasoning:
+<span class="w">  </span><span class="k">*</span><span class="w"> </span>Stage 1 (Role): Declared <span class="sb">`role="alert"`</span>.
+<span class="w">  </span><span class="k">*</span><span class="w"> </span>Stage 2 (Name/Content): Contains text <span class="sb">`"Security / Integrity Boundary Alert"`</span>.
+<span class="w">  </span><span class="k">*</span><span class="w"> </span>Stage 3 (State): Active live region with <span class="sb">`aria-live="assertive"`</span>.
+<span class="w">  </span><span class="k">*</span><span class="w"> </span>Stage 4 (Boundary): Global top-level DOM.
+<span class="w">  </span><span class="k">*</span><span class="w"> </span>Stage 5 (Audit): Discard <span class="sb">`.banner-danger`</span>, <span class="sb">`.red-box`</span>, and <span class="sb">`#alert-banner-xyz98`</span>.
+<span class="k">-</span><span class="w"> </span>Final Recommended Locator:
+<span class="w">  </span><span class="k">*</span><span class="w"> </span>Playwright:
+<span class="sb">    ```python</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">get_by_role</span><span class="p">(</span><span class="s2">"alert"</span><span class="p">)</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">has_text</span><span class="o">=</span><span class="s2">"Security / Integrity Boundary Alert"</span><span class="p">)</span>
+<span class="sb">    ```</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="o">---</span>
+
+<span class="o">&lt;</span><span class="n">div</span><span class="w"> </span><span class="k">class</span><span class="o">=</span><span class="s2">"page-break"</span><span class="o">&gt;&lt;/</span><span class="n">div</span><span class="o">&gt;</span>
+<span class="c1"># Section B: Core Competencies, AI Reasoning &amp; Scenarios</span>
+
+<span class="o">---</span>
+
+<span class="c1">### Q4. Architectural Critique: The "Hallucinating" Agentic Pipeline</span>
+
+<span class="c1">#### 1. Structural Blind Spot &amp; False-Positive Echo Chamber</span>
+<span class="n">The</span><span class="w"> </span><span class="n">core</span><span class="w"> </span><span class="n">structural</span><span class="w"> </span><span class="n">blind</span><span class="w"> </span><span class="n">spot</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">lacking</span><span class="w"> </span><span class="n">an</span><span class="w"> </span><span class="n">independent</span><span class="w"> </span><span class="n">specification</span><span class="w"> </span><span class="n">oracle</span><span class="o">.</span><span class="w"> </span><span class="n">Because</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">AI</span><span class="w"> </span><span class="n">test</span><span class="w"> </span><span class="n">generator</span><span class="w"> </span><span class="n">scans</span><span class="w"> </span><span class="n">developer</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">write</span><span class="w"> </span><span class="n">its</span><span class="w"> </span><span class="n">assertions</span><span class="p">,</span><span class="w"> </span><span class="n">it</span><span class="w"> </span><span class="n">benchmarks</span><span class="w"> </span><span class="n">tests</span><span class="w"> </span><span class="n">against</span><span class="w"> </span><span class="n">implementation</span><span class="w"> </span><span class="n">rather</span><span class="w"> </span><span class="n">than</span><span class="w"> </span><span class="n">requirements</span><span class="o">.</span><span class="w"> </span><span class="n">When</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">developer</span><span class="w"> </span><span class="n">commits</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">an</span><span class="w"> </span><span class="n">architectural</span><span class="w"> </span><span class="n">flaw</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="p">,</span><span class="w"> </span><span class="n">race</span><span class="w"> </span><span class="n">conditions</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="n">missing</span><span class="w"> </span><span class="n">constraints</span><span class="p">),</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">AI</span><span class="w"> </span><span class="n">writes</span><span class="w"> </span><span class="n">assertions</span><span class="w"> </span><span class="n">validating</span><span class="w"> </span><span class="n">that</span><span class="w"> </span><span class="n">defective</span><span class="w"> </span><span class="n">behavior</span><span class="o">.</span><span class="w"> </span><span class="n">Tests</span><span class="w"> </span><span class="k">pass</span><span class="w"> </span><span class="n">green</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="mi">100</span><span class="o">%</span><span class="w"> </span><span class="bp">false</span><span class="w"> </span><span class="n">confidence</span><span class="p">,</span><span class="w"> </span><span class="n">creating</span><span class="w"> </span><span class="n">an</span><span class="w"> </span><span class="n">echo</span><span class="w"> </span><span class="n">chamber</span><span class="w"> </span><span class="n">that</span><span class="w"> </span><span class="n">silently</span><span class="w"> </span><span class="n">passes</span><span class="w"> </span><span class="n">regressions</span><span class="w"> </span><span class="n">into</span><span class="w"> </span><span class="n">deployment</span><span class="o">.</span>
+
+<span class="c1">#### 2. Independent Continuous Validation Gate Design</span>
+<span class="n">To</span><span class="w"> </span><span class="n">prevent</span><span class="w"> </span><span class="n">this</span><span class="w"> </span><span class="n">confirmation</span><span class="w"> </span><span class="n">loop</span><span class="p">:</span>
+<span class="mf">1.</span><span class="w"> </span><span class="o">**</span><span class="n">Isolated</span><span class="w"> </span><span class="n">Specification</span><span class="w"> </span><span class="n">Ingestion</span><span class="p">:</span><span class="o">**</span><span class="w"> </span><span class="n">Ingest</span><span class="w"> </span><span class="n">domain</span><span class="w"> </span><span class="n">requirements</span><span class="w"> </span><span class="n">directly</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">OpenAPI</span><span class="w"> </span><span class="n">contracts</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="n">Jira</span><span class="w"> </span><span class="n">specifications</span><span class="w"> </span><span class="n">without</span><span class="w"> </span><span class="n">AST</span><span class="w"> </span><span class="n">access</span><span class="o">.</span>
+<span class="mf">2.</span><span class="w"> </span><span class="o">**</span><span class="n">Dual</span><span class="o">-</span><span class="n">Agent</span><span class="w"> </span><span class="n">Generation</span><span class="p">:</span><span class="o">**</span><span class="w"> </span><span class="n">An</span><span class="w"> </span><span class="n">independent</span><span class="w"> </span><span class="n">QA</span><span class="w"> </span><span class="n">agent</span><span class="w"> </span><span class="n">generates</span><span class="w"> </span><span class="n">property</span><span class="o">-</span><span class="n">based</span><span class="w"> </span><span class="n">tests</span><span class="w"> </span><span class="n">strictly</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">specifications</span><span class="o">.</span>
+<span class="mf">3.</span><span class="w"> </span><span class="o">**</span><span class="n">Mutation</span><span class="w"> </span><span class="n">Testing</span><span class="w"> </span><span class="n">Gate</span><span class="p">:</span><span class="o">**</span><span class="w"> </span><span class="n">Inject</span><span class="w"> </span><span class="n">synthetic</span><span class="w"> </span><span class="n">mutants</span><span class="w"> </span><span class="n">into</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="p">,</span><span class="w"> </span><span class="n">Mutmut</span><span class="p">)</span><span class="o">.</span><span class="w"> </span><span class="n">If</span><span class="w"> </span><span class="n">tests</span><span class="w"> </span><span class="k">pass</span><span class="w"> </span><span class="n">despite</span><span class="w"> </span><span class="n">mutated</span><span class="w"> </span><span class="n">logic</span><span class="p">,</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">pipeline</span><span class="w"> </span><span class="n">fails</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">inadequate</span><span class="w"> </span><span class="n">semantic</span><span class="w"> </span><span class="n">coverage</span><span class="o">.</span>
+
+<span class="o">---</span>
+
+<span class="c1">### Q5. Log File Analysis: Asynchronous Processing Memory Starvation</span>
+
+<span class="c1">#### 1. True Root Cause of Crash</span>
+<span class="n">The</span><span class="w"> </span><span class="n">crash</span><span class="w"> </span><span class="nb">log</span><span class="w"> </span><span class="n">indicates</span><span class="w"> </span><span class="n">V8</span><span class="w"> </span><span class="n">heap</span><span class="w"> </span><span class="n">exhaustion</span><span class="w"> </span><span class="p">(</span><span class="err">`</span><span class="n">FatalProcessOutOfMemory</span><span class="err">`</span><span class="p">)</span><span class="o">.</span><span class="w"> </span><span class="n">The</span><span class="w"> </span><span class="n">root</span><span class="w"> </span><span class="n">cause</span><span class="w"> </span><span class="n">began</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">database</span><span class="w"> </span><span class="n">disconnection</span><span class="w"> </span><span class="p">(</span><span class="err">`</span><span class="n">MongooseError</span><span class="p">:</span><span class="w"> </span><span class="n">Connection</span><span class="w"> </span><span class="n">closed</span><span class="w"> </span><span class="n">by</span><span class="w"> </span><span class="n">server</span><span class="w"> </span><span class="n">topology</span><span class="err">`</span><span class="p">),</span><span class="w"> </span><span class="n">which</span><span class="w"> </span><span class="n">triggered</span><span class="w"> </span><span class="n">unhandled</span><span class="w"> </span><span class="n">promise</span><span class="w"> </span><span class="n">rejections</span><span class="o">.</span><span class="w"> </span><span class="n">Incoming</span><span class="w"> </span><span class="n">HTTP</span><span class="w"> </span><span class="n">requests</span><span class="w"> </span><span class="n">continued</span><span class="w"> </span><span class="n">queueing</span><span class="w"> </span><span class="n">asynchronous</span><span class="w"> </span><span class="n">microtasks</span><span class="w"> </span><span class="n">inside</span><span class="w"> </span><span class="err">`</span><span class="o">/</span><span class="n">v1</span><span class="o">/</span><span class="n">telemetry</span><span class="o">-</span><span class="n">processor</span><span class="err">`</span><span class="p">,</span><span class="w"> </span><span class="n">accumulating</span><span class="w"> </span><span class="mi">27</span><span class="p">,</span><span class="mi">450</span><span class="w"> </span><span class="n">unresolved</span><span class="w"> </span><span class="n">microtasks</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">event</span><span class="w"> </span><span class="n">loop</span><span class="w"> </span><span class="n">backlog</span><span class="o">.</span><span class="w"> </span><span class="n">In</span><span class="w"> </span><span class="n">Node</span><span class="o">.</span><span class="n">js</span><span class="p">,</span><span class="w"> </span><span class="n">microtasks</span><span class="w"> </span><span class="n">take</span><span class="w"> </span><span class="n">precedence</span><span class="w"> </span><span class="n">over</span><span class="w"> </span><span class="n">I</span><span class="o">/</span><span class="n">O</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">timers</span><span class="p">;</span><span class="w"> </span><span class="n">because</span><span class="w"> </span><span class="n">these</span><span class="w"> </span><span class="n">pending</span><span class="w"> </span><span class="n">promises</span><span class="w"> </span><span class="n">retained</span><span class="w"> </span><span class="n">their</span><span class="w"> </span><span class="n">lexical</span><span class="w"> </span><span class="n">scope</span><span class="w"> </span><span class="n">closures</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">memory</span><span class="p">,</span><span class="w"> </span><span class="n">V8</span><span class="w"> </span><span class="n">mark</span><span class="o">-</span><span class="n">compact</span><span class="w"> </span><span class="n">garbage</span><span class="w"> </span><span class="n">collection</span><span class="w"> </span><span class="n">could</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="n">reclaim</span><span class="w"> </span><span class="n">heap</span><span class="w"> </span><span class="n">space</span><span class="p">,</span><span class="w"> </span><span class="n">resulting</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">process</span><span class="w"> </span><span class="n">termination</span><span class="o">.</span>
+
+<span class="c1">#### 2. Why Staging UI Automation Missed This Failure</span>
+<span class="n">Classic</span><span class="w"> </span><span class="n">UI</span><span class="w"> </span><span class="n">automation</span><span class="w"> </span><span class="n">tests</span><span class="w"> </span><span class="n">execute</span><span class="w"> </span><span class="n">low</span><span class="o">-</span><span class="n">concurrency</span><span class="p">,</span><span class="w"> </span><span class="n">sequential</span><span class="w"> </span><span class="n">workflows</span><span class="w"> </span><span class="n">on</span><span class="w"> </span><span class="n">clean</span><span class="w"> </span><span class="n">staging</span><span class="w"> </span><span class="n">environments</span><span class="o">.</span><span class="w"> </span><span class="n">They</span><span class="w"> </span><span class="n">evaluate</span><span class="w"> </span><span class="n">individual</span><span class="w"> </span><span class="n">happy</span><span class="o">-</span><span class="n">path</span><span class="w"> </span><span class="n">DOM</span><span class="w"> </span><span class="n">updates</span><span class="w"> </span><span class="n">rather</span><span class="w"> </span><span class="n">than</span><span class="w"> </span><span class="n">sustained</span><span class="w"> </span><span class="n">throughput</span><span class="p">,</span><span class="w"> </span><span class="n">never</span><span class="w"> </span><span class="n">creating</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">concurrent</span><span class="w"> </span><span class="n">connection</span><span class="w"> </span><span class="n">volume</span><span class="w"> </span><span class="n">required</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">saturate</span><span class="w"> </span><span class="n">database</span><span class="w"> </span><span class="n">pools</span><span class="o">.</span><span class="w"> </span><span class="n">Furthermore</span><span class="p">,</span><span class="w"> </span><span class="n">staging</span><span class="w"> </span><span class="n">tests</span><span class="w"> </span><span class="n">run</span><span class="w"> </span><span class="n">against</span><span class="w"> </span><span class="n">stable</span><span class="w"> </span><span class="n">databases</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">do</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="n">inject</span><span class="w"> </span><span class="n">network</span><span class="w"> </span><span class="n">disconnects</span><span class="w"> </span><span class="n">under</span><span class="w"> </span><span class="nb">load</span><span class="p">,</span><span class="w"> </span><span class="n">allowing</span><span class="w"> </span><span class="n">backpressure</span><span class="w"> </span><span class="n">leaks</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">remain</span><span class="w"> </span><span class="n">hidden</span><span class="o">.</span>
+
+<span class="o">---</span>
+
+<span class="c1">### Q6. AI Code Safety Review &amp; Prompt Refactoring</span>
+
+<span class="c1">#### 1. Security Flaw Identification</span>
+<span class="n">The</span><span class="w"> </span><span class="n">script</span><span class="w"> </span><span class="n">contains</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">Critical</span><span class="w"> </span><span class="n">SQL</span><span class="w"> </span><span class="n">Injection</span><span class="w"> </span><span class="p">(</span><span class="n">CWE</span><span class="o">-</span><span class="mi">89</span><span class="p">)</span><span class="w"> </span><span class="n">vulnerability</span><span class="o">.</span><span class="w"> </span><span class="n">The</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="n">string</span><span class="w"> </span><span class="n">uses</span><span class="w"> </span><span class="n">unescaped</span><span class="w"> </span><span class="n">Python</span><span class="w"> </span><span class="n">f</span><span class="o">-</span><span class="n">strings</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">format</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="n">input</span><span class="w"> </span><span class="n">directly</span><span class="w"> </span><span class="p">(</span><span class="err">`</span><span class="n">WHERE</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'{user_input_date}'</span><span class="err">`</span><span class="p">)</span><span class="o">.</span><span class="w"> </span><span class="n">An</span><span class="w"> </span><span class="n">attacker</span><span class="w"> </span><span class="n">can</span><span class="w"> </span><span class="n">supply</span><span class="w"> </span><span class="n">injection</span><span class="w"> </span><span class="n">payloads</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="p">,</span><span class="w"> </span><span class="err">`</span><span class="s1">' OR '</span><span class="mi">1</span><span class="s1">'='</span><span class="mi">1</span><span class="s1">' --`) to bypass date filters, exfiltrate sensitive audit records, or execute arbitrary SQL statements.</span>
+
+<span class="c1">#### 2. Refactored Developer System Prompt</span>
+<span class="err">```</span><span class="n">markdown</span>
+<span class="n">You</span><span class="w"> </span><span class="n">are</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">Secure</span><span class="w"> </span><span class="n">Database</span><span class="w"> </span><span class="n">Engineer</span><span class="o">.</span><span class="w"> </span><span class="n">Generate</span><span class="w"> </span><span class="n">Python</span><span class="w"> </span><span class="n">database</span><span class="w"> </span><span class="n">access</span><span class="w"> </span><span class="n">functions</span><span class="p">:</span>
+<span class="mf">1.</span><span class="w"> </span><span class="n">ALWAYS</span><span class="w"> </span><span class="n">use</span><span class="w"> </span><span class="n">parameterized</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="n">placeholders</span><span class="w"> </span><span class="p">(</span><span class="o">%</span><span class="n">s</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="err">?</span><span class="p">)</span><span class="o">.</span><span class="w"> </span><span class="n">NEVER</span><span class="w"> </span><span class="n">use</span><span class="w"> </span><span class="n">f</span><span class="o">-</span><span class="n">strings</span><span class="p">,</span><span class="w"> </span><span class="n">string</span><span class="w"> </span><span class="n">formatting</span><span class="p">,</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="n">concatenation</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">build</span><span class="w"> </span><span class="n">SQL</span><span class="w"> </span><span class="n">statements</span><span class="o">.</span>
+<span class="mf">2.</span><span class="w"> </span><span class="n">Pass</span><span class="w"> </span><span class="n">parameters</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">separate</span><span class="w"> </span><span class="n">tuple</span><span class="w"> </span><span class="n">directly</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="n">params</span><span class="p">)</span><span class="o">.</span>
+<span class="mf">3.</span><span class="w"> </span><span class="n">Validate</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">coerce</span><span class="w"> </span><span class="n">input</span><span class="w"> </span><span class="n">types</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="p">,</span><span class="w"> </span><span class="n">parse</span><span class="w"> </span><span class="n">user_input_date</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">)</span><span class="w"> </span><span class="n">before</span><span class="w"> </span><span class="n">database</span><span class="w"> </span><span class="n">dispatch</span><span class="o">.</span>
+<span class="mf">4.</span><span class="w"> </span><span class="n">Enforce</span><span class="w"> </span><span class="n">least</span><span class="o">-</span><span class="n">privilege</span><span class="p">,</span><span class="w"> </span><span class="n">read</span><span class="o">-</span><span class="n">only</span><span class="w"> </span><span class="n">database</span><span class="w"> </span><span class="n">cursor</span><span class="w"> </span><span class="n">permissions</span><span class="o">.</span>
+</code></pre></div>
+
 <hr />
-<h3 id="q7-flaky-test-code-review-asynchronous-synchronization">Q7. Flaky Test Code Review &amp; Asynchronous Synchronization</h3>
-<h4 id="1-technical-failure-root-cause-in-cloud-ci">1. Technical Failure Root Cause in Cloud CI</h4>
-<p>This snippet fails in cloud CI due to three flaws:<br />
-1. <strong>Brittle Sleep:</strong> <code>Thread.sleep(8000)</code> fails when resource-constrained CI runners take 9–12s, causing premature checks.<br />
-2. <strong>Instant Check:</strong> <code>driver.findElements(...).size() &gt; 0</code> returns immediately without waiting, evaluating to false.<br />
-3. <strong>Destructive Refresh:</strong> <code>driver.navigate().refresh()</code> aborts in-flight token exchange handshakes, resetting the authentication session.</p>
-<h4 id="2-deterministic-non-blocking-rewrite">2. Deterministic Non-Blocking Rewrite</h4>
+<h3>Q7. Flaky Test Code Review &amp; Asynchronous Synchronization</h3>
+<h4>1. Technical Reasons for Cloud CI Failure</h4>
+<p>This snippet fails intermittently in cloud CI runners due to three flaws:<br />
+1. <strong>Arbitrary Static Sleep:</strong> <code>Thread.sleep(8000)</code> assumes the gateway resolves in 8 seconds. Resource-constrained cloud CI runners under CPU or network throttling often take 9–12 seconds, causing premature element checks.<br />
+2. <strong>Non-Waiting Check:</strong> <code>driver.findElements(...).size() &gt; 0</code> returns immediately without waiting for DOM hydration.<br />
+3. <strong>Destructive State Reset:</strong> Calling <code>driver.navigate().refresh()</code> aborts in-flight token exchange handshakes, resetting the authentication session.</p>
+<h4>2. Deterministic Non-Blocking Rewrite</h4>
 <div class="codehilite"><pre><span></span><code><span class="n">WebDriverWait</span><span class="w"> </span><span class="n">wait</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">WebDriverWait</span><span class="p">(</span><span class="n">driver</span><span class="p">,</span><span class="w"> </span><span class="n">Duration</span><span class="p">.</span><span class="na">ofSeconds</span><span class="p">(</span><span class="mi">15</span><span class="p">));</span>
-<span class="c1">// Explicitly poll non-blocking until banner mounts and button becomes actionable</span>
+<span class="c1">// Non-blocking poll until banner mounts and button is clickable</span>
 <span class="n">wait</span><span class="p">.</span><span class="na">until</span><span class="p">(</span><span class="n">ExpectedConditions</span><span class="p">.</span><span class="na">visibilityOfElementLocated</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">id</span><span class="p">(</span><span class="s">"auth-success-banner"</span><span class="p">)));</span>
 <span class="n">WebElement</span><span class="w"> </span><span class="n">proceedBtn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wait</span><span class="p">.</span><span class="na">until</span><span class="p">(</span><span class="n">ExpectedConditions</span><span class="p">.</span><span class="na">elementToBeClickable</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">className</span><span class="p">(</span><span class="s">"proceed-btn"</span><span class="p">)));</span>
 <span class="n">proceedBtn</span><span class="p">.</span><span class="na">click</span><span class="p">();</span>
 </code></pre></div>
 
-<p><em>(Word Count: 98 words | Limit: $\le 150$ words)</em></p>
 <hr />
-<h3 id="q8-systems-concurrency-db-pool-starvation">Q8. Systems Concurrency &amp; DB Pool Starvation</h3>
-<h4 id="1-triage-testing-strategy">1. Triage Testing Strategy</h4>
-<p>To isolate slow queries versus thread pool saturation:<br />
-1. <strong>Isolated Leak Test:</strong> Execute single-thread transactions and inspect active connections after completion. If connections do not return to zero, an unclosed connection or uncommitted transaction exists.<br />
-2. <strong>Concurrency Ratio Test:</strong> Under 100 concurrent requests, profile database lock tables (<code>sys.innodb_lock_waits</code>). If queries execute in $&lt;5\text{ms}$ while threads block for 15s, the bottleneck is thread pool starvation ($T_{\text{gateway}} &gt; C_{\text{pool}}$), not query execution latency.</p>
-<h4 id="2-definitive-infrastructure-metrics">2. Definitive Infrastructure Metrics</h4>
-<p>Inspect HikariCP MBean metrics:<br />
+<h3>Q8. Systems Concurrency &amp; DB Pool Starvation</h3>
+<h4>1. Triage Testing Strategy</h4>
+<p>To isolate slow queries from thread pool ratio mismatches:<br />
+1. <strong>Isolated Leak Test:</strong> Execute single-thread transactions and inspect active connections after completion. If active connections do not return to zero, an unclosed connection or uncommitted transaction exists.<br />
+2. <strong>Concurrency Ratio Test:</strong> Under 100 concurrent requests, profile database lock tables (<code>sys.innodb_lock_waits</code>). If queries execute quickly (&lt;5ms) while application threads block for 15 seconds, the bottleneck is thread pool sizing (gateway threads exceed database pool capacity), not query execution latency.</p>
+<h4>2. Connection Pool Infrastructure Metrics</h4>
+<p>Monitor HikariCP MBean metrics:<br />
 - <code>ActiveConnections</code>: Saturated at maximum pool size indicates connection holding.<br />
-- <code>IdleConnections</code>: Sustained at 0 confirms total exhaustion.<br />
-- <code>PendingThreads</code>: High wait queue confirms thread starvation.<br />
-- <code>ConnectionLeaseTime</code>: High duration proves unclosed connection leaks.</p>
-<p><em>(Word Count: 122 words | Limit: $\le 150$ words)</em></p>
+- <code>IdleConnections</code>: Sustained at 0 confirms pool exhaustion.<br />
+- <code>PendingThreads</code> / <code>ThreadsAwaitingConnection</code>: Spiking wait queues confirm thread starvation.<br />
+- <code>ConnectionLeaseTime</code>: High duration identifies unclosed connection leaks.</p>
 <hr />
-<h3 id="q9-operational-ambiguity-the-css-canvas-blank-out">Q9. Operational Ambiguity: The CSS Canvas Blank-Out</h3>
-<h4 id="1-why-functional-tests-passed-unnoticed">1. Why Functional Tests Passed Unnoticed</h4>
-<p>Functional UI tests validate DOM element presence (<code>is_present()</code>) or parse HTML nodes. During CSS-in-JS compilation crashes (e.g., failed theme token resolution), React mounts the DOM successfully, but styles fail to compile. Elements render with zero width/height (<code>0x0</code>), collapsed layouts, or <code>opacity: 0</code>. Without visual geometry evaluation or uncaught console error checks, functional tests pass falsely.</p>
-<h4 id="2-pre-deployment-validation-gate">2. Pre-Deployment Validation Gate</h4>
+<h3>Q9. Operational Ambiguity: The CSS Canvas Blank-Out</h3>
+<h4>1. Why Functional Tests Passed Unnoticed</h4>
+<p>Functional tests check DOM element presence in memory or parse HTML strings (<code>locator.is_present()</code>). During a CSS-in-JS compilation crash (such as a theme token error), React mounts components into the DOM successfully, but styles fail to compile. Elements render with zero width and height (0x0), collapsed layouts, or <code>opacity: 0</code>. Because functional assertions only verify DOM node presence, the test suite reports false passes.</p>
+<h4>2. Pre-Deployment Validation Gate</h4>
 <ol>
-<li><strong>Bounding Box Geometry Assertions:</strong> Assert rendered dimensions in Playwright:<br />
-<code>const r = await page.locator('#dashboard-canvas').boundingBox();</code><br />
-<code>expect(r.width &gt; 300 &amp;&amp; r.height &gt; 200).toBeTruthy();</code></li>
-<li><strong>Console Telemetry Listeners:</strong> Catch uncaught runtime exceptions via <code>page.on('pageerror', err)</code> and fail the build on CSS-in-JS syntax errors.</li>
-<li><strong>Automated Visual Regression:</strong> Compare rendered canvases against golden baselines via pixel-diffing.</li>
+<li><strong>Rendered Geometry Assertions:</strong> Assert rendered visual bounding dimensions in Playwright:<br />
+<code>javascript
+   const box = await page.locator('#dashboard-canvas').boundingBox();
+   expect(box.width &gt; 300 &amp;&amp; box.height &gt; 200).toBeTruthy();</code></li>
+<li><strong>Console Telemetry Listeners:</strong> Listen for uncaught runtime exceptions via <code>page.on('pageerror')</code> and fail CI on CSS-in-JS syntax errors.</li>
+<li><strong>Visual Regression:</strong> Compare rendered canvases against golden baseline images.</li>
 </ol>
-<p><em>(Word Count: 123 words | Limit: $\le 150$ words)</em></p>
 <hr />
-<h3 id="q10-next-generation-agentic-loops-handling-autonomic-escapes">Q10. Next-Generation Agentic Loops: Handling Autonomic Escapes</h3>
-<h4 id="1-external-architectural-boundary-layer">1. External Architectural Boundary Layer</h4>
+<h3>Q10. Next-Generation Agentic Loops: Handling Autonomic Escapes</h3>
+<h4>1. External Architectural Boundary Layer</h4>
 <p>To contain an autonomous engineering agent:<br />
-1. <strong>Ephemeral Sandboxed Execution:</strong> Run agent tasks inside isolated Docker containers with read-only filesystems, dropped capabilities (<code>cap-drop=ALL</code>), and zero host network access.<br />
-2. <strong>Hard Rate-Limiting:</strong> Restrict Git operations via an API proxy to maximum 3 branches and 5 commits per hour. Exceeding limits freezes execution.<br />
-3. <strong>Mandatory Human Sign-Off:</strong> Block automated merging and direct pushes to main; all actions require signed pull requests.</p>
-<h4 id="2-agentic-hallucination-loop-telemetry-parameters">2. Agentic Hallucination Loop Telemetry Parameters</h4>
-<p>Monitor real-time health-check metrics:<br />
-- <code>BranchCreationFrequency</code>: $&gt;2$ branches/minute triggers immediate circuit breaker trip.<br />
-- <code>SemanticDiffEntropy</code>: Repeated modifications oscillating across identical lines.<br />
-- <code>TestFailureCycleCount</code>: $&gt;3$ consecutive identical failure states without AST progress indicates an unrecoverable hallucination loop.<br />
-- <code>TokenConsumptionVelocity</code>: Anomalous burn ($&gt;50\text{k}$ tokens/minute) triggers automated termination.</p>
-<p><em>(Word Count: 128 words | Limit: $\le 150$ words)</em></p>
+1. <strong>Ephemeral Sandboxed Execution:</strong> Run agent tasks in isolated containers with read-only filesystems, dropped capabilities (<code>cap-drop=ALL</code>), and zero host network access.<br />
+2. <strong>Hard Rate-Limiting:</strong> Restrict Git operations via an API proxy to a maximum of 3 branches and 5 commits per hour. Exceeding limits pauses execution.<br />
+3. <strong>Mandatory Human Review:</strong> Disallow direct pushes to main; all agent modifications must submit pull requests requiring developer approval.</p>
+<h4>2. Agentic Health-Check Telemetry Parameters</h4>
+<p>Monitor real-time metrics:<br />
+- <code>BranchCreationFrequency</code>: Flag if more than 2 branches are created per minute.<br />
+- <code>SemanticDiffEntropy</code>: Detect repeated modifications oscillating across identical code lines.<br />
+- <code>TestFailureCycleCount</code>: Trigger a circuit breaker after 3 consecutive identical failure states without AST progress.<br />
+- <code>TokenConsumptionVelocity</code>: Terminate tasks if token burn spikes anomalously.</p>
 <hr />
-<h3 id="q11-test-selection-engines-code-impact-metrics">Q11. Test Selection Engines &amp; Code Impact Metrics</h3>
-<h4 id="1-ast-git-diff-mapping-to-execution-paths">1. AST Git Diff Mapping to Execution Paths</h4>
-<p>The test selection engine maps code changes to tests:<br />
-1. <strong>AST Parsing:</strong> Parse modified files using language AST parsers to identify changed class and function nodes.<br />
-2. <strong>Call Graph Ingestion:</strong> Cross-reference modified signatures against static and runtime call graphs built from code coverage tracers.<br />
-3. <strong>Targeted Selection:</strong> Execute only test cases exercising the affected execution paths.</p>
-<h4 id="2-preserving-critical-integration-coverage">2. Preserving Critical Integration Coverage</h4>
+<h3>Q11. Test Selection Engines &amp; Code Impact Metrics</h3>
+<h4>1. AST Git Diff Mapping to Execution Paths</h4>
+<p>An intelligent Test Selection Engine maps code changes to tests:<br />
+1. <strong>AST Parsing:</strong> Parse modified files into Abstract Syntax Trees to identify changed class and function nodes.<br />
+2. <strong>Call Graph Ingestion:</strong> Cross-reference modified signatures against static and runtime call graphs built from test coverage tracers.<br />
+3. <strong>Targeted Selection:</strong> Execute only the test cases exercising affected execution paths.</p>
+<h4>2. Preserving Critical Integration Coverage</h4>
 <p>To prevent dropping integration coverage:<br />
-1. <strong>Two-Tier Pipeline:</strong> Run AST-selected unit and component tests on pull requests for sub-3-minute feedback.<br />
-2. <strong>High-Risk Overrides:</strong> Trigger full regression runs whenever shared database models, schemas, or API contracts change.<br />
-3. <strong>Asynchronous Nightly Regressions:</strong> Execute 100% full regression suites nightly to catch emergent distributed regressions.</p>
-<p><em>(Word Count: 114 words | Limit: $\le 150$ words)</em></p>
+1. <strong>Two-Tier Pipeline:</strong> Run AST-selected unit and component tests on pull requests for fast feedback under 3 minutes.<br />
+2. <strong>High-Risk Overrides:</strong> Automatically trigger full regression runs when shared database models, schemas, or core API contracts change.<br />
+3. <strong>Nightly Regressions:</strong> Execute 100% full regression suites asynchronously each night to catch emergent system regressions.</p>
 <hr />
-<h3 id="q12-self-healing-mechanics-preventing-dangerous-mappings">Q12. Self-Healing Mechanics: Preventing Dangerous Mappings</h3>
-<h4 id="1-self-healing-calculation-failure">1. Self-Healing Calculation Failure</h4>
-<p>The algorithm relied on unweighted syntactic and visual heuristics, prioritizing CSS classes (<code>.btn-danger</code>) and visual proximity over semantic intent. It lacked risk-weighted thresholds, treating destructive actions with the same permissive confidence ($&gt;0.60$) as non-destructive actions. Lacking <code>#confirm-vault-wipe</code>, it matched the nearest red button without validating target action semantics.</p>
-<h4 id="2-high-accuracy-confirmation-protocol">2. High-Accuracy Confirmation Protocol</h4>
+<h3>Q12. Self-Healing Mechanics: Preventing Dangerous Mappings</h3>
+<h4>1. Self-Healing Calculation Failure</h4>
+<p>The algorithm relied on unweighted syntactic and visual heuristics, prioritizing CSS classes (<code>.btn-danger</code>) and visual proximity over semantic intent. It lacked risk-weighted thresholds, treating destructive operations with the same permissive confidence (&gt;0.60) as non-destructive actions. Lacking <code>#confirm-vault-wipe</code>, it matched the nearest red button without validating target action semantics.</p>
+<h4>2. High-Accuracy Confirmation Protocol</h4>
 <ol>
-<li><strong>Contextual Neighbor Analysis:</strong> Compare candidate element text against modal headings; require semantic similarity $\ge 0.85$.</li>
+<li><strong>Contextual Neighbor Analysis:</strong> Compare candidate button text against modal headings; require semantic similarity ≥ 0.85.</li>
 <li><strong>Destructive Circuit Breaker:</strong> Strictly forbid self-healing when target actions contain destructive keywords (<code>wipe</code>, <code>delete</code>, <code>drop</code>); require manual developer approval.</li>
 <li><strong>Multimodal Scoring Formula:</strong><br />
-   $$\text{Score} = 0.5(\text{AccessibleName}) + 0.3(\text{NeighborContext}) + 0.2(\text{DOMPath})$$<br />
-   Require $\text{Score} \ge 0.95$ for autonomous interaction.</li>
+   Score = 0.5(AccessibleName) + 0.3(NeighborContext) + 0.2(DOMPath)<br />
+   Require Score ≥ 0.95 for autonomous interaction.</li>
 </ol>
-<p><em>(Word Count: 118 words | Limit: $\le 150$ words)</em></p>
 <hr />
-<h3 id="q13-model-context-protocol-mcp-secure-tool-architecture">Q13. Model Context Protocol (MCP) Secure Tool Architecture</h3>
-<h4 id="1-security-architecture-explanation">1. Security Architecture Explanation</h4>
-<p>The original definition permitted arbitrary shell execution, risking RCE and container compromise. The hardened schema enforces least privilege:<br />
-1. <strong>Restricted Operation:</strong> Dedicated <code>read_application_logs</code> tool replaces shell execution.<br />
+<h3>Q13. Model Context Protocol (MCP) Secure Tool Architecture</h3>
+<h4>1. Security Architecture Explanation</h4>
+<p>The original definition permitted arbitrary shell command execution, risking remote code execution and unauthorized file access. The hardened schema enforces least privilege:<br />
+1. <strong>Restricted Operation:</strong> A dedicated <code>read_application_logs</code> tool replaces shell execution.<br />
 2. <strong>Path Confinement:</strong> Whitelists specific log filenames, preventing directory traversal (<code>../</code>).<br />
-3. <strong>Bounded Range:</strong> Clamps lines to 1–200.</p>
-<h4 id="2-hardened-mcp-tool-schema">2. Hardened MCP Tool Schema</h4>
+3. <strong>Bounded Line Inspection:</strong> Clamps requested lines between 1 and 200.</p>
+<h4>2. Hardened MCP Tool Schema</h4>
 <div class="codehilite"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"read_application_logs"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Reads trailing lines of authorized logs. Read-only; no shell execution."</span><span class="p">,</span>
@@ -602,363 +691,160 @@ Frugal Testing treats software reliability as a core engineering discipline rath
 <span class="p">}</span>
 </code></pre></div>
 
-<p><em>(Word Count: 104 words | Limit: $\le 150$ words)</em></p>
 <hr />
-<h3 id="q14-systems-scalability-handling-massive-triage-spikes">Q14. Systems Scalability: Handling Massive Triage Spikes</h3>
-<h4 id="1-decoupled-ingestion-architecture">1. Decoupled Ingestion Architecture</h4>
-<p>To handle 20,000 parallel payloads within 30 seconds:<br />
-1. <strong>Ingestion Gateway:</strong> Accept requests, offload screenshots/traces to S3 via presigned URLs, and publish metadata to an Apache Kafka broker.<br />
-2. <strong>Decoupled Worker Queue:</strong> Autoscaleable Celery/KEDA consumer workers consume Kafka partitions asynchronously.<br />
+<h3>Q14. Systems Scalability: Handling Massive Triage Spikes</h3>
+<h4>1. Decoupled Ingestion Architecture</h4>
+<p>To handle 20,000 parallel test payloads within 30 seconds:<br />
+1. <strong>Ingestion Gateway:</strong> Accept requests, offload large base64 screenshots to S3 via presigned URLs, and publish lightweight metadata to Apache Kafka.<br />
+2. <strong>Decoupled Worker Queue:</strong> Auto-scaling consumer workers process Kafka partitions asynchronously.<br />
 3. <strong>Deduplication Cache:</strong> Redis caches fingerprint hashes of stack traces; identical duplicate crashes are aggregated into a single incident.</p>
-<h4 id="2-downstream-safeguards">2. Downstream Safeguards</h4>
+<h4>2. Downstream Safeguards</h4>
 <ol>
 <li><strong>Token-Bucket Throttling:</strong> Throttle LLM API calls and queue excess inference requests.</li>
 <li><strong>Batch Summarization:</strong> Group similar failure logs into batched LLM prompts rather than individual calls.</li>
 <li><strong>Connection Pooling:</strong> Use PgBouncer connection pooling with bounded statement timeouts to prevent database exhaustion.</li>
 </ol>
-<p><em>(Word Count: 112 words | Limit: $\le 150$ words)</em></p>
 <hr />
-<h3 id="q15-distributed-tracing-transaction-span-analysis">Q15. Distributed Tracing &amp; Transaction Span Analysis</h3>
-<h4 id="1-collapsing-microservice">1. Collapsing Microservice</h4>
-<p>The failure occurred in <strong>Inventory Service</strong> (<code>Span 5: InventoryDB</code>). The span error reveals <code>UPDATE stock SET qty = qty - 1 -&gt; ERROR (Lock Wait Timeout Exceeded) (1315ms)</code>. Held row locks timed out, cascading an HTTP 500 up to the API Gateway.</p>
-<h4 id="2-distributed-correlation-tracing">2. Distributed Correlation Tracing</h4>
-<p>The API Gateway generates a W3C <code>traceparent</code> header containing a unique <code>trace_id</code>. Microservices propagate this header across HTTP/gRPC boundaries. Distributed tracing APMs correlate all downstream spans by <code>trace_id</code>, reconstructing execution paths and pinpointing latency bottlenecks.</p>
-<h4 id="3-triage-notes">3. Triage Notes</h4>
+<h3>Q15. Distributed Tracing &amp; Transaction Span Analysis</h3>
+<h4>1. Collapsing Microservice</h4>
+<p>The trace indicates the transaction failed in <code>OrderEngine</code> at the <code>InventoryDB</code> layer (<code>Span 5</code>). The span shows <code>UPDATE stock SET qty = qty - 1 -&gt; ERROR (Lock Wait Timeout Exceeded) (1315ms)</code>. Held row locks timed out, causing OrderEngine to fail at 1435ms and the API Gateway to return HTTP 500 at 1450ms.</p>
+<h4>2. Distributed Correlation Tracing</h4>
+<p>The API Gateway generates a W3C <code>traceparent</code> header containing a unique <code>trace_id</code>. Downstream microservices propagate this header across HTTP/gRPC boundaries. Distributed tracing platforms aggregate spans sharing the same <code>trace_id</code>, reconstructing the execution tree and pinpointing latency bottlenecks.</p>
+<h4>3. Triage Notes</h4>
 <div class="codehilite"><pre><span></span><code>Root Cause: Pessimistic row locking on inventory held open during external ledger calls.
-Fix:
-1. Isolate inventory decrements into atomic post-payment transactions.
+Remediation:
+1. Isolate inventory decrements into an atomic transaction after ledger confirmation.
 2. Implement optimistic locking: UPDATE stock SET qty=qty-1, version=version+1 WHERE item_id=? AND version=?
 </code></pre></div>
 
-<p><em>(Word Count: 119 words | Limit: $\le 150$ words)</em></p>
 <hr />
-<h3 id="q16-cognitive-prompt-critiques-the-refinement-loop-failure">Q16. Cognitive Prompt Critiques: The Refinement Loop Failure</h3>
-<h4 id="1-architectural-mistakes">1. Architectural Mistakes</h4>
+<h3>Q16. Cognitive Prompt Critiques: The Refinement Loop Failure</h3>
+<h4>1. Architectural Mistakes</h4>
 <p>The developer's conversational refinement failed due to:<br />
-1. <strong>Context Window Degradation:</strong> Iterative trial-and-error added conflicting negative rules (<code>'still failing'</code>), polluting attention heads.<br />
+1. <strong>Context Window Degradation:</strong> Iterative trial-and-error added conflicting negative instructions ("that doesn't work"), polluting the prompt context.<br />
 2. <strong>Underspecified Requirements:</strong> Omitted regex dialect, dotAll flags, and nested structure specifications.<br />
 3. <strong>Missing Ground-Truth Exemplars:</strong> Provided no concrete input/output test pairs.</p>
-<h4 id="2-high-fidelity-system-prompt">2. High-Fidelity System Prompt</h4>
-<div class="codehilite"><pre><span></span><code>You are a Compiler Engineer. Generate an ECMAScript regex to parse multi-line JSON logs:
-<span class="k">-</span><span class="w"> </span>Inputs: ISO timestamp prefix (YYYY-MM-DDTHH:mm:ss.sssZ [LEVEL]) followed by nested JSON payloads.
+<h4>2. High-Fidelity System Prompt</h4>
+<div class="codehilite"><pre><span></span><code>You are a Regex Engineer. Generate an ECMAScript regex to parse multi-line JSON logs:
+<span class="k">-</span><span class="w"> </span>Inputs: ISO timestamp prefix (YYYY-MM-DDTHH:mm:ss.sssZ [LEVEL]) followed by nested JSON.
 <span class="k">-</span><span class="w"> </span>Constraints: Use dotAll (s) and non-greedy matching. Output only raw regex and extraction code.
 <span class="k">-</span><span class="w"> </span>Exemplar:
   Input: "2026-11-24T10:00:00Z [INFO] {\"k\": {\"v\": 1}}"
   Pattern: /\{(?:[^{}]|\{[^{}]*\})*\}/s
 </code></pre></div>
 
-<p><em>(Word Count: 106 words | Limit: $\le 150$ words)</em></p>
 <hr />
-<h3 id="q17-quality-engineering-blueprint-multi-layer-testing-allocations">Q17. Quality Engineering Blueprint: Multi-Layer Testing Allocations</h3>
-<h4 id="1-testing-resource-allocation-budget">1. Testing Resource Allocation Budget</h4>
-<p>For an enterprise healthcare platform ingesting real-time telemetry:<br />
-- <strong>Unit (35%):</strong> Pure math, cryptographic hashing, HIPAA PHI masking.<br />
+<h3>Q17. Quality Engineering Blueprint: Multi-Layer Testing Allocations</h3>
+<h4>1. Testing Resource Allocation Budget</h4>
+<p>For an enterprise healthcare platform ingesting real-time wearable telemetry:<br />
+- <strong>Unit (35%):</strong> Data parsing, algorithmic logic, HIPAA PHI masking.<br />
 - <strong>Contract/Schema (15%):</strong> Pact verification of sensor telemetry payloads.<br />
 - <strong>Integration/API (20%):</strong> Ingestion pipelines, Kafka topics, database writes.<br />
 - <strong>Security/Compliance (15%):</strong> HIPAA audit logging, encryption, RBAC.<br />
-- <strong>Load/Chaos (10%):</strong> Ingestion spikes ($50\text{k}$ events/sec) and node failover.<br />
+- <strong>Load/Chaos (10%):</strong> Ingestion spikes (50k events/sec) and failover resilience.<br />
 - <strong>Visual Regression (5%):</strong> Clinician dashboard UI stability.</p>
-<h4 id="2-non-overlapping-verification-roles">2. Non-Overlapping Verification Roles</h4>
+<h4>2. Non-Overlapping Verification Roles</h4>
 <ul>
-<li><strong>Unit:</strong> Millisecond isolation tests for core algorithmic logic.</li>
+<li><strong>Unit:</strong> Fast isolation tests for core algorithmic logic.</li>
 <li><strong>Contract:</strong> Guarantees firmware payload compatibility without deploying backends.</li>
 <li><strong>API/Integration:</strong> Validates end-to-end transactional workflows and idempotency.</li>
-<li><strong>Security:</strong> Audits regulatory access controls and data sanitization.</li>
+<li><strong>Security:</strong> Audits regulatory access controls and data protection.</li>
 <li><strong>Chaos:</strong> Validates cluster elasticity, connection pool recovery, and resilience under network partition.</li>
 </ul>
-<p><em>(Word Count: 118 words | Limit: $\le 150$ words)</em></p>
 <hr />
-<h3 id="q18-openapi-schema-validation-boundary-exploitation">Q18. OpenAPI Schema Validation &amp; Boundary Exploitation</h3>
-<h4 id="1-boundary-value-edge-cases-malicious-inputs">1. Boundary-Value Edge Cases &amp; Malicious Inputs</h4>
-<p>For the <code>/api/v1/user/account-provision</code> POST endpoint:<br />
-- <strong><code>corporate_age_bracket</code> (integer):</strong><br />
+<h3>Q18. OpenAPI Schema Validation &amp; Boundary Exploitation</h3>
+<h4>1. Boundary-Value Edge Cases &amp; Malicious Inputs</h4>
+<p>For the <code>/api/v1/user/account-provision</code> POST endpoint with query parameters:<br />
+- <strong><code>corporate_age_bracket</code> (integer, query):</strong><br />
   - Boundary: <code>-1</code>, <code>0</code>, <code>1</code>, <code>17</code>, <code>18</code>, <code>65</code>, <code>120</code>, <code>121</code>.<br />
-  - Coercion/Overflow: $2^{63}$, <code>NaN</code>, <code>"25"</code>, <code>3.14</code>, <code>null</code>.<br />
-- <strong><code>identity_email</code> (string):</strong><br />
-  - Boundary: Empty string <code>""</code>, max length ($&gt;255$ chars).<br />
-  - Malicious injection: <code>' OR '1'='1' --</code>, <code>&lt;script&gt;alert(1)&lt;/script&gt;</code>, null byte (<code>%00</code>).<br />
-  - RFC 5322 compliance: <code>user+tag@domain.co.in</code>, missing <code>@</code>.</p>
-<h4 id="2-input-verification-assertions">2. Input Verification Assertions</h4>
-<div class="codehilite"><pre><span></span><code><span class="c1"># Assert type validation rejecting strings for integer fields</span>
+  - Type-coercion/overflow: 64-bit max integer, <code>NaN</code>, <code>"25"</code>, <code>3.14</code>, empty string.<br />
+- <strong><code>identity_email</code> (string, query):</strong><br />
+  - Boundary: Empty string, maximum length (&gt;255 chars).<br />
+  - Injection: <code>' OR '1'='1' --</code>, <code>&lt;script&gt;alert(1)&lt;/script&gt;</code>, null bytes (<code>%00</code>).<br />
+  - Formatting: Missing <code>@</code>, duplicate <code>@</code>, invalid domain structures.</p>
+<h4>2. Input Verification Assertions</h4>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Assert type validation rejecting strings for integer query param</span>
 <span class="k">assert</span> <span class="n">resp_age_str</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">422</span>
-<span class="k">assert</span> <span class="s2">"Input should be a valid integer"</span> <span class="ow">in</span> <span class="n">resp_age_str</span><span class="o">.</span><span class="n">text</span>
 
-<span class="c1"># Assert business boundary and injection validation</span>
+<span class="c1"># Assert business boundary validation</span>
 <span class="k">assert</span> <span class="n">resp_negative_age</span><span class="o">.</span><span class="n">status_code</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">400</span><span class="p">,</span> <span class="mi">422</span><span class="p">]</span>
+
+<span class="c1"># Assert injection sanitization</span>
 <span class="k">assert</span> <span class="n">resp_injection</span><span class="o">.</span><span class="n">status_code</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">400</span><span class="p">,</span> <span class="mi">422</span><span class="p">]</span>
 <span class="k">assert</span> <span class="s2">"&lt;script&gt;"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">resp_injection</span><span class="o">.</span><span class="n">text</span>
 </code></pre></div>
 
-<p><em>(Word Count: 116 words | Limit: $\le 150$ words)</em></p>
 <hr />
-<h3 id="q19-automated-test-sign-off-gates">Q19. Automated Test Sign-Off Gates</h3>
-<h4 id="1-architectural-flow-rules-engine">1. Architectural Flow &amp; Rules Engine</h4>
+<h3>Q19. Automated Test Sign-Off Gates</h3>
+<h4>1. Architectural Flow &amp; Rules Engine</h4>
 <p>The AI-Native Sign-Off Gate automates release governance via policy-as-code:<br />
-1. <strong>Telemetry Ingestion:</strong> Ingest quality metrics from CI/CD, SonarQube, Playwright, Trivy, and Jira.<br />
+1. <strong>Telemetry Ingestion:</strong> Ingest quality metrics from CI test runs, SonarQube, security scanners, and bug trackers.<br />
 2. <strong>Policy Evaluation:</strong> An Open Policy Agent (OPA) engine evaluates metrics against codified gates.<br />
-3. <strong>Automated Verdict:</strong> Emits binary <code>GO</code> (promotes canary) or <code>NO-GO</code> (triggers automated rollback and alerts).</p>
-<div class="codehilite"><pre><span></span><code><span class="n">flowchart</span><span class="w"> </span><span class="n">LR</span>
-<span class="w">    </span><span class="n">CI</span><span class="o">[</span><span class="n">"Test Metrics"</span><span class="o">]</span><span class="w"> </span><span class="c1">--&gt; OPA{"OPA Engine"}</span>
-<span class="w">    </span><span class="n">OPA</span><span class="w"> </span><span class="c1">-- Passed --&gt; Go["GO: Deploy"]</span>
-<span class="w">    </span><span class="n">OPA</span><span class="w"> </span><span class="c1">-- Breached --&gt; NoGo["NO-GO: Rollback"]</span>
-</code></pre></div>
-
-<h4 id="2-decision-formula">2. Decision Formula</h4>
-<p>$$\text{QualityScore} = 0.3(\text{Coverage}) + 0.3(\text{PassRate}) + 0.25(\text{Security}) + 0.15(\text{Defects})$$<br />
-- <strong>Hard Blockers:</strong> Critical CVEs $&gt; 0$, unresolved P0/P1 bugs $&gt; 0$, automated pass rate $&lt; 100\%$.<br />
-- <strong>Advisory:</strong> Coverage between $85\%$ and $90\%$.</p>
-<p><em>(Word Count: 108 words | Limit: $\le 150$ words)</em></p>
+3. <strong>Automated Verdict:</strong> Emits a binary Go (promotes canary) or No-Go (triggers automated rollback and alerts).</p>
+<h4>2. Decision Formula</h4>
+<p>QualityScore = 0.3(Coverage) + 0.3(PassRate) + 0.25(Security) + 0.15(Defects)<br />
+- <strong>Hard Blockers:</strong> Critical security CVEs &gt; 0, unresolved P0 bugs &gt; 0, or automated test pass rate &lt; 100% trigger an immediate No-Go and automated rollback.<br />
+- <strong>Advisory:</strong> Code coverage between 85% and 90%.</p>
 <hr />
-<h3 id="q20-observability-loops-adaptive-performance-feedback">Q20. Observability Loops: Adaptive Performance Feedback</h3>
-<h4 id="1-funneling-apm-telemetry-into-quality-validation">1. Funneling APM Telemetry into Quality Validation</h4>
-<p>Runtime telemetry from production APM agents (Datadog/Prometheus) is harvested continuously:<br />
+<h3>Q20. Observability Loops: Adaptive Performance Feedback</h3>
+<h4>1. Funneling APM Telemetry into Quality Validation</h4>
+<p>Runtime telemetry from production APM agents is harvested continuously:<br />
 1. <strong>Traffic Profiling:</strong> Ingest OpenTelemetry spans to extract real-world endpoint invocation distributions, concurrency peaks, and payload sizes.<br />
-2. <strong>Dynamic Workload Modeling:</strong> Pipeline transforms telemetry into realistic k6 load test scripts, aligning pre-deployment testing with actual user traffic.</p>
-<h4 id="2-adaptive-chaos-engineering-scenario">2. Adaptive Chaos Engineering Scenario</h4>
-<p>During traffic surges, APM detects $70\%$ of traffic hitting <code>/api/checkout</code> and payment p99 latency spiking to 850ms.<br />
-The adaptive performance engine detects this pattern, provisions a staging replica, scales checkout traffic to $150\%$ of peak, and injects chaos latency into payment dependencies to verify circuit breaker trip thresholds and graceful fallback before production releases.</p>
-<p><em>(Word Count: 114 words | Limit: $\le 150$ words)</em></p>
+2. <strong>Dynamic Workload Modeling:</strong> Pipeline transforms telemetry into realistic k6 load test scripts, aligning pre-deployment testing with actual user traffic patterns.</p>
+<h4>2. Adaptive Chaos Engineering Scenario</h4>
+<p>During traffic surges, APM detects 70% of traffic hitting <code>/api/checkout</code> and payment p99 latency spiking to 850ms.<br />
+The adaptive performance engine detects this pattern, provisions a staging replica, scales checkout traffic to 150% of peak, and injects chaos latency into payment dependencies to verify circuit breaker trip thresholds and graceful fallback before production releases.</p>
 <hr />
-<h3 id="behavioral-fit-evaluation-situations-ad">Behavioral &amp; Fit Evaluation (Situations A–D)</h3>
-<h4 id="situation-a-the-undocumented-legacy-crash">Situation A: The Undocumented Legacy Crash</h4>
+<h3>Behavioral &amp; Fit Evaluation (Situations A–D)</h3>
+<h4>Situation A: The Undocumented Legacy Crash</h4>
 <ul>
 <li><strong>Selected Preference:</strong> <strong>Choice i</strong></li>
-<li><strong>Engineering Reasoning:</strong> In a business-critical legacy payment module, applying a superficial error-handling wrapper (Choice ii) introduces high risk: it masks underlying state corruption, risks silent double-charging, and creates technical debt. Isolating the module in a local sandbox, analyzing execution logs line-by-line, and identifying the true root cause ensures long-term system stability and transaction integrity.</li>
+<li><strong>Engineering Reasoning:</strong> In a business-critical legacy payment module, applying a superficial wrapper risks masking state corruption and double-charging. Isolating the module in a local sandbox, analyzing execution logs, and fixing the true root cause ensures long-term transaction integrity.</li>
 </ul>
-<p><em>(Word Count: 60 words | Limit: $\le 150$ words)</em></p>
-<h4 id="situation-b-autonomous-ai-agent-alignment-conflicts">Situation B: Autonomous AI Agent Alignment Conflicts</h4>
+<h4>Situation B: Autonomous AI Agent Alignment Conflicts</h4>
 <ul>
 <li><strong>Selected Preference:</strong> <strong>Choice i</strong></li>
-<li><strong>Engineering Reasoning:</strong> While high test coverage is valuable, non-standard code architectures that violate team conventions degrade long-term maintainability. Pausing the agent loop to audit prompts and embed strict structural linting rules ensures that generated automation remains readable, debuggable, and compliant with enterprise software engineering standards.</li>
+<li><strong>Engineering Reasoning:</strong> While test coverage is valuable, non-standard code architectures that violate team conventions degrade maintainability. Pausing agent generation to enforce team linting and architectural standards ensures that generated code remains readable and debuggable.</li>
 </ul>
-<p><em>(Word Count: 51 words | Limit: $\le 150$ words)</em></p>
-<h4 id="situation-c-technical-ambiguity-vs-speed-to-market">Situation C: Technical Ambiguity vs. Speed to Market</h4>
+<h4>Situation C: Technical Ambiguity vs. Speed to Market</h4>
 <ul>
 <li><strong>Selected Preference:</strong> <strong>Choice ii</strong></li>
-<li><strong>Engineering Reasoning:</strong> In fast-moving, highly ambiguous product spaces, extensive upfront modeling (Choice i) risks severe waste when requirements shift daily. Deploying a functional end-to-end prototype structure immediately provides live execution feedback, reveals true technical constraints, and enables rapid iterative refinement with stakeholders.</li>
+<li><strong>Engineering Reasoning:</strong> In fast-moving, ambiguous product spaces, extensive upfront modeling risks waste when requirements change. Deploying a functional end-to-end prototype rapidly provides live execution feedback, reveals actual technical constraints, and enables faster iterative refinement.</li>
 </ul>
-<p><em>(Word Count: 48 words | Limit: $\le 150$ words)</em></p>
-<h4 id="situation-d-the-code-coverage-metric-divergence">Situation D: The Code-Coverage Metric Divergence</h4>
+<h4>Situation D: The Code-Coverage Metric Divergence</h4>
 <ul>
 <li><strong>Selected Preference:</strong> <strong>Choice i</strong></li>
-<li><strong>Engineering Reasoning:</strong> A dogmatic 95% statement coverage metric incentivizes superficial tests that assert trivial getters while ignoring critical edge-case failure modes. Proactively challenging the vanity metric and advocating for mutation testing, contract verification, and integration reliability aligns engineering focus with genuine software quality.</li>
+<li><strong>Engineering Reasoning:</strong> A rigid 95% statement coverage metric often incentivizes superficial tests on trivial code while missing complex edge cases. Advocating for mutation testing, contract verification, and integration reliability aligns engineering focus with genuine software quality.</li>
 </ul>
-<p><em>(Word Count: 49 words | Limit: $\le 150$ words)</em></p>
-<div style="page-break-after: always;"></div>
+<div class="page-break"></div>
 
-<h1 id="section-b-word-count-compliance-audit">Section B Word Count &amp; Compliance Audit</h1>
-<p>This document provides an automated audit of all written answers in <strong>Section B</strong> (Questions 4 through 20 and Behavioral Situations A through D) against the mandatory constraint:<br />
-\text{Word Count} \le 150 \text{ words per question}</p>
-<h2 id="audit-summary">Audit Summary</h2>
-<ul>
-<li><strong>Evaluation Rule:</strong> Maximum 150 words per question / scenario.</li>
-<li><strong>Total Questions Audited:</strong> 21 (17 technical questions + 4 behavioral scenarios).</li>
-<li><strong>Compliance Rate:</strong> 100% PASSED</li>
-</ul>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Item ID</th>
-<th style="text-align: left;">Question / Scenario Title</th>
-<th style="text-align: center;">Word Count</th>
-<th style="text-align: center;">Limit</th>
-<th style="text-align: center;">Compliance Status</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Q4</td>
-<td style="text-align: left;">Q4. Architectural Critique: The "Hallucinating" Agentic Pipeline</td>
-<td style="text-align: center;">118</td>
-<td style="text-align: center;">&lt;= 150</td>
-<td style="text-align: center;">PASS</td>
-</tr>
-<tr>
-<td style="text-align: left;">Q5</td>
-<td style="text-align: left;">Q5. Log File Analysis: Asynchronous Processing Memory Starvation</td>
-<td style="text-align: center;">110</td>
-<td style="text-align: center;">&lt;= 150</td>
-<td style="text-align: center;">PASS</td>
-</tr>
-<tr>
-<td style="text-align: left;">Q6</td>
-<td style="text-align: left;">Q6. AI Code Safety Review &amp; Prompt Refactoring</td>
-<td style="text-align: center;">113</td>
-<td style="text-align: center;">&lt;= 150</td>
-<td style="text-align: center;">PASS</td>
-</tr>
-<tr>
-<td style="text-align: left;">Q7</td>
-<td style="text-align: left;">Q7. Flaky Test Code Review &amp; Asynchronous Synchronization</td>
-<td style="text-align: center;">90</td>
-<td style="text-align: center;">&lt;= 150</td>
-<td style="text-align: center;">PASS</td>
-</tr>
-<tr>
-<td style="text-align: left;">Q8</td>
-<td style="text-align: left;">Q8. Systems Concurrency &amp; DB Pool Starvation</td>
-<td style="text-align: center;">120</td>
-<td style="text-align: center;">&lt;= 150</td>
-<td style="text-align: center;">PASS</td>
-</tr>
-<tr>
-<td style="text-align: left;">Q9</td>
-<td style="text-align: left;">Q9. Operational Ambiguity: The CSS Canvas Blank-Out</td>
-<td style="text-align: center;">121</td>
-<td style="text-align: center;">&lt;= 150</td>
-<td style="text-align: center;">PASS</td>
-</tr>
-<tr>
-<td style="text-align: left;">Q10</td>
-<td style="text-align: left;">Q10. Next-Generation Agentic Loops: Handling Autonomic Escapes</td>
-<td style="text-align: center;">128</td>
-<td style="text-align: center;">&lt;= 150</td>
-<td style="text-align: center;">PASS</td>
-</tr>
-<tr>
-<td style="text-align: left;">Q11</td>
-<td style="text-align: left;">Q11. Test Selection Engines &amp; Code Impact Metrics</td>
-<td style="text-align: center;">123</td>
-<td style="text-align: center;">&lt;= 150</td>
-<td style="text-align: center;">PASS</td>
-</tr>
-<tr>
-<td style="text-align: left;">Q12</td>
-<td style="text-align: left;">Q12. Self-Healing Mechanics: Preventing Dangerous Mappings</td>
-<td style="text-align: center;">113</td>
-<td style="text-align: center;">&lt;= 150</td>
-<td style="text-align: center;">PASS</td>
-</tr>
-<tr>
-<td style="text-align: left;">Q13</td>
-<td style="text-align: left;">Q13. Model Context Protocol (MCP) Secure Tool Architecture</td>
-<td style="text-align: center;">99</td>
-<td style="text-align: center;">&lt;= 150</td>
-<td style="text-align: center;">PASS</td>
-</tr>
-<tr>
-<td style="text-align: left;">Q14</td>
-<td style="text-align: left;">Q14. Systems Scalability: Handling Massive Triage Spikes</td>
-<td style="text-align: center;">111</td>
-<td style="text-align: center;">&lt;= 150</td>
-<td style="text-align: center;">PASS</td>
-</tr>
-<tr>
-<td style="text-align: left;">Q15</td>
-<td style="text-align: left;">Q15. Distributed Tracing &amp; Transaction Span Analysis</td>
-<td style="text-align: center;">128</td>
-<td style="text-align: center;">&lt;= 150</td>
-<td style="text-align: center;">PASS</td>
-</tr>
-<tr>
-<td style="text-align: left;">Q16</td>
-<td style="text-align: left;">Q16. Cognitive Prompt Critiques: The Refinement Loop Failure</td>
-<td style="text-align: center;">107</td>
-<td style="text-align: center;">&lt;= 150</td>
-<td style="text-align: center;">PASS</td>
-</tr>
-<tr>
-<td style="text-align: left;">Q17</td>
-<td style="text-align: left;">Q17. Quality Engineering Blueprint: Multi-Layer Testing Allocations</td>
-<td style="text-align: center;">122</td>
-<td style="text-align: center;">&lt;= 150</td>
-<td style="text-align: center;">PASS</td>
-</tr>
-<tr>
-<td style="text-align: left;">Q18</td>
-<td style="text-align: left;">Q18. OpenAPI Schema Validation &amp; Boundary Exploitation</td>
-<td style="text-align: center;">115</td>
-<td style="text-align: center;">&lt;= 150</td>
-<td style="text-align: center;">PASS</td>
-</tr>
-<tr>
-<td style="text-align: left;">Q19</td>
-<td style="text-align: left;">Q19. Automated Test Sign-Off Gates</td>
-<td style="text-align: center;">117</td>
-<td style="text-align: center;">&lt;= 150</td>
-<td style="text-align: center;">PASS</td>
-</tr>
-<tr>
-<td style="text-align: left;">Q20</td>
-<td style="text-align: left;">Q20. Observability Loops: Adaptive Performance Feedback</td>
-<td style="text-align: center;">116</td>
-<td style="text-align: center;">&lt;= 150</td>
-<td style="text-align: center;">PASS</td>
-</tr>
-<tr>
-<td style="text-align: left;">Situation A</td>
-<td style="text-align: left;">Situation A: The Undocumented Legacy Crash</td>
-<td style="text-align: center;">60</td>
-<td style="text-align: center;">&lt;= 150</td>
-<td style="text-align: center;">PASS</td>
-</tr>
-<tr>
-<td style="text-align: left;">Situation B</td>
-<td style="text-align: left;">Situation B: Autonomous AI Agent Alignment Conflicts</td>
-<td style="text-align: center;">51</td>
-<td style="text-align: center;">&lt;= 150</td>
-<td style="text-align: center;">PASS</td>
-</tr>
-<tr>
-<td style="text-align: left;">Situation C: Technical Ambiguity vs</td>
-<td style="text-align: left;">Situation C: Technical Ambiguity vs. Speed to Market</td>
-<td style="text-align: center;">48</td>
-<td style="text-align: center;">&lt;= 150</td>
-<td style="text-align: center;">PASS</td>
-</tr>
-<tr>
-<td style="text-align: left;">Situation D</td>
-<td style="text-align: left;">Situation D: The Code-Coverage Metric Divergence</td>
-<td style="text-align: center;">49</td>
-<td style="text-align: center;">&lt;= 150</td>
-<td style="text-align: center;">PASS</td>
-</tr>
-</tbody>
-</table>
-<h2 id="verification-methodology">Verification Methodology</h2>
-<p>Word counts were computed by tokenizing whitespace-separated words excluding markdown metadata tags (<em>(Word Count: ...)</em>). All answers strictly adhere to the professional, concise technical standards established by Frugal Testing.</p>
-<div style="page-break-after: always;"></div>
-
-<h1 id="architectural-chaos-engineering-asynchronous-network-interception-and-fault-injection-frameworks-inside-playwright-cicd-pipelines">Architectural Chaos: Engineering Asynchronous Network Interception and Fault-Injection Frameworks inside Playwright CI/CD Pipelines</h1>
-<p><strong>Author:</strong> AI-Native Software Quality Engineering Team<br />
+<h1>Architectural Chaos: Engineering Asynchronous Network Interception and Fault-Injection Frameworks inside Playwright CI/CD Pipelines</h1>
+<p><strong>Author:</strong> [Candidate Full Name]<br />
 <strong>Domain:</strong> Distributed Systems Quality Engineering, Chaos Testing &amp; Browser Automation<br />
 <strong>Target Architecture:</strong> Modern Single Page Applications (SPAs), Asynchronous State Machines &amp; Headless Chromium  </p>
 <hr />
-<h2 id="1-executive-summary-the-latency-fragility-paradox">1. Executive Summary &amp; The Latency Fragility Paradox</h2>
-<p>Modern Single Page Applications (SPAs) have evolved from static page renderers into complex client-side runtimes. As frontend architectures increasingly adopt asynchronous micro-frontends, federated GraphQL or REST gateways, and reactive state stores, client-side resilience has become a critical point of operational failure.</p>
-<p>Traditional continuous integration (CI) test suites frequently fail to detect distributed frontend vulnerabilities. In standard CI pipelines, headless browser runners execute against local test servers on loopback interfaces. Under these idealized low-latency conditions ($\Delta t &lt; 5\text{ms}$), asynchronous race conditions, skeleton loading transitions, DOM detachment traps, and state reconciliation errors remain hidden. Once deployed to production edge networks—where real-world mobile devices traverse variable 4G/5G connections with packet drops and latency spikes ($\Delta t \in [3000\text{ms}, 6000\text{ms}]$)—client applications encounter unexpected rendering shifts and broken interactions.</p>
-<p>To prevent production issues, software testing must progress from basic functional assertions to proactive <strong>Architectural Chaos Engineering</strong>. By using low-level Chrome DevTools Protocol hooks through Playwright's native asynchronous network routing engines (<code>page.route</code>), engineering teams can inject deterministic network delays, mutate inflight payloads, and test client-side circuit breakers under reproducible, automated conditions.</p>
+<h2>1. Executive Summary &amp; The Latency Fragility Paradox</h2>
+<p>Modern Single Page Applications (SPAs) have evolved from static page renderers into complex client-side runtimes. As frontend architectures increasingly adopt asynchronous micro-frontends, federated REST or GraphQL gateways, and reactive client-side stores, frontend resilience has become a critical point of operational failure.</p>
+<p>Traditional continuous integration (CI) test suites frequently fail to detect distributed frontend vulnerabilities. In standard CI pipelines, headless browser runners execute against local test servers over low-latency loopback interfaces (Δt &lt; 5ms). Under these idealized conditions, asynchronous race conditions, skeleton loading transitions, DOM detachment traps, and state reconciliation errors remain hidden. Once deployed to production edge networks—where mobile devices traverse variable 4G/5G connections with packet drops and latency spikes (Δt between 3000ms and 6000ms)—client applications encounter unexpected rendering shifts and broken interactions.</p>
+<p>To prevent production issues, software testing must progress from basic functional assertions to proactive Architectural Chaos Engineering. By using low-level Chrome DevTools Protocol hooks through Playwright's native asynchronous network routing engines (<code>page.route</code>), engineering teams can inject deterministic network delays, mutate inflight payloads, and test client-side circuit breakers under reproducible, automated conditions.</p>
 <hr />
-<h2 id="2-theoretical-framework-the-microsecond-race-condition">2. Theoretical Framework: The Microsecond Race Condition</h2>
+<h2>2. Theoretical Framework: The Microsecond Race Condition</h2>
 <p>To understand how network latency creates UI instability, consider an asynchronous state cycle where a user interacts with a dynamic component during an in-flight API request:</p>
-<div class="codehilite"><pre><span></span><code><span class="n">sequenceDiagram</span>
-<span class="w">    </span><span class="n">autonumber</span>
-<span class="w">    </span><span class="n">actor</span><span class="w"> </span><span class="n">User</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">User</span><span class="w"> </span><span class="n">Action</span>
-<span class="w">    </span><span class="n">participant</span><span class="w"> </span><span class="n">DOM</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">Browser</span><span class="w"> </span><span class="n">DOM</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">VDOM</span>
-<span class="w">    </span><span class="n">participant</span><span class="w"> </span><span class="n">State</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">Reactive</span><span class="w"> </span><span class="n">State</span><span class="w"> </span><span class="n">Store</span>
-<span class="w">    </span><span class="n">participant</span><span class="w"> </span><span class="n">Net</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">Network</span><span class="w"> </span><span class="n">Interceptor</span><span class="w"> </span><span class="p">(</span><span class="n">Playwright</span><span class="p">)</span>
-<span class="w">    </span><span class="n">participant</span><span class="w"> </span><span class="n">API</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">Remote</span><span class="w"> </span><span class="n">Microservice</span>
-
-<span class="w">    </span><span class="n">User</span><span class="o">-&gt;&gt;</span><span class="n">DOM</span><span class="p">:</span><span class="w"> </span><span class="n">Rapid</span><span class="w"> </span><span class="n">Click</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="w"> </span><span class="n">Size</span><span class="w"> </span><span class="n">Selector</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Add</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">Cart</span><span class="p">)</span>
-<span class="w">    </span><span class="n">DOM</span><span class="o">-&gt;&gt;</span><span class="n">State</span><span class="p">:</span><span class="w"> </span><span class="n">Dispatch</span><span class="w"> </span><span class="n">State</span><span class="w"> </span><span class="n">Transition</span>
-<span class="w">    </span><span class="n">DOM</span><span class="o">-&gt;&gt;</span><span class="n">DOM</span><span class="p">:</span><span class="w"> </span><span class="n">Mount</span><span class="w"> </span><span class="n">Skeleton</span><span class="w"> </span><span class="n">Layout</span><span class="w"> </span><span class="p">(</span><span class="n">aria</span><span class="o">-</span><span class="n">busy</span><span class="o">=</span><span class="s2">"true"</span><span class="p">)</span>
-<span class="w">    </span><span class="n">State</span><span class="o">-&gt;&gt;</span><span class="n">Net</span><span class="p">:</span><span class="w"> </span><span class="n">GET</span><span class="w"> </span><span class="o">/</span><span class="n">api</span><span class="o">/</span><span class="n">products</span><span class="w"> </span><span class="p">(</span><span class="n">In</span><span class="o">-</span><span class="n">flight</span><span class="w"> </span><span class="n">fetch</span><span class="p">)</span>
-<span class="w">    </span><span class="n">Note</span><span class="w"> </span><span class="n">over</span><span class="w"> </span><span class="n">Net</span><span class="p">:</span><span class="w"> </span><span class="n">Chaos</span><span class="w"> </span><span class="n">Injected</span><span class="w"> </span><span class="n">Latency</span><span class="w"> </span><span class="p">(</span><span class="mi">3000</span><span class="n">ms</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">6000</span><span class="n">ms</span><span class="p">)</span>
-<span class="w">    </span><span class="n">Net</span><span class="o">--&gt;&gt;</span><span class="n">API</span><span class="p">:</span><span class="w"> </span><span class="n">Forward</span><span class="w"> </span><span class="n">delayed</span><span class="w"> </span><span class="n">request</span>
-<span class="w">    </span><span class="n">API</span><span class="o">--&gt;&gt;</span><span class="n">Net</span><span class="p">:</span><span class="w"> </span><span class="n">Return</span><span class="w"> </span><span class="mi">200</span><span class="w"> </span><span class="n">OK</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">JSON</span><span class="w"> </span><span class="n">Payload</span>
-<span class="w">    </span><span class="n">Note</span><span class="w"> </span><span class="n">over</span><span class="w"> </span><span class="n">Net</span><span class="p">:</span><span class="w"> </span><span class="n">Wire</span><span class="w"> </span><span class="n">Mutation</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Structural</span><span class="w"> </span><span class="n">Drift</span><span class="w"> </span><span class="n">Injected</span>
-<span class="w">    </span><span class="n">Net</span><span class="o">-&gt;&gt;</span><span class="n">DOM</span><span class="p">:</span><span class="w"> </span><span class="n">Fulfill</span><span class="w"> </span><span class="n">Response</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">Hydrate</span><span class="w"> </span><span class="n">UI</span>
-<span class="w">    </span><span class="n">DOM</span><span class="o">-&gt;&gt;</span><span class="n">DOM</span><span class="p">:</span><span class="w"> </span><span class="n">Unmount</span><span class="w"> </span><span class="n">Skeletons</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">Mount</span><span class="w"> </span><span class="n">Product</span><span class="w"> </span><span class="n">Cards</span>
-<span class="w">    </span><span class="n">User</span><span class="o">-&gt;&gt;</span><span class="n">DOM</span><span class="p">:</span><span class="w"> </span><span class="n">Rapid</span><span class="w"> </span><span class="n">Double</span><span class="o">-</span><span class="n">Click</span><span class="w"> </span><span class="p">(</span><span class="o">&lt;</span><span class="w"> </span><span class="mi">100</span><span class="n">ms</span><span class="p">)</span>
-<span class="w">    </span><span class="n">Note</span><span class="w"> </span><span class="n">over</span><span class="w"> </span><span class="n">DOM</span><span class="p">:</span><span class="w"> </span><span class="n">Target</span><span class="w"> </span><span class="n">Element</span><span class="w"> </span><span class="n">Detached</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Stale</span><span class="w"> </span><span class="n">Reference</span><span class="w"> </span><span class="n">Exception</span>
+<div class="codehilite"><pre><span></span><code>[User Interaction] ---&gt; [Optimistic State Update] ---&gt; [Mount Skeletons (aria-busy="true")]
+                                                                   │
+                                                                   ▼
+[UI Hydration &amp; Product Mount] &lt;--- [Response 200 OK] &lt;--- [In-flight fetch: 3s-6s Latency]
+          │
+          ▼
+[Rapid User Click (&lt;100ms)] ---&gt; [DOM Detachment / StaleElementReferenceException!]
 </code></pre></div>
 
 <p>When client applications render skeleton placeholders while waiting for delayed network responses, the actual product card elements do not yet exist in the DOM. The moment the response fulfills, the DOM engine removes the skeleton placeholders and mounts the hydrated product cards.</p>
-<p>If an automation agent or high-velocity user clicks an element during this transition, a microsecond race window emerges:<br />
-$$\Delta t_{\text{interact}} = t_{\text{click}} - t_{\text{skeleton_unmount}}$$</p>
-<p>If $\Delta t_{\text{interact}} &lt; 100\text{ms}$, the browser receives the click dispatch against a node whose parent container is undergoing structural reconciliation. In standard Playwright or Selenium runners, this manifests as an unhandled <code>StaleElementReferenceException</code> or <code>Target element is detached from DOM</code>. Without specialized asynchronous polling and structural resilience, both automation suites and real users experience interaction failures.</p>
+<p>If an automation agent or high-velocity user clicks an element during this transition, a microsecond race window emerges:</p>
+<p><code>Δt_interact = t_click - t_skeleton_unmount</code></p>
+<p>If Δt_interact &lt; 100ms, the browser receives the click dispatch against a node whose parent container is undergoing structural reconciliation. In standard Playwright or Selenium runners, this manifests as an unhandled <code>StaleElementReferenceException</code> or <code>Target element is detached from DOM</code>. Without specialized asynchronous polling and structural resilience, both automation suites and real users experience interaction failures.</p>
 <hr />
-<h2 id="3-network-interception-engine-implementation">3. Network Interception Engine Implementation</h2>
+<h2>3. Network Interception Engine Implementation</h2>
 <p>Modern Playwright automation enables programmatic wire-level request interception without requiring intermediary proxy servers. By attaching directly to Chromium's network layer, Playwright intercepts requests before they hit the transport socket.</p>
 <p>Below is an asynchronous fixture implementing randomized network latency injection and payload verification:</p>
 <div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
@@ -1005,20 +891,20 @@ $$\Delta t_{\text{interact}} = t_{\text{click}} - t_{\text{skeleton_unmount}}$$<
             <span class="k">await</span> <span class="n">route</span><span class="o">.</span><span class="n">fulfill</span><span class="p">(</span><span class="n">response</span><span class="o">=</span><span class="n">response</span><span class="p">)</span>
 </code></pre></div>
 
-<h3 id="key-engineering-rules">Key Engineering Rules:</h3>
+<h3>Key Engineering Rules:</h3>
 <ol>
 <li><strong>Zero Thread-Blocking:</strong> Latency injection uses <code>asyncio.sleep()</code> within Playwright's asynchronous event loop. Synchronous <code>time.sleep()</code> is prohibited because it blocks the process event loop.</li>
 <li><strong>Scoped Route Registration:</strong> Interceptors are scoped per test case or fixture to prevent cross-contamination across isolated browser contexts.</li>
 </ol>
 <hr />
-<h2 id="4-asynchronous-state-polling-vs-static-sleep-anti-patterns">4. Asynchronous State Polling vs. Static Sleep Anti-Patterns</h2>
+<h2>4. Asynchronous State Polling vs. Static Sleep Anti-Patterns</h2>
 <p>A common flaw in legacy automation is relying on arbitrary sleep statements:</p>
 <div class="codehilite"><pre><span></span><code><span class="c1"># ANTI-PATTERN: Brittle, slow, and non-deterministic</span>
 <span class="k">await</span> <span class="n">page</span><span class="o">.</span><span class="n">wait_for_timeout</span><span class="p">(</span><span class="mi">5000</span><span class="p">)</span>
 <span class="k">assert</span> <span class="k">await</span> <span class="n">page</span><span class="o">.</span><span class="n">is_visible</span><span class="p">(</span><span class="s2">"#product-card"</span><span class="p">)</span>
 </code></pre></div>
 
-<p>Static delays introduce artificial wait times in CI pipelines while remaining unreliable when network latency fluctuates beyond the static threshold. Software testing frameworks should instead enforce <strong>Deterministic Predicate Polling</strong> across state transitions:</p>
+<p>Static delays introduce artificial wait times in CI pipelines while remaining unreliable when network latency fluctuates beyond the static threshold. Software testing frameworks should instead enforce Deterministic Predicate Polling across state transitions:</p>
 <div class="codehilite"><pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">poll_custom_dom_state</span><span class="p">(</span>
     <span class="n">page</span><span class="p">,</span> 
     <span class="n">predicate_js</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> 
@@ -1038,37 +924,45 @@ $$\Delta t_{\text{interact}} = t_{\text{click}} - t_{\text{skeleton_unmount}}$$<
     <span class="k">raise</span> <span class="ne">TimeoutError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"DOM state predicate failed to resolve within </span><span class="si">{</span><span class="n">timeout_ms</span><span class="si">}</span><span class="s2">ms: </span><span class="si">{</span><span class="n">predicate_js</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
 
-<h3 id="state-transition-verification-matrix">State Transition Verification Matrix</h3>
+<h3>State Transition Verification Matrix</h3>
 <p>In our FrugalMart test harness, asynchronous state polling verifies the complete lifecycle:<br />
 1. <code>aria-busy="true"</code> on the parent product grid container.<br />
 2. Skeletons mount: <code>document.querySelectorAll('.skeleton-card').length === 8</code>.<br />
-3. Persistence check: Verify loading state remains active at $t = 1500\text{ms}$ during the injected delay.<br />
+3. Persistence check: Verify loading state remains active at t = 1500ms during the injected delay.<br />
 4. Skeletons unmount: <code>document.querySelectorAll('.skeleton-card').length === 0</code>.<br />
 5. Product cards populate: <code>document.querySelectorAll('.product-card').length === 8</code>.<br />
 6. Accessibility release: <code>aria-busy="false"</code>.</p>
 <hr />
-<h2 id="5-client-side-circuit-breaker-recovery-architecture">5. Client-Side Circuit Breaker Recovery Architecture</h2>
-<p>When an asynchronous network call fails or returns corrupted payloads, unhardened frontend architectures can freeze or enter infinite loading loops. Modern frontends benefit from wrapping network clients within a stateful <strong>Circuit Breaker Pattern</strong>:</p>
-<div class="codehilite"><pre><span></span><code>stateDiagram-v2
-    [*] --&gt; CLOSED
-    CLOSED --&gt; OPEN : Failure Threshold Breached (Consecutive Errors &gt;= 3)
-    OPEN --&gt; HALF_OPEN : Recovery Timeout Elapsed (Reset Timer &gt;= 5000ms)
-    HALF_OPEN --&gt; CLOSED : Probe Request Succeeds (Health Restored)
-    HALF_OPEN --&gt; OPEN : Probe Request Fails (Trip Circuit Again)
+<h2>5. Client-Side Circuit Breaker Recovery Architecture</h2>
+<p>When an asynchronous network call fails or returns corrupted payloads, unhardened frontend architectures can freeze or enter infinite loading loops. Modern frontends benefit from wrapping network clients within a stateful Circuit Breaker Pattern:</p>
+<div class="codehilite"><pre><span></span><code>  [Normal Requests]
+         │
+         ▼
+     ┌────────┐   &gt;= 3 Consecutive Failures   ┌────────┐
+     │ CLOSED │ ────────────────────────────&gt; │  OPEN  │ (Blocks network requests;
+     └────────┘                               └────────┘  renders error banner)
+         ▲                                         │
+         │ Single probe request succeeds           │ Cooldown &gt;= 5000ms
+         │                                         ▼
+         └─────────────────────────────────── ┌───────────┐
+                                              │ HALF_OPEN │
+                                              └───────────┘
 </code></pre></div>
 
-<h3 id="circuit-breaker-formalization">Circuit Breaker Formalization</h3>
-<p>The state machine transition function $\delta(S, e)$ is defined over states $S \in {\text{CLOSED}, \text{OPEN}, \text{HALF_OPEN}}$:<br />
-$$\delta(\text{CLOSED}, \text{fail}) = \begin{cases} \text{OPEN}, &amp; \text{if } N_{\text{fail}} \ge K_{\text{thresh}} \ \text{CLOSED}, &amp; \text{otherwise} \end{cases}$$<br />
-$$\delta(\text{OPEN}, t) = \begin{cases} \text{HALF_OPEN}, &amp; \text{if } (t - t_{\text{trip}}) \ge T_{\text{cooldown}} \ \text{OPEN}, &amp; \text{otherwise} \end{cases}$$</p>
-<h3 id="empirical-verification-from-test-execution">Empirical Verification from Test Execution</h3>
+<h3>Circuit Breaker State Rules</h3>
+<ul>
+<li><strong>CLOSED to OPEN:</strong> Tripped when consecutive network errors reach the failure threshold (N_fail &gt;= 3).</li>
+<li><strong>OPEN to HALF_OPEN:</strong> Automatically transitions after the cooldown reset timer elapses (t_elapsed &gt;= 5000ms).</li>
+<li><strong>HALF_OPEN to CLOSED:</strong> Successfully resets upon receiving a valid probe response. If the probe fails, the circuit re-opens immediately.</li>
+</ul>
+<h3>Empirical Verification from Test Execution</h3>
 <p>In our automated test harness (<code>test_04_circuit_breaker_recovery</code>):<br />
 - Under baseline conditions, the circuit operates in <code>CLOSED</code> mode.<br />
 - Injected server errors tripped the circuit to <code>OPEN</code> after 3 consecutive failures.<br />
 - In-flight requests during <code>OPEN</code> state were rejected client-side without sending network traffic, rendering an accessible <code>#cart-error-banner</code>.<br />
 - After a 5000ms cooldown, the circuit transitioned to <code>HALF_OPEN</code>. A successful probe request reconciled the cart and restored the system to <code>CLOSED</code>.</p>
 <hr />
-<h2 id="6-empirical-findings-engineering-recommendations">6. Empirical Findings &amp; Engineering Recommendations</h2>
+<h2>6. Empirical Findings &amp; Engineering Recommendations</h2>
 <p>Implementing asynchronous chaos engineering inside our Playwright test harness produced actionable benchmarks:</p>
 <table>
 <thead>
@@ -1106,250 +1000,129 @@ $$\delta(\text{OPEN}, t) = \begin{cases} \text{HALF_OPEN}, &amp; \text{if } (t -
 </tr>
 </tbody>
 </table>
-<h3 id="practical-recommendations-for-cicd-chaos-automation">Practical Recommendations for CI/CD Chaos Automation</h3>
+<h3>Practical Recommendations for CI/CD Chaos Automation</h3>
 <ol>
-<li><strong>Simulate Real Latencies:</strong> Inject randomized network delays ($3\text{s}-6\text{s}$) in integration test tiers.</li>
+<li><strong>Simulate Real Latencies:</strong> Inject randomized network delays (3s to 6s) in integration test tiers.</li>
 <li><strong>Verify Accessibility States:</strong> Assert <code>aria-busy</code> and <code>role="alert"</code> states to ensure screen-reader safety under network delays.</li>
 <li><strong>Validate Incoming Payloads:</strong> Frontend stores must validate incoming API schemas before committing state updates.</li>
 <li><strong>Use Deterministic Polling:</strong> Eliminate static <code>sleep()</code> calls across the test codebase.</li>
 <li><strong>Test Error Recovery Paths:</strong> Validate that corrupted network responses cleanly trigger user-facing error boundaries without application crashes.</li>
 </ol>
 <hr />
-<h2 id="7-conclusion">7. Conclusion</h2>
+<h2>7. Conclusion</h2>
 <p>As distributed systems expand deeper into client runtimes, software quality engineering must adapt. By incorporating asynchronous network interception, randomized latency injection, and circuit breaker verification into Playwright pipelines, teams can identify state synchronization vulnerabilities and data corruption risks before they reach production users.</p>
-<div style="page-break-after: always;"></div>
+<div class="page-break"></div>
 
-<h1 id="q22-social-media-community-engagement-checklist">Q22. Social Media &amp; Community Engagement Checklist</h1>
-<blockquote>
-<p><strong>Official Instruction (Assignment PDF, Page 16):</strong><br />
-<em>"Visit and follow Frugal Testing and BuildNexTech on our official social channels. Engage with our content by reading, liking, sharing, or providing comments with your direct industry perspectives.</em><br />
-<em>Required Proof: Include screenshots confirming you have followed and engaged with the platforms in your final document."</em></p>
-</blockquote>
+<h1>Q22. Profile &amp; Technical Portfolio Compilation</h1>
+<h3>1. Professional Credentials &amp; Portfolio Links</h3>
+<ul>
+<li><strong>Full Name:</strong> [Candidate Full Name]</li>
+<li><strong>LinkedIn Profile Link:</strong> <a href="[Candidate LinkedIn Profile URL]">[Candidate LinkedIn Profile URL]</a></li>
+<li><strong>Resume Download Link (PDF Format):</strong> <a href="[Candidate Resume Download URL - Drive/Cloud]">[Candidate Resume Download URL - Drive/Cloud]</a></li>
+<li><strong>Technical Repositories &amp; Profiles:</strong> [GitHub, LeetCode, HackerRank, Portfolio URLs]</li>
+<li><strong>Outstanding System Projects:</strong> [Links to Live Applications or Notable Repositories]</li>
+<li><strong>GitHub Submission Repository:</strong> <a href="https://github.com/akriti1305/Frugal-Testing-Assignment.git">https://github.com/akriti1305/Frugal-Testing-Assignment.git</a> (Private (Access granted to evaluation reviewers))</li>
+<li><strong>Master Google Drive Package Link:</strong> <a href="[Master Google Drive Shared Folder Link]">[Master Google Drive Shared Folder Link]</a></li>
+</ul>
 <hr />
-<h2 id="1-official-platform-engagement-matrix">1. Official Platform Engagement Matrix</h2>
-<p>Please complete each action and place the verification screenshot in <code>submission/evidence/social_media/</code>:</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Channel / Individual</th>
-<th style="text-align: left;">Official URL</th>
-<th style="text-align: left;">Required Action</th>
-<th style="text-align: center;">Status</th>
-<th style="text-align: left;">Screenshot Reference</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Frugal Testing (LinkedIn)</strong></td>
-<td style="text-align: left;"><a href="https://www.linkedin.com/company/frugaltesting/">linkedin.com/company/frugaltesting</a></td>
-<td style="text-align: left;">Follow company page &amp; like recent posts</td>
-<td style="text-align: center;"><code>[ ]</code></td>
-<td style="text-align: left;"><code>evidence/social_media/01_linkedin_frugal.png</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Rupesh Garg (Founder &amp; CEO)</strong></td>
-<td style="text-align: left;"><a href="https://www.linkedin.com/in/rupeshgarg/">linkedin.com/in/rupeshgarg</a></td>
-<td style="text-align: left;">Connect &amp; engage with posts</td>
-<td style="text-align: center;"><code>[ ]</code></td>
-<td style="text-align: left;"><code>evidence/social_media/02_linkedin_rupesh.png</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Bharti Garg (Leadership)</strong></td>
-<td style="text-align: left;"><a href="https://www.linkedin.com/in/bharti81/">linkedin.com/in/bharti81</a></td>
-<td style="text-align: left;">Connect &amp; engage with posts</td>
-<td style="text-align: center;"><code>[ ]</code></td>
-<td style="text-align: left;"><code>evidence/social_media/03_linkedin_bharti.png</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>BuildNexTech (LinkedIn)</strong></td>
-<td style="text-align: left;"><a href="https://www.linkedin.com/company/buildnextech/">linkedin.com/company/buildnextech</a></td>
-<td style="text-align: left;">Follow company page &amp; like content</td>
-<td style="text-align: center;"><code>[ ]</code></td>
-<td style="text-align: left;"><code>evidence/social_media/04_linkedin_bnxt.png</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>LinkedIn Newsletter</strong></td>
-<td style="text-align: left;"><a href="https://www.linkedin.com/newsletters/7142392448583876608/">Frugal Testing Newsletter #7142392448583876608</a></td>
-<td style="text-align: left;">Subscribe to official newsletter</td>
-<td style="text-align: center;"><code>[ ]</code></td>
-<td style="text-align: left;"><code>evidence/social_media/05_linkedin_newsletter.png</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Facebook</strong></td>
-<td style="text-align: left;"><a href="https://www.facebook.com/FrugalTest">facebook.com/FrugalTest</a></td>
-<td style="text-align: left;">Like &amp; follow official page</td>
-<td style="text-align: center;"><code>[ ]</code></td>
-<td style="text-align: left;"><code>evidence/social_media/06_facebook.png</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Instagram</strong></td>
-<td style="text-align: left;"><a href="https://instagram.com/frugaltesting">instagram.com/frugaltesting</a></td>
-<td style="text-align: left;">Follow @frugaltesting &amp; like content</td>
-<td style="text-align: center;"><code>[ ]</code></td>
-<td style="text-align: left;"><code>evidence/social_media/07_instagram.png</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>YouTube Channel</strong></td>
-<td style="text-align: left;"><a href="https://www.youtube.com/channel/UCjikgYGfeqU4ZPKQNm1V5tg/featured">youtube.com/.../UCjikgYGfeqU4ZPKQNm1V5tg</a></td>
-<td style="text-align: left;">Subscribe &amp; enable notifications</td>
-<td style="text-align: center;"><code>[ ]</code></td>
-<td style="text-align: left;"><code>evidence/social_media/08_youtube.png</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Frugal Testing Website</strong></td>
-<td style="text-align: left;"><a href="https://frugaltesting.com/">frugaltesting.com</a></td>
-<td style="text-align: left;">Visit website to review core offerings</td>
-<td style="text-align: center;"><code>[ ]</code></td>
-<td style="text-align: left;"><code>evidence/social_media/09_website_frugal.png</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>BuildNexTech Website</strong></td>
-<td style="text-align: left;"><a href="https://buildnextech.com/">buildnextech.com</a></td>
-<td style="text-align: left;">Visit website to review talent mission</td>
-<td style="text-align: center;"><code>[ ]</code></td>
-<td style="text-align: left;"><code>evidence/social_media/10_website_bnxt.png</code></td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="2-optional-linkedin-assignment-showcase-post">2. Optional: LinkedIn Assignment Showcase Post</h2>
-<p>Sharing your experience completing this assignment is strongly encouraged:</p>
-<h3 id="suggested-linkedin-post-template">Suggested LinkedIn Post Template:</h3>
-<div class="codehilite"><pre><span></span><code>Excited to share that I have completed the technical screening assignment for the AI-Native Software Engineer Intern role at Frugal Testing x BuildNexTech!
+<h3>2. Social Engagement Task Proof</h3>
+<p>As required by the official assignment (PDF Page 16), screenshots verifying follows, connections, and subscriptions on all 10 official channels are cataloged below:</p>
+<h4>Frugal Testing LinkedIn Company Follow</h4>
+<div class="evidence-box">
+  <strong>[Screenshot Verification Placeholder]</strong><br>
+  Action: Frugal Testing LinkedIn Company Follow<br>
+  Expected file location: <code>submission/evidence/social_media/01_linkedin_frugal.png</code><br>
+  <em>Status: Candidate to complete social follow and save verification screenshot to the above path before final submission.</em>
+</div>
 
-Over the past few days, I had the opportunity to work through three practical engineering challenges:
-1. UI Race Conditions &amp; Circuit Breakers: Built a local fashion e-commerce sandbox (FrugalMart) and used Playwright network routing to inject 3000-6000ms latency, asserting a 6-stage DOM state poller, handling DOM detachment during microsecond race windows (&lt;100ms), and validating a 3-state Circuit Breaker (CLOSED &lt;-&gt; OPEN &lt;-&gt; HALF_OPEN).
-2. Cryptographic API Chaining &amp; Idempotency: Developed a FastAPI booking gateway using Asia/Kolkata ISO 8601 timestamps and SHA-256 idempotency keying, verifying that unauthorized replays are rejected with HTTP 401 Unauthorized within 0.24ms.
-3. Closed Shadow DOM Pathfinding: Engineered a vanilla JavaScript traverser capable of navigating closed Shadow Roots and cross-document iframes using semantic accessibility heuristics rather than brittle selectors.
+<h4>Rupesh Garg (Founder &amp; CEO) LinkedIn Connection</h4>
+<div class="evidence-box">
+  <strong>[Screenshot Verification Placeholder]</strong><br>
+  Action: Rupesh Garg (Founder & CEO) LinkedIn Connection<br>
+  Expected file location: <code>submission/evidence/social_media/02_linkedin_rupesh.png</code><br>
+  <em>Status: Candidate to complete social follow and save verification screenshot to the above path before final submission.</em>
+</div>
 
-Thank you to the engineering leadership at Frugal Testing for creating such a thorough and intellectually engaging technical evaluation!
+<h4>Bharti Garg (Leadership) LinkedIn Connection</h4>
+<div class="evidence-box">
+  <strong>[Screenshot Verification Placeholder]</strong><br>
+  Action: Bharti Garg (Leadership) LinkedIn Connection<br>
+  Expected file location: <code>submission/evidence/social_media/03_linkedin_bharti.png</code><br>
+  <em>Status: Candidate to complete social follow and save verification screenshot to the above path before final submission.</em>
+</div>
 
-GitHub Repository: https://github.com/akriti1305/Frugal-Testing-Assignment.git
+<h4>BuildNexTech LinkedIn Company Follow</h4>
+<div class="evidence-box">
+  <strong>[Screenshot Verification Placeholder]</strong><br>
+  Action: BuildNexTech LinkedIn Company Follow<br>
+  Expected file location: <code>submission/evidence/social_media/04_linkedin_bnxt.png</code><br>
+  <em>Status: Candidate to complete social follow and save verification screenshot to the above path before final submission.</em>
+</div>
 
-#SoftwareEngineering #QualityEngineering #Playwright #Python #FastAPI #AIAutomation #FrugalTesting #BuildNexTech
-</code></pre></div>
+<h4>Frugal Testing LinkedIn Newsletter Subscription</h4>
+<div class="evidence-box">
+  <strong>[Screenshot Verification Placeholder]</strong><br>
+  Action: Frugal Testing LinkedIn Newsletter Subscription<br>
+  Expected file location: <code>submission/evidence/social_media/05_linkedin_newsletter.png</code><br>
+  <em>Status: Candidate to complete social follow and save verification screenshot to the above path before final submission.</em>
+</div>
+
+<h4>Frugal Testing Facebook Page Like/Follow</h4>
+<div class="evidence-box">
+  <strong>[Screenshot Verification Placeholder]</strong><br>
+  Action: Frugal Testing Facebook Page Like/Follow<br>
+  Expected file location: <code>submission/evidence/social_media/06_facebook.png</code><br>
+  <em>Status: Candidate to complete social follow and save verification screenshot to the above path before final submission.</em>
+</div>
+
+<h4>Frugal Testing Instagram Follow</h4>
+<div class="evidence-box">
+  <strong>[Screenshot Verification Placeholder]</strong><br>
+  Action: Frugal Testing Instagram Follow<br>
+  Expected file location: <code>submission/evidence/social_media/07_instagram.png</code><br>
+  <em>Status: Candidate to complete social follow and save verification screenshot to the above path before final submission.</em>
+</div>
+
+<h4>Frugal Testing YouTube Channel Subscription</h4>
+<div class="evidence-box">
+  <strong>[Screenshot Verification Placeholder]</strong><br>
+  Action: Frugal Testing YouTube Channel Subscription<br>
+  Expected file location: <code>submission/evidence/social_media/08_youtube.png</code><br>
+  <em>Status: Candidate to complete social follow and save verification screenshot to the above path before final submission.</em>
+</div>
+
+<h4>Frugal Testing Official Website Visit</h4>
+<div class="evidence-box">
+  <strong>[Screenshot Verification Placeholder]</strong><br>
+  Action: Frugal Testing Official Website Visit<br>
+  Expected file location: <code>submission/evidence/social_media/09_website_frugal.png</code><br>
+  <em>Status: Candidate to complete social follow and save verification screenshot to the above path before final submission.</em>
+</div>
+
+<h4>BuildNexTech Official Website Visit</h4>
+<div class="evidence-box">
+  <strong>[Screenshot Verification Placeholder]</strong><br>
+  Action: BuildNexTech Official Website Visit<br>
+  Expected file location: <code>submission/evidence/social_media/10_website_bnxt.png</code><br>
+  <em>Status: Candidate to complete social follow and save verification screenshot to the above path before final submission.</em>
+</div>
 
 <hr />
-<h2 id="3-verification-instructions-for-candidate">3. Verification Instructions for Candidate</h2>
+<div class="page-break"></div>
+
+<h1>Q23. Video Evaluation Presentation (Video CV)</h1>
+<ul>
+<li><strong>Video Presentation Link (Google Drive / YouTube / Loom):</strong> <a href="[Q23 Candidate Video CV Link]">[Q23 Candidate Video CV Link]</a></li>
+<li><strong>Target Duration:</strong> Exactly 2 to 3 minutes.</li>
+<li><strong>Delivery Format:</strong> Professional direct-to-camera presentation covering all 4 core prompts.</li>
+</ul>
+<h3>Core Prompts Addressed:</h3>
 <ol>
-<li>Visit each of the 10 links above and complete the required follow / subscribe / engage action.</li>
-<li>Take a screenshot showing your active follow or subscription status.</li>
-<li>Save the image in <code>submission/evidence/social_media/</code> using the specified filename.</li>
-<li>Mark the checkbox <code>[x]</code> for each completed item above.</li>
+<li><strong>Redefining the Role of an AI-Native Software Engineer:</strong> Transitioning from manual test scripting to designing resilient validation architectures, property-based tests, and independent verification gates.</li>
+<li><strong>Complex Technical Challenge &amp; Undocumented Behaviors:</strong> Engineering non-blocking state pollers for microsecond DOM race conditions under 3000–6000ms latency, and piercing closed Shadow DOM and cross-document iframes using semantic accessibility heuristics.</li>
+<li><strong>Balancing AI Acceleration &amp; Code Safety:</strong> Restricting AI to least-privilege schemas, eliminating unparameterized database operations, and decoupling test generation from implementation ASTs.</li>
+<li><strong>Tackling Technical Ambiguity from First Principles:</strong> Scientific debugging using minimal reproducible sandboxes, runtime telemetry inspection (OpenTelemetry, thread dumps, connection pool metrics), and hypothesis-driven testing.</li>
 </ol>
-<div style="page-break-after: always;"></div>
-
-<h1 id="q23-video-evaluation-presentation-video-cv-script">Q23. Video Evaluation Presentation (Video CV) Script</h1>
-<p><strong>Evaluation Component:</strong> Question 23 — Candidate Video Presentation<br />
-<strong>Target Duration:</strong> Exactly 2 to 3 minutes (120 to 180 seconds)<br />
-<strong>Speaking Pace:</strong> Confident, natural, conversational (~130 words per minute)<br />
-<strong>Format:</strong> Direct to camera recording (Loom, OBS Studio, or smartphone)  </p>
-<blockquote>
-<p><strong>[Candidate Review Required]</strong> Review and practice this speaking script. Replace candidate placeholders marked with <code>[Insert ...]</code> with your own experiences.</p>
-</blockquote>
 <hr />
-<h2 id="structure-timing-breakdown">Structure &amp; Timing Breakdown</h2>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Section</th>
-<th style="text-align: center;">Target Duration</th>
-<th style="text-align: left;">Topic Addressed</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Introduction</strong></td>
-<td style="text-align: center;">0:00 – 0:20 (20s)</td>
-<td style="text-align: left;">Name, college, degree, graduation year</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Prompt 1: Redefining the AI-Native Engineer</strong></td>
-<td style="text-align: center;">0:20 – 0:55 (35s)</td>
-<td style="text-align: left;">Transition from manual test writing to autonomous system design</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Prompt 2: Complex Project &amp; Undocumented Behaviors</strong></td>
-<td style="text-align: center;">0:55 – 1:35 (40s)</td>
-<td style="text-align: left;">Q1/Q3 technical challenges (closed shadow DOM, race conditions)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Prompt 3: Balancing AI Acceleration &amp; Code Safety</strong></td>
-<td style="text-align: center;">1:35 – 2:10 (35s)</td>
-<td style="text-align: left;">Schema constraints, independent validation gates, least privilege</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Prompt 4: Engineering Without AI &amp; Ambiguity</strong></td>
-<td style="text-align: center;">2:10 – 2:40 (30s)</td>
-<td style="text-align: left;">First-principles debugging, network tracing, reproducible sandboxes</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Confirmations &amp; Closing</strong></td>
-<td style="text-align: center;">2:40 – 2:55 (15s)</td>
-<td style="text-align: left;">36-month commitment, Gachibowli relocation, stipend &amp; CTC</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="verbatim-speaking-script">Verbatim Speaking Script</h2>
-<h3 id="000-020-introduction">[0:00 - 0:20] Introduction</h3>
-<blockquote>
-<p><em>"Hello! My name is <strong>[Insert Candidate Full Name]</strong>, and I am pursuing my <strong>[Insert Degree, e.g., B.Tech in Computer Science]</strong> at <strong>[Insert College Name]</strong>, graduating in <strong>[Insert Year, e.g., 2025/2026]</strong>. I am excited to present my perspective and technical solutions for the Frugal Testing × BuildNexTech AI-Native Software Engineer Intern role."</em></p>
-</blockquote>
-<h3 id="020-055-prompt-1-redefining-the-role-of-an-ai-native-software-engineer">[0:20 - 0:55] Prompt 1: Redefining the Role of an AI-Native Software Engineer</h3>
-<blockquote>
-<p><em>"When AI can instantly generate functional code and test scripts, the value of a software engineer shifts from syntax production to architectural governance. An AI-Native Software Engineer is not a passive prompt-writer; they are an engineering architect who designs independent validation gates, property-based tests, and system boundaries.</em></p>
-<p><em>As demonstrated in Section B, relying blindly on AI to generate assertions from developer code creates an echo chamber where flawed implementations pass silently. The true role of the AI-native engineer is to establish semantic ground truth, detect emergent distributed failures, and ensure deterministic reliability."</em></p>
-</blockquote>
-<h3 id="055-135-prompt-2-overcoming-undocumented-system-behaviors-flaky-networks">[0:55 - 1:35] Prompt 2: Overcoming Undocumented System Behaviors &amp; Flaky Networks</h3>
-<blockquote>
-<p><em>"In this assignment, I tackled two major undocumented and volatile engineering challenges:</em></p>
-<p><em>First, in Question 1, real-world network latency (3000 to 6000 milliseconds) caused microsecond DOM detachment exceptions when users clicked size selectors within 100 milliseconds of skeleton removal. Instead of using brittle static sleeps, I engineered a 6-stage asynchronous DOM state poller and an automated Circuit Breaker that recovered from corrupted wire responses without data loss.</em></p>
-<p><em>Second, in Question 3, W3C standards strictly encapsulate closed Shadow DOM boundaries, returning null to external automation. I engineered an authorized client-side instrumentation hook and a recursive heuristic traverser that penetrated closed shadow roots and cross-document iframes using accessible roles rather than brittle UUID selectors."</em></p>
-</blockquote>
-<h3 id="135-210-prompt-3-ai-acceleration-without-security-vulnerabilities">[1:35 - 2:10] Prompt 3: AI Acceleration Without Security Vulnerabilities</h3>
-<blockquote>
-<p><em>"I balance AI acceleration with code safety by enforcing three strict engineering practices:</em></p>
-<p><em>First, least-privilege prompting: As designed in Question 6 and 13, I restrict AI outputs to parameterized operations and bounded schemas, eliminating SQL injection and arbitrary command execution.</em><br />
-<em>Second, independent verification: I never let AI evaluate its own implementation; test generation must derive from OpenAPI schemas and business specifications, not source code ASTs.</em><br />
-<em>Third, automated static analysis: Every AI-suggested change must pass strict type checkers, linters, and mutation test gates before reaching staging."</em></p>
-</blockquote>
-<h3 id="210-240-prompt-4-tackling-technical-ambiguity-from-first-principles">[2:10 - 2:40] Prompt 4: Tackling Technical Ambiguity from First Principles</h3>
-<blockquote>
-<p><em>"If modern generative AI were completely unavailable, my approach to ambiguous engineering problems rests on first-principles scientific debugging:</em></p>
-<p><em>First, isolate the failure in a controlled local sandbox with deterministic mocks.</em><br />
-<em>Second, inspect runtime telemetry—tracing network sockets, thread dumps, and database connection pool metrics (like HikariCP wait queues in Question 8).</em><br />
-<em>Third, formulate testable hypotheses, construct minimal reproducible test fixtures, and iteratively verify edge cases before writing production code."</em></p>
-</blockquote>
-<h3 id="240-255-confirmations-closing">[2:40 - 2:55] Confirmations &amp; Closing</h3>
-<blockquote>
-<p><em>"Finally, I confirm my full consent to the 36-month service agreement (including the 12-month internship), my acceptance of the ₹20,000 monthly stipend and ₹6.0 LPA full-time CTC, and my 100% readiness to relocate to Gachibowli, Hyderabad.</em></p>
-<p><em>Thank you for your time, and I look forward to speaking with the engineering team!"</em></p>
-</blockquote>
-<hr />
-<h2 id="candidate-recording-checklist">Candidate Recording Checklist</h2>
-<ul>
-<li>[ ] Record in a well-lit, quiet environment.</li>
-<li>[ ] Confirm recording time is between <strong>2:15 and 2:55 minutes</strong>.</li>
-<li>[ ] Upload video to Google Drive / Loom / YouTube (Unlisted).</li>
-<li>[ ] Ensure permissions are set to <strong>"Anyone with the link can view"</strong>.</li>
-<li>[ ] Insert link into <code>submission/Q22_Candidate_Information.md</code> and <code>submission/Master_Submission_Document.md</code>.</li>
-</ul>
-<div style="page-break-after: always;"></div>
-
-<h1 id="google-drive-local-submission-package-verification">Google Drive Local Submission Package Verification</h1>
-<p>As specified in the submission guidelines, a standalone submission package has been generated in <code>submission/google_drive/</code> containing individual question directories:</p>
-<div class="codehilite"><pre><span></span><code>submission/google_drive/
-├── Q1/                     # Standalone package for Question 1 (Code, Tests, Evidence, Video Link, requirements.txt)
-├── Q2/                     # Standalone package for Question 2 (Code, Tests, Evidence, Demo, Video Link, requirements.txt)
-├── Q3/                     # Standalone package for Question 3 (Code, Tests, Testbed, Evidence, Video Link, requirements.txt)
-└── GOOGLE_DRIVE_UPLOAD_GUIDE.md  # Detailed upload, sharing permissions, and linking guide
-</code></pre></div>
-
-<ul>
-<li><strong>Master Google Drive Folder Link:</strong> <code>[Candidate to Insert Master Google Drive Folder Link Here]</code></li>
-<li><strong>Candidate Video CV Link (Q23):</strong> <code>[Candidate to Insert Q23 Video CV Link Here]</code></li>
-</ul>
-<p>The candidate can directly drag and drop these three folders into their Google Drive, share the folder as <em>"Anyone with the link can view"</em>, and provide the URL in the submission portals.</p>
 </body>
 </html>

@@ -1,158 +1,276 @@
+import json
 import os
+import re
+import markdown
+from playwright.async_api import async_playwright
+import asyncio
 
-with open('submission/Q22_Candidate_Information.md', 'r', encoding='utf-8') as f:
-    q22_info = f.read()
+def load_config():
+    config_path = 'submission/candidate_config.json'
+    if os.path.exists(config_path):
+        with open(config_path, 'r', encoding='utf-8') as f:
+            return json.load(f)
+    return {}
 
-with open('submission/Section_0.md', 'r', encoding='utf-8') as f:
-    sec0 = f.read()
+def substitute_variables(text, config):
+    for key, val in config.items():
+        text = text.replace(f"{{{{{key}}}}}", str(val))
+    return text
 
-with open('submission/Section_B_Written_Answers.md', 'r', encoding='utf-8') as f:
-    sec_b = f.read()
+def build_master_markdown(config):
+    # Read core sections
+    with open('submission/Section_0.md', 'r', encoding='utf-8') as f:
+        sec0 = f.read()
 
-with open('submission/Section_B_Word_Count_Audit.md', 'r', encoding='utf-8') as f:
-    sec_b_audit = f.read()
+    with open('submission/Section_B_Written_Answers.md', 'r', encoding='utf-8') as f:
+        sec_b = f.read()
 
-with open('submission/Q21_Technical_Article.md', 'r', encoding='utf-8') as f:
-    q21_article = f.read()
+    with open('submission/Q21_Technical_Article.md', 'r', encoding='utf-8') as f:
+        q21 = f.read()
 
-with open('submission/Q22_Social_Media_Checklist.md', 'r', encoding='utf-8') as f:
-    social_checklist = f.read()
+    with open('Q3-Shadow-DOM/shadow_pierce.js', 'r', encoding='utf-8') as f:
+        shadow_js = f.read()
 
-with open('submission/video_guides/Q23_Personal_Video_Script.md', 'r', encoding='utf-8') as f:
-    q23_script = f.read()
+    with open('Q3-Shadow-DOM/cot_accessibility_prompt.md', 'r', encoding='utf-8') as f:
+        cot_prompt = f.read()
 
-header = """# Frugal Testing × BuildNexTech
-## AI-Native Software Engineer Intern — Technical Evaluation Dossier
+    c_name = config.get("candidate_name", "[Candidate Full Name]")
+    c_college = config.get("college_name", "[College / University Name]")
+    c_degree = config.get("degree_branch", "[Degree & Branch]")
+    c_roll = config.get("roll_number", "[Roll Number / Student ID]")
+    c_grad = config.get("graduation_year", "2025")
+    c_email = config.get("email", "[Candidate Email Address]")
+    c_phone = config.get("phone", "[Candidate Phone Number]")
+    c_location = config.get("current_location", "[City, State, India]")
+    c_github = config.get("github_repo_url", "https://github.com/akriti1305/Frugal-Testing-Assignment.git")
+    c_visibility = config.get("github_repo_visibility", "Private (Access granted to evaluation reviewers)")
+    c_linkedin = config.get("linkedin_profile_url", "[Candidate LinkedIn Profile URL]")
+    c_resume = config.get("resume_download_url", "[Candidate Resume Download URL - Drive/Cloud]")
+    c_portfolio = config.get("technical_portfolio_urls", "[GitHub, LeetCode, HackerRank, Portfolio URLs]")
+    c_projects = config.get("outstanding_projects", "[Links to Live Applications or Notable Repositories]")
+    c_master_drive = config.get("master_google_drive_folder_url", "[Master Google Drive Shared Folder Link]")
+    c_q1_drive = config.get("q1_google_drive_folder_url", "[Q1 Google Drive Folder Link]")
+    c_q1_video = config.get("q1_video_walkthrough_url", "[Q1 Video Walkthrough Link]")
+    c_q2_drive = config.get("q2_google_drive_folder_url", "[Q2 Google Drive Folder Link]")
+    c_q2_video = config.get("q2_video_walkthrough_url", "[Q2 Video Walkthrough Link]")
+    c_q3_drive = config.get("q3_google_drive_folder_url", "[Q3 Google Drive Folder Link]")
+    c_q3_video = config.get("q3_video_walkthrough_url", "[Q3 Video Walkthrough Link]")
+    c_q23_video = config.get("q23_video_cv_url", "[Q23 Candidate Video CV Link]")
+
+    cover_section = f"""# Frugal Testing × BuildNexTech
+## AI-Native Software Engineer Intern Screening Assignment
+### Technical Evaluation Dossier & Verification Report
 
 ---
 
-**Candidate Repository:** [https://github.com/akriti1305/Frugal-Testing-Assignment.git](https://github.com/akriti1305/Frugal-Testing-Assignment.git)  
-**Submission Package:** Complete End-to-End Implementation (Sections 0, A, B, Q21, Q22, Q23)  
-**Automated Verification:** 25/25 Tests Passing (Q1: 12 passed, Q2: 10 passed, Q3: 3 passed)  
-**Evaluation Standard:** Deterministic Quality Assurance & AI-Native Architecture  
-**Notice:** `[Candidate Review Required]` — Personal credentials, recordings, and drive links must be verified by candidate before submission.
+### Candidate Identification
+- **Candidate Name:** {c_name}
+- **College / University:** {c_college}
+- **Degree & Branch:** {c_degree} (Graduation: {c_grad})
+- **Roll Number / Student ID:** {c_roll}
+- **Email Address:** {c_email}
+- **Phone Number:** {c_phone}
+- **Current Location:** {c_location}
+- **GitHub Repository URL:** [{c_github}]({c_github})
+- **Repository Visibility:** {c_visibility}
+- **Master Google Drive Folder:** {c_master_drive}
 
 ---
 
-<div style="page-break-after: always;"></div>
+<div class="page-break"></div>
 
 # Table of Contents
-1. [Candidate Identification & Submission Links (Q22)](#q22-candidate-information--official-profile)
-2. [Section 0: Pre-Evaluation Disclosures & Alignment](#section-0-pre-evaluation-disclosures--alignment)
-3. [Section A: Practical Anti-AI Engineering & Automation](#section-a-practical-anti-ai-engineering--automation)
-   - [Q1: UI Race Conditions & Multi-Modal Visual Regressions](#q1-ui-race-conditions--multi-modal-visual-regressions)
-   - [Q2: Cryptographic API Chaining & Idempotency Testing](#q2-cryptographic-api-chaining--idempotency-testing)
-   - [Q3: Dynamic Shadow DOM Pathfinding & Semantic Prompting](#q3-dynamic-shadow-dom-pathfinding--semantic-prompting)
-4. [Section B: Core Competencies, AI Reasoning & Scenarios (Q4–Q20 & Situations A–D)](#section-b-core-competencies-ai-reasoning--scenarios)
-5. [Section B Word Count & Compliance Audit](#section-b-word-count--compliance-audit)
-6. [Q21: Professional Technical Article](#q21-professional-technical-article)
-7. [Q22: Social Media & Community Engagement Checklist](#q22-social-media--community-engagement-checklist)
-8. [Q23: Video Evaluation Presentation (Video CV) Script](#q23-video-evaluation-presentation-video-cv-script)
-9. [Google Drive Local Submission Package Verification](#google-drive-local-submission-package-verification)
+1. [Section 0: Pre-Evaluation Disclosures & Alignment](#section-0-pre-evaluation-disclosures--alignment)
+2. [Section A: Practical Anti-AI Engineering & Automation](#section-a-practical-anti-ai-engineering--automation)
+   - [Q1. Dynamic HTML5 Canvas State Drifts & Asynchronous Race Interceptions](#q1-dynamic-html5-canvas-state-drifts--asynchronous-race-interceptions)
+   - [Q2. Cryptographic API Chaining & Idempotency Testing](#q2-cryptographic-api-chaining--idempotency-testing)
+   - [Q3. Dynamic Shadow DOM Pathfinding & Semantic Prompting](#q3-dynamic-shadow-dom-pathfinding--semantic-prompting)
+3. [Section B: Core Competencies, AI Reasoning & Scenarios](#section-b-core-competencies-ai-reasoning--scenarios)
+   - [Questions 4 through 20](#q4-architectural-critique-the-hallucinating-agentic-pipeline)
+   - [Behavioral & Fit Evaluation (Situations A–D)](#behavioral--fit-evaluation-situations-ad)
+4. [Q21. Professional Technical Article](#architectural-chaos-engineering-asynchronous-network-interception-and-fault-injection-frameworks-inside-playwright-cicd-pipelines)
+5. [Q22. Profile & Technical Portfolio Compilation](#q22-profile--technical-portfolio-compilation)
+6. [Q23. Video Evaluation Presentation (Video CV) Link](#q23-video-evaluation-presentation-video-cv)
 
 ---
 
-<div style="page-break-after: always;"></div>
+<div class="page-break"></div>
 """
 
-sec_a = """
+    sec_a = f"""
 # Section A: Practical Anti-AI Engineering & Automation
-
-## Executive Summary of Section A Test Results
-Across all three technical engineering challenges in Section A, our implementations achieved a **100% automated pass rate (25/25 tests passing)** with zero flaky retries and deterministic execution:
-
-| Section | Domain & Module | Port / Engine | Automated Tests | Pass Rate | Key Capabilities |
-| :--- | :--- | :---: | :---: | :---: | :--- |
-| **Q1** | FrugalMart UI Sandbox | `127.0.0.1:8000` | 12 / 12 Passed | 100% | 3-6s Jitter, 6-stage DOM poller, <100ms click, 3-state Circuit Breaker, Cart mutation fallback |
-| **Q2** | Cryptographic Booking Gateway | `127.0.0.1:8001` | 10 / 10 Passed | 100% | Dynamic ID extraction, Asia/Kolkata ISO timestamp, SHA-256 hash digest, replay defense (HTTP 401 in 0.12-0.24ms) |
-| **Q3** | Shadow DOM & Iframe Traverser | `127.0.0.1:8002` | 3 / 3 Passed | 100% | Closed Shadow DOM instrumentation, cross-document iframe piercing, semantic heuristic scoring, 7-stage CoT prompt |
-| **Total** | **Combined Regression** | — | **25 / 25 Passed** | **100%** | **Full System Integrity Verified** |
 
 ---
 
 ### Q1. Dynamic HTML5 Canvas State Drifts & Asynchronous Race Interceptions
-- **Google Drive Folder Link:** `[Candidate to Insert Q1 Google Drive Link Here]`
-- **Video Walkthrough Link:** `[Candidate to Insert Q1 Video Walkthrough Link Here]`
-- **Folder Contents:** Contains raw source code (`app/`), Playwright test suite (`tests/`), execution evidence (`evidence/`), asynchronous state poller (`async_poller.py`), circuit breaker (`circuit_breaker.py`), `requirements.txt`, and comprehensive `README.md`.
-- **Target Application:** Built **FrugalMart**, a controlled fashion marketplace sandbox in vanilla JavaScript, CSS3, and FastAPI. Includes dynamic 8-product grid rendering, responsive cart drawer, and an accessible alert error boundary (`#cart-error-banner`).
-- **Network Latency Injection:** Intercepted upstream `GET /api/products` using Playwright asynchronous route routing, applying randomized jitter between 3,000ms and 6,000ms. Measured and logged timing ($t_{\\text{measured}} \\approx 4,450\\text{ms} - 4,980\\text{ms}$).
-- **Custom Asynchronous DOM Polling:** Created a non-blocking 6-stage state validator:
-  1. `aria-busy="true"` asserted on parent product grid container.
-  2. Skeleton loading layout mounted (`.skeleton-card` count = 8).
-  3. Persistence verified at $t = 1500\\text{ms}$ during active network delay.
-  4. Skeleton cards unmounted upon fulfillment.
-  5. Product cards rendered (`.product-card` count = 8).
-  6. `aria-busy="false"` released.
-- **Structural Drift & Genuine Playwright Detachment:** Enabled `?drift=true` to force DOM re-rendering, executed rapid double-clicks within **27.5ms to 44.0ms** (< 100ms requirement), and caught Playwright's genuine DOM detachment exception before asserting recovery.
-- **Circuit Breaker Resilience:** Implemented a stateful 3-state Circuit Breaker (`CLOSED` ↔ `OPEN` ↔ `HALF_OPEN`). When successive 500 errors or wire-level response corruptions (e.g. floating quantity `2.5`, price `99999`) occur, the client-side circuit trips to `OPEN`, rejects requests locally, displays user-facing error boundaries, and auto-recovers upon a 5000ms cooldown.
-- **Evidence:** 12 automated tests passed; 12 PNG screenshots, trace files, and videos archived in `Q1-UI-Automation/evidence/`.
+
+- **Google Drive Folder Link:** {c_q1_drive}
+- **Video Walkthrough Link:** {c_q1_video}
+- **Folder Contents:** Contains complete source code (`app/`), Playwright test suite (`tests/`), execution evidence (`evidence/`), asynchronous state poller (`async_poller.py`), circuit breaker (`circuit_breaker.py`), `requirements.txt`, and comprehensive `README.md`.
+
+#### Technical Implementation & Verified Findings:
+1. **Target Sandbox (FrugalMart):** Built a controlled fashion e-commerce sandbox in vanilla JavaScript, CSS3, and FastAPI on port 8000 with dynamic 8-product grid rendering, responsive cart drawer, and an accessible alert error boundary (`#cart-error-banner`).
+2. **Network Latency Injection:** Intercepted upstream `GET /api/products` using Playwright asynchronous routing (`page.route`), introducing randomized delays between 3,000ms and 6,000ms. Measured and logged timing across test runs (t_measured ≈ 4,450ms to 4,980ms).
+3. **Custom Asynchronous DOM Polling:** Created a non-blocking 6-stage state validator in `async_poller.py`:
+   - `aria-busy="true"` asserted on parent container.
+   - Skeleton loading layout mounted (`.skeleton-card` count = 8).
+   - Persistence verified at t = 1500ms during active delay.
+   - Skeletons unmounted upon fulfillment.
+   - Product cards populated (`.product-card` count = 8).
+   - `aria-busy="false"` released.
+4. **Structural Drift & Element Detachment:** Enabled `?drift=true` to force DOM re-rendering, executed rapid double-clicks within 27.5ms to 44.0ms (< 100ms requirement), and caught Playwright's genuine DOM detachment exception before asserting recovery.
+5. **Circuit Breaker Resilience & Wire Mutation:** Implemented a stateful 3-state Circuit Breaker (`CLOSED` ↔ `OPEN` ↔ `HALF_OPEN`) with a 5000ms cooldown timer. Verified that wire-level response corruptions (floating quantity `2.5` and price `99999`) trigger client-side error boundaries, preserve previous cart state without data corruption, and auto-recover upon cooldown.
+6. **Automated Verification:** 12/12 tests passing (`pytest Q1-UI-Automation/tests -v`).
 
 ---
+
+<div class="page-break"></div>
 
 ### Q2. Cryptographic API Chaining & Idempotency Testing
-- **Google Drive Folder Link:** `[Candidate to Insert Q2 Google Drive Link Here]`
-- **Video Walkthrough Link:** `[Candidate to Insert Q2 Video Walkthrough Link Here]`
+
+- **Google Drive Folder Link:** {c_q2_drive}
+- **Video Walkthrough Link:** {c_q2_video}
 - **Folder Contents:** Contains raw source code (`q2_app/`), pytest suite (`tests/`), crypto utilities (`crypto_utils.py`), standalone demonstration runner (`run_q2_demo.py`), `requirements.txt`, and comprehensive `README.md`.
-- **Gateway Architecture:** Built a local booking API in FastAPI on port 8001 (`q2_app/main.py`) with Bearer token authentication, booking creation, retrieval, updates, and atomic in-memory state storage.
-- **Dynamic Chaining & Timezone Normalization:** Automated client creates a synthetic booking, dynamically extracts its booking ID (`bk-xxxxxxxx`), normalizes system time to `Asia/Kolkata` (UTC+05:30) in ISO 8601 format, and serializes payload keys deterministically.
-- **Cryptographic Idempotency Digest:** Computes a SHA-256 cryptographic hash digest over `(booking_id + sorted_payload + kolkata_timestamp)`. Injects digest into `X-Idempotency-Key` header.
-- **Sub-Millisecond Replay Defense:** Dispatched an unauthorized replay with stripped Bearer authorization headers within **0.12ms to 0.24ms** (< 500ms limit). The gateway immediately intercepted and rejected the replay with **HTTP 401 Unauthorized**.
-- **Deduplication & Conflict Handling:** Authorized duplicates return cached HTTP 200 with `X-Cache: HIT` without re-processing (update processing count = 1); payload modifications with identical keys are rejected with HTTP 409 Conflict; cross-user key reuse is rejected with HTTP 403 Forbidden.
-- **Evidence:** 10 automated tests passed; standalone demonstration runner `run_q2_demo.py` outputs execution trace; archived in `Q2-API-Automation/evidence/`.
+
+#### Technical Implementation & Verified Findings:
+1. **Booking Gateway:** Built a local booking API in FastAPI on port 8001 (`q2_app/main.py`) with Bearer token authorization, booking creation, retrieval, updates, and atomic in-memory state storage.
+2. **Dynamic Chaining & Timezone Normalization:** Automated client creates a synthetic booking, dynamically extracts its booking ID (`bk-xxxxxxxx`), normalizes system time to `Asia/Kolkata` (UTC+05:30) in ISO 8601 format (`YYYY-MM-DDTHH:MM:SS+05:30`), and serializes payload keys deterministically.
+3. **Cryptographic Idempotency Hash Formula:** In `crypto_utils.py`, the idempotency key is computed using a standard SHA-256 cryptographic hash digest over the canonical payload and localized timestamp:
+   ```text
+   combined_string = f"{{raw_payload}}:{{timestamp_str}}"
+   X-Idempotency-Key = hashlib.sha256(combined_string.encode('utf-8')).hexdigest()
+   ```
+4. **Sub-Millisecond Replay Defense:** Dispatched an unauthorized replay with stripped Bearer authorization headers within **0.12ms to 0.24ms** (< 500ms limit). The gateway immediately intercepted and rejected the replay with **HTTP 401 Unauthorized** prior to idempotency cache evaluation.
+5. **Deduplication & Conflict Handling:** Authorized duplicates return cached HTTP 200 with `X-Cache: HIT` without re-processing (update processing count = 1); modified payloads with identical keys are rejected with HTTP 409 Conflict; cross-user key reuse is rejected with HTTP 403 Forbidden.
+6. **Automated Verification:** 10/10 tests passing (`pytest Q2-API-Automation/tests -v`).
 
 ---
+
+<div class="page-break"></div>
 
 ### Q3. Dynamic Shadow DOM Pathfinding & Semantic Prompting
-- **Google Drive Folder Link:** `[Candidate to Insert Q3 Google Drive Link Here]`
-- **Video Walkthrough Link:** `[Candidate to Insert Q3 Video Walkthrough Link Here]`
+
+- **Google Drive Folder Link:** {c_q3_drive}
+- **Video Walkthrough Link:** {c_q3_video}
 - **Folder Contents:** Contains component testbed (`testbed/`), pathfinder script (`shadow_pierce.js`), CoT prompt (`cot_accessibility_prompt.md`), Playwright tests (`tests/`), `requirements.txt`, and `README.md`.
-- **Testbed Architecture:** Engineered multi-tier component testbed (`Q3-Shadow-DOM/testbed/index.html` on port 8002):
-  `main-application#app-root` -> `#shadow-root (closed)` -> `payment-gateway.secure-module` -> `#shadow-root (open)` -> `iframe` -> `<button class="action-trigger" data-qa="uuid-...">Authorize Ledger</button>`.
-- **Closed Shadow DOM Instrumentation:** Implemented an authorized client-side monkey-patch on `Element.prototype.attachShadow` that preserves references to closed shadow roots in an internal WeakMap registry.
-- **Semantic Heuristic Traverser (`shadow_pierce.js`):** Built recursive vanilla JavaScript traverser evaluating candidate elements by accessible role (`button`), inner text matching (`authorize ledger`), and contextual container proximity, ignoring unstable UUID attributes.
-- **7-Stage Chain-of-Thought (CoT) Prompt (`cot_accessibility_prompt.md`):** Designed structured prompt guiding autonomous LLMs through Accessibility Tree Analysis, Shadow Boundary Evaluation, Iframe Origin Assessment, Heuristic Scoring, Action Synthesis, and Self-Correction.
-- **Evidence:** 3 automated Playwright tests passed; screenshots and execution log `q3_execution_log.json` archived in `Q3-Shadow-DOM/evidence/`.
+
+#### Technical Implementation & Verified Findings:
+1. **Testbed Architecture:** Engineered multi-tier component testbed (`Q3-Shadow-DOM/testbed/index.html` on port 8002):
+   `main-application#app-root` -> `#shadow-root (closed)` -> `payment-gateway.secure-module` -> `#shadow-root (open)` -> `iframe` -> `<button class="action-trigger" data-qa="uuid-...">Authorize Ledger</button>`.
+2. **Closed Shadow DOM Instrumentation:** Monkey-patched `Element.prototype.attachShadow` during initialization to preserve references to closed shadow roots in an internal WeakMap registry.
+3. **Semantic Heuristic Traverser (`shadow_pierce.js`):** Built recursive vanilla JavaScript traverser evaluating candidate elements by accessible role (`button`), inner text matching (`authorize ledger`), and contextual container proximity, ignoring unstable UUID attributes.
+4. **Automated Verification:** 3/3 tests passing (`pytest Q3-Shadow-DOM/tests -v`).
+
+#### Raw Vanilla JavaScript Execution String (`shadow_pierce.js`):
+```javascript
+{shadow_js}
+```
+
+#### Advanced Chain-of-Thought (CoT) System Prompt (`cot_accessibility_prompt.md`):
+```markdown
+{cot_prompt}
+```
 
 ---
 
-<div style="page-break-after: always;"></div>
+<div class="page-break"></div>
 """
 
-drive_sec = """
-# Google Drive Local Submission Package Verification
+    # Check social media screenshots
+    social_images = [
+        ("01_linkedin_frugal.png", "Frugal Testing LinkedIn Company Follow"),
+        ("02_linkedin_rupesh.png", "Rupesh Garg (Founder & CEO) LinkedIn Connection"),
+        ("03_linkedin_bharti.png", "Bharti Garg (Leadership) LinkedIn Connection"),
+        ("04_linkedin_bnxt.png", "BuildNexTech LinkedIn Company Follow"),
+        ("05_linkedin_newsletter.png", "Frugal Testing LinkedIn Newsletter Subscription"),
+        ("06_facebook.png", "Frugal Testing Facebook Page Like/Follow"),
+        ("07_instagram.png", "Frugal Testing Instagram Follow"),
+        ("08_youtube.png", "Frugal Testing YouTube Channel Subscription"),
+        ("09_website_frugal.png", "Frugal Testing Official Website Visit"),
+        ("10_website_bnxt.png", "BuildNexTech Official Website Visit")
+    ]
 
-As specified in the submission guidelines, a standalone submission package has been generated in `submission/google_drive/` containing individual question directories:
-
-```text
-submission/google_drive/
-├── Q1/                     # Standalone package for Question 1 (Code, Tests, Evidence, Video Link, requirements.txt)
-├── Q2/                     # Standalone package for Question 2 (Code, Tests, Evidence, Demo, Video Link, requirements.txt)
-├── Q3/                     # Standalone package for Question 3 (Code, Tests, Testbed, Evidence, Video Link, requirements.txt)
-└── GOOGLE_DRIVE_UPLOAD_GUIDE.md  # Detailed upload, sharing permissions, and linking guide
-```
-
-- **Master Google Drive Folder Link:** `[Candidate to Insert Master Google Drive Folder Link Here]`
-- **Candidate Video CV Link (Q23):** `[Candidate to Insert Q23 Video CV Link Here]`
-
-The candidate can directly drag and drop these three folders into their Google Drive, share the folder as *"Anyone with the link can view"*, and provide the URL in the submission portals.
+    social_proof_markdown = ""
+    for filename, label in social_images:
+        fpath = os.path.join('submission/evidence/social_media', filename)
+        if os.path.exists(fpath):
+            social_proof_markdown += f"\n#### {label}\n![{label}](file:///{os.path.abspath(fpath).replace(os.sep, '/')})\n"
+        else:
+            social_proof_markdown += f"""
+#### {label}
+<div class="evidence-box">
+  <strong>[Screenshot Verification Placeholder]</strong><br>
+  Action: {label}<br>
+  Expected file location: <code>submission/evidence/social_media/{filename}</code><br>
+  <em>Status: Candidate to complete social follow and save verification screenshot to the above path before final submission.</em>
+</div>
 """
 
-pb = '\n\n<div style="page-break-after: always;"></div>\n\n'
+    q22_section = f"""
+# Q22. Profile & Technical Portfolio Compilation
 
-parts = [
-    header,
-    q22_info, pb,
-    sec0, pb,
-    sec_a,
-    sec_b, pb,
-    sec_b_audit, pb,
-    q21_article, pb,
-    social_checklist, pb,
-    q23_script, pb,
-    drive_sec
-]
+### 1. Professional Credentials & Portfolio Links
+- **Full Name:** {c_name}
+- **LinkedIn Profile Link:** [{c_linkedin}]({c_linkedin})
+- **Resume Download Link (PDF Format):** [{c_resume}]({c_resume})
+- **Technical Repositories & Profiles:** {c_portfolio}
+- **Outstanding System Projects:** {c_projects}
+- **GitHub Submission Repository:** [{c_github}]({c_github}) ({c_visibility})
+- **Master Google Drive Package Link:** [{c_master_drive}]({c_master_drive})
 
-with open('submission/Master_Submission_Document.md', 'w', encoding='utf-8') as f:
-    f.write(''.join(parts))
+---
 
-print('Master_Submission_Document.md compiled successfully! Length:', len(''.join(parts)), 'characters')
+### 2. Social Engagement Task Proof
+As required by the official assignment (PDF Page 16), screenshots verifying follows, connections, and subscriptions on all 10 official channels are cataloged below:
+
+{social_proof_markdown}
+
+---
+
+<div class="page-break"></div>
+"""
+
+    q23_section = f"""
+# Q23. Video Evaluation Presentation (Video CV)
+
+- **Video Presentation Link (Google Drive / YouTube / Loom):** [{c_q23_video}]({c_q23_video})
+- **Target Duration:** Exactly 2 to 3 minutes.
+- **Delivery Format:** Professional direct-to-camera presentation covering all 4 core prompts.
+
+### Core Prompts Addressed:
+1. **Redefining the Role of an AI-Native Software Engineer:** Transitioning from manual test scripting to designing resilient validation architectures, property-based tests, and independent verification gates.
+2. **Complex Technical Challenge & Undocumented Behaviors:** Engineering non-blocking state pollers for microsecond DOM race conditions under 3000–6000ms latency, and piercing closed Shadow DOM and cross-document iframes using semantic accessibility heuristics.
+3. **Balancing AI Acceleration & Code Safety:** Restricting AI to least-privilege schemas, eliminating unparameterized database operations, and decoupling test generation from implementation ASTs.
+4. **Tackling Technical Ambiguity from First Principles:** Scientific debugging using minimal reproducible sandboxes, runtime telemetry inspection (OpenTelemetry, thread dumps, connection pool metrics), and hypothesis-driven testing.
+
+---
+"""
+
+    # Substitute author in Q21
+    q21_custom = q21.replace("{{candidate_name}}", c_name)
+
+    parts = [
+        cover_section,
+        sec0,
+        "\n\n<div class=\"page-break\"></div>\n\n",
+        sec_a,
+        sec_b,
+        "\n\n<div class=\"page-break\"></div>\n\n",
+        q21_custom,
+        "\n\n<div class=\"page-break\"></div>\n\n",
+        q22_section,
+        q23_section
+    ]
+
+    return ''.join(parts)
+
+def main():
+    config = load_config()
+    master_md = build_master_markdown(config)
+    
+    with open('submission/Master_Submission_Document.md', 'w', encoding='utf-8') as f:
+        f.write(master_md)
+    print("Master_Submission_Document.md written successfully. Length:", len(master_md))
+
+if __name__ == "__main__":
+    main()

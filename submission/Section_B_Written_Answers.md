@@ -5,100 +5,90 @@
 ### Q4. Architectural Critique: The "Hallucinating" Agentic Pipeline
 
 #### 1. Structural Blind Spot & False-Positive Echo Chamber
-Deriving assertions directly from developer source code lacks an independent oracle. The AI treats flawed implementation as ground truth, generating tautological assertions that validate defects (e.g., race conditions, missing auth) with 100% green pass rates, confusing code consistency with correctness.
+The core structural blind spot is lacking an independent specification oracle. Because the AI test generator scans developer code to write its assertions, it benchmarks tests against implementation rather than requirements. When a developer commits code with an architectural flaw (e.g., race conditions or missing constraints), the AI writes assertions validating that defective behavior. Tests pass green with 100% false confidence, creating an echo chamber that silently passes regressions into deployment.
 
-#### 2. Semantic Continuous Validation Gate
-Break this confirmation loop via a decoupled architecture:
-1. **Isolated Specification Ingestion:** Parse domain rules directly from OpenAPI schemas and Jira requirements without AST access.
-2. **Adversarial Dual-Agent Generation:** A Red-Team QA agent generates property-based tests strictly from specifications.
-3. **Mutation Testing Gate:** Inject synthetic mutants (e.g., via Mutmut). If tests pass despite mutated logic, the pipeline fails for inadequate semantic coverage.
-
-*(Word Count: 104 words | Limit: $\le 150$ words)*
+#### 2. Independent Continuous Validation Gate Design
+To prevent this confirmation loop:
+1. **Isolated Specification Ingestion:** Ingest domain requirements directly from OpenAPI contracts or Jira specifications without AST access.
+2. **Dual-Agent Generation:** An independent QA agent generates property-based tests strictly from specifications.
+3. **Mutation Testing Gate:** Inject synthetic mutants into the code (e.g., Mutmut). If tests pass despite mutated logic, the pipeline fails for inadequate semantic coverage.
 
 ---
 
 ### Q5. Log File Analysis: Asynchronous Processing Memory Starvation
 
-#### 1. Root Cause of Crash
-The fatal crash was caused by unhandled asynchronous backpressure triggering V8 heap exhaustion (`FatalProcessOutOfMemory`). When Mongoose disconnected (`Connection closed`), incoming requests continued queueing unresolved promises in the microtask queue inside `/v1/telemetry-processor`. Because microtasks take precedence over I/O and retained lexical scope closures, V8 garbage collection could not reclaim unreachable objects.
+#### 1. True Root Cause of Crash
+The crash log indicates V8 heap exhaustion (`FatalProcessOutOfMemory`). The root cause began with a database disconnection (`MongooseError: Connection closed by server topology`), which triggered unhandled promise rejections. Incoming HTTP requests continued queueing asynchronous microtasks inside `/v1/telemetry-processor`, accumulating 27,450 unresolved microtasks in the event loop backlog. In Node.js, microtasks take precedence over I/O and timers; because these pending promises retained their lexical scope closures in memory, V8 mark-compact garbage collection could not reclaim heap space, resulting in process termination.
 
-#### 2. Why Staging UI Automation Missed It
-Classic functional UI tests execute sequential, low-concurrency user flows with artificial pauses. Staging evaluates isolated happy-path DOM states rather than sustained throughput, never saturating database connection pools. Without load testing or network chaos injection (e.g., simulating database loss under concurrent traffic), backpressure leaks remain undetected.
-
-*(Word Count: 109 words | Limit: $\le 150$ words)*
+#### 2. Why Staging UI Automation Missed This Failure
+Classic UI automation tests execute low-concurrency, sequential workflows on clean staging environments. They evaluate individual happy-path DOM updates rather than sustained throughput, never creating the concurrent connection volume required to saturate database pools. Furthermore, staging tests run against stable databases and do not inject network disconnects under load, allowing backpressure leaks to remain hidden.
 
 ---
 
 ### Q6. AI Code Safety Review & Prompt Refactoring
 
-#### 1. Security Flaw
-The snippet contains a Critical SQL Injection (CWE-89) vulnerability. Unescaped Python f-strings format user input directly into the query string (`f"... created_at = '{user_input_date}'"`). Attackers can inject payloads like `' OR '1'='1' --` or `'; DROP TABLE system_logs; --` to bypass filters or drop tables.
+#### 1. Security Flaw Identification
+The script contains a Critical SQL Injection (CWE-89) vulnerability. The query string uses unescaped Python f-strings to format user input directly (`WHERE created_at = '{user_input_date}'`). An attacker can supply injection payloads (e.g., `' OR '1'='1' --`) to bypass date filters, exfiltrate sensitive audit records, or execute arbitrary SQL statements.
 
-#### 2. Hardened System Prompt
+#### 2. Refactored Developer System Prompt
 ```markdown
-You are a Secure Database Engineer. Generate Python database queries following OWASP standards:
-1. ALWAYS use parameterized query placeholders (%s or ?). NEVER use f-strings or string concatenation.
-2. Pass parameters as a separate tuple to cursor.execute(query, params).
-3. Strictly validate input types (e.g., datetime.date.fromisoformat) prior to query dispatch.
-4. Enforce least-privilege read-only database cursor permissions.
+You are a Secure Database Engineer. Generate Python database access functions:
+1. ALWAYS use parameterized query placeholders (%s or ?). NEVER use f-strings, string formatting, or concatenation to build SQL statements.
+2. Pass parameters as a separate tuple directly to cursor.execute(query, params).
+3. Validate and coerce input types (e.g., parse user_input_date with datetime.date.fromisoformat) before database dispatch.
+4. Enforce least-privilege, read-only database cursor permissions.
 ```
-
-*(Word Count: 107 words | Limit: $\le 150$ words)*
 
 ---
 
 ### Q7. Flaky Test Code Review & Asynchronous Synchronization
 
-#### 1. Technical Failure Root Cause in Cloud CI
-This snippet fails in cloud CI due to three flaws:
-1. **Brittle Sleep:** `Thread.sleep(8000)` fails when resource-constrained CI runners take 9–12s, causing premature checks.
-2. **Instant Check:** `driver.findElements(...).size() > 0` returns immediately without waiting, evaluating to false.
-3. **Destructive Refresh:** `driver.navigate().refresh()` aborts in-flight token exchange handshakes, resetting the authentication session.
+#### 1. Technical Reasons for Cloud CI Failure
+This snippet fails intermittently in cloud CI runners due to three flaws:
+1. **Arbitrary Static Sleep:** `Thread.sleep(8000)` assumes the gateway resolves in 8 seconds. Resource-constrained cloud CI runners under CPU or network throttling often take 9–12 seconds, causing premature element checks.
+2. **Non-Waiting Check:** `driver.findElements(...).size() > 0` returns immediately without waiting for DOM hydration.
+3. **Destructive State Reset:** Calling `driver.navigate().refresh()` aborts in-flight token exchange handshakes, resetting the authentication session.
 
 #### 2. Deterministic Non-Blocking Rewrite
 ```java
 WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
-// Explicitly poll non-blocking until banner mounts and button becomes actionable
+// Non-blocking poll until banner mounts and button is clickable
 wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("auth-success-banner")));
 WebElement proceedBtn = wait.until(ExpectedConditions.elementToBeClickable(By.className("proceed-btn")));
 proceedBtn.click();
 ```
-
-*(Word Count: 98 words | Limit: $\le 150$ words)*
 
 ---
 
 ### Q8. Systems Concurrency & DB Pool Starvation
 
 #### 1. Triage Testing Strategy
-To isolate slow queries versus thread pool saturation:
-1. **Isolated Leak Test:** Execute single-thread transactions and inspect active connections after completion. If connections do not return to zero, an unclosed connection or uncommitted transaction exists.
-2. **Concurrency Ratio Test:** Under 100 concurrent requests, profile database lock tables (`sys.innodb_lock_waits`). If queries execute in $<5\text{ms}$ while threads block for 15s, the bottleneck is thread pool starvation ($T_{\text{gateway}} > C_{\text{pool}}$), not query execution latency.
+To isolate slow queries from thread pool ratio mismatches:
+1. **Isolated Leak Test:** Execute single-thread transactions and inspect active connections after completion. If active connections do not return to zero, an unclosed connection or uncommitted transaction exists.
+2. **Concurrency Ratio Test:** Under 100 concurrent requests, profile database lock tables (`sys.innodb_lock_waits`). If queries execute quickly (<5ms) while application threads block for 15 seconds, the bottleneck is thread pool sizing (gateway threads exceed database pool capacity), not query execution latency.
 
-#### 2. Definitive Infrastructure Metrics
-Inspect HikariCP MBean metrics:
+#### 2. Connection Pool Infrastructure Metrics
+Monitor HikariCP MBean metrics:
 - `ActiveConnections`: Saturated at maximum pool size indicates connection holding.
-- `IdleConnections`: Sustained at 0 confirms total exhaustion.
-- `PendingThreads`: High wait queue confirms thread starvation.
-- `ConnectionLeaseTime`: High duration proves unclosed connection leaks.
-
-*(Word Count: 122 words | Limit: $\le 150$ words)*
+- `IdleConnections`: Sustained at 0 confirms pool exhaustion.
+- `PendingThreads` / `ThreadsAwaitingConnection`: Spiking wait queues confirm thread starvation.
+- `ConnectionLeaseTime`: High duration identifies unclosed connection leaks.
 
 ---
 
 ### Q9. Operational Ambiguity: The CSS Canvas Blank-Out
 
 #### 1. Why Functional Tests Passed Unnoticed
-Functional UI tests validate DOM element presence (`is_present()`) or parse HTML nodes. During CSS-in-JS compilation crashes (e.g., failed theme token resolution), React mounts the DOM successfully, but styles fail to compile. Elements render with zero width/height (`0x0`), collapsed layouts, or `opacity: 0`. Without visual geometry evaluation or uncaught console error checks, functional tests pass falsely.
+Functional tests check DOM element presence in memory or parse HTML strings (`locator.is_present()`). During a CSS-in-JS compilation crash (such as a theme token error), React mounts components into the DOM successfully, but styles fail to compile. Elements render with zero width and height (0x0), collapsed layouts, or `opacity: 0`. Because functional assertions only verify DOM node presence, the test suite reports false passes.
 
 #### 2. Pre-Deployment Validation Gate
-1. **Bounding Box Geometry Assertions:** Assert rendered dimensions in Playwright:
-   `const r = await page.locator('#dashboard-canvas').boundingBox();`
-   `expect(r.width > 300 && r.height > 200).toBeTruthy();`
-2. **Console Telemetry Listeners:** Catch uncaught runtime exceptions via `page.on('pageerror', err)` and fail the build on CSS-in-JS syntax errors.
-3. **Automated Visual Regression:** Compare rendered canvases against golden baselines via pixel-diffing.
-
-*(Word Count: 123 words | Limit: $\le 150$ words)*
+1. **Rendered Geometry Assertions:** Assert rendered visual bounding dimensions in Playwright:
+   ```javascript
+   const box = await page.locator('#dashboard-canvas').boundingBox();
+   expect(box.width > 300 && box.height > 200).toBeTruthy();
+   ```
+2. **Console Telemetry Listeners:** Listen for uncaught runtime exceptions via `page.on('pageerror')` and fail CI on CSS-in-JS syntax errors.
+3. **Visual Regression:** Compare rendered canvases against golden baseline images.
 
 ---
 
@@ -106,62 +96,56 @@ Functional UI tests validate DOM element presence (`is_present()`) or parse HTML
 
 #### 1. External Architectural Boundary Layer
 To contain an autonomous engineering agent:
-1. **Ephemeral Sandboxed Execution:** Run agent tasks inside isolated Docker containers with read-only filesystems, dropped capabilities (`cap-drop=ALL`), and zero host network access.
-2. **Hard Rate-Limiting:** Restrict Git operations via an API proxy to maximum 3 branches and 5 commits per hour. Exceeding limits freezes execution.
-3. **Mandatory Human Sign-Off:** Block automated merging and direct pushes to main; all actions require signed pull requests.
+1. **Ephemeral Sandboxed Execution:** Run agent tasks in isolated containers with read-only filesystems, dropped capabilities (`cap-drop=ALL`), and zero host network access.
+2. **Hard Rate-Limiting:** Restrict Git operations via an API proxy to a maximum of 3 branches and 5 commits per hour. Exceeding limits pauses execution.
+3. **Mandatory Human Review:** Disallow direct pushes to main; all agent modifications must submit pull requests requiring developer approval.
 
-#### 2. Agentic Hallucination Loop Telemetry Parameters
-Monitor real-time health-check metrics:
-- `BranchCreationFrequency`: $>2$ branches/minute triggers immediate circuit breaker trip.
-- `SemanticDiffEntropy`: Repeated modifications oscillating across identical lines.
-- `TestFailureCycleCount`: $>3$ consecutive identical failure states without AST progress indicates an unrecoverable hallucination loop.
-- `TokenConsumptionVelocity`: Anomalous burn ($>50\text{k}$ tokens/minute) triggers automated termination.
-
-*(Word Count: 128 words | Limit: $\le 150$ words)*
+#### 2. Agentic Health-Check Telemetry Parameters
+Monitor real-time metrics:
+- `BranchCreationFrequency`: Flag if more than 2 branches are created per minute.
+- `SemanticDiffEntropy`: Detect repeated modifications oscillating across identical code lines.
+- `TestFailureCycleCount`: Trigger a circuit breaker after 3 consecutive identical failure states without AST progress.
+- `TokenConsumptionVelocity`: Terminate tasks if token burn spikes anomalously.
 
 ---
 
 ### Q11. Test Selection Engines & Code Impact Metrics
 
 #### 1. AST Git Diff Mapping to Execution Paths
-The test selection engine maps code changes to tests:
-1. **AST Parsing:** Parse modified files using language AST parsers to identify changed class and function nodes.
-2. **Call Graph Ingestion:** Cross-reference modified signatures against static and runtime call graphs built from code coverage tracers.
-3. **Targeted Selection:** Execute only test cases exercising the affected execution paths.
+An intelligent Test Selection Engine maps code changes to tests:
+1. **AST Parsing:** Parse modified files into Abstract Syntax Trees to identify changed class and function nodes.
+2. **Call Graph Ingestion:** Cross-reference modified signatures against static and runtime call graphs built from test coverage tracers.
+3. **Targeted Selection:** Execute only the test cases exercising affected execution paths.
 
 #### 2. Preserving Critical Integration Coverage
 To prevent dropping integration coverage:
-1. **Two-Tier Pipeline:** Run AST-selected unit and component tests on pull requests for sub-3-minute feedback.
-2. **High-Risk Overrides:** Trigger full regression runs whenever shared database models, schemas, or API contracts change.
-3. **Asynchronous Nightly Regressions:** Execute 100% full regression suites nightly to catch emergent distributed regressions.
-
-*(Word Count: 114 words | Limit: $\le 150$ words)*
+1. **Two-Tier Pipeline:** Run AST-selected unit and component tests on pull requests for fast feedback under 3 minutes.
+2. **High-Risk Overrides:** Automatically trigger full regression runs when shared database models, schemas, or core API contracts change.
+3. **Nightly Regressions:** Execute 100% full regression suites asynchronously each night to catch emergent system regressions.
 
 ---
 
 ### Q12. Self-Healing Mechanics: Preventing Dangerous Mappings
 
 #### 1. Self-Healing Calculation Failure
-The algorithm relied on unweighted syntactic and visual heuristics, prioritizing CSS classes (`.btn-danger`) and visual proximity over semantic intent. It lacked risk-weighted thresholds, treating destructive actions with the same permissive confidence ($>0.60$) as non-destructive actions. Lacking `#confirm-vault-wipe`, it matched the nearest red button without validating target action semantics.
+The algorithm relied on unweighted syntactic and visual heuristics, prioritizing CSS classes (`.btn-danger`) and visual proximity over semantic intent. It lacked risk-weighted thresholds, treating destructive operations with the same permissive confidence (>0.60) as non-destructive actions. Lacking `#confirm-vault-wipe`, it matched the nearest red button without validating target action semantics.
 
 #### 2. High-Accuracy Confirmation Protocol
-1. **Contextual Neighbor Analysis:** Compare candidate element text against modal headings; require semantic similarity $\ge 0.85$.
+1. **Contextual Neighbor Analysis:** Compare candidate button text against modal headings; require semantic similarity ≥ 0.85.
 2. **Destructive Circuit Breaker:** Strictly forbid self-healing when target actions contain destructive keywords (`wipe`, `delete`, `drop`); require manual developer approval.
 3. **Multimodal Scoring Formula:**
-   $$\text{Score} = 0.5(\text{AccessibleName}) + 0.3(\text{NeighborContext}) + 0.2(\text{DOMPath})$$
-   Require $\text{Score} \ge 0.95$ for autonomous interaction.
-
-*(Word Count: 118 words | Limit: $\le 150$ words)*
+   Score = 0.5(AccessibleName) + 0.3(NeighborContext) + 0.2(DOMPath)
+   Require Score ≥ 0.95 for autonomous interaction.
 
 ---
 
 ### Q13. Model Context Protocol (MCP) Secure Tool Architecture
 
 #### 1. Security Architecture Explanation
-The original definition permitted arbitrary shell execution, risking RCE and container compromise. The hardened schema enforces least privilege:
-1. **Restricted Operation:** Dedicated `read_application_logs` tool replaces shell execution.
+The original definition permitted arbitrary shell command execution, risking remote code execution and unauthorized file access. The hardened schema enforces least privilege:
+1. **Restricted Operation:** A dedicated `read_application_logs` tool replaces shell execution.
 2. **Path Confinement:** Whitelists specific log filenames, preventing directory traversal (`../`).
-3. **Bounded Range:** Clamps lines to 1–200.
+3. **Bounded Line Inspection:** Clamps requested lines between 1 and 200.
 
 #### 2. Hardened MCP Tool Schema
 ```json
@@ -179,16 +163,14 @@ The original definition permitted arbitrary shell execution, risking RCE and con
 }
 ```
 
-*(Word Count: 104 words | Limit: $\le 150$ words)*
-
 ---
 
 ### Q14. Systems Scalability: Handling Massive Triage Spikes
 
 #### 1. Decoupled Ingestion Architecture
-To handle 20,000 parallel payloads within 30 seconds:
-1. **Ingestion Gateway:** Accept requests, offload screenshots/traces to S3 via presigned URLs, and publish metadata to an Apache Kafka broker.
-2. **Decoupled Worker Queue:** Autoscaleable Celery/KEDA consumer workers consume Kafka partitions asynchronously.
+To handle 20,000 parallel test payloads within 30 seconds:
+1. **Ingestion Gateway:** Accept requests, offload large base64 screenshots to S3 via presigned URLs, and publish lightweight metadata to Apache Kafka.
+2. **Decoupled Worker Queue:** Auto-scaling consumer workers process Kafka partitions asynchronously.
 3. **Deduplication Cache:** Redis caches fingerprint hashes of stack traces; identical duplicate crashes are aggregated into a single incident.
 
 #### 2. Downstream Safeguards
@@ -196,27 +178,23 @@ To handle 20,000 parallel payloads within 30 seconds:
 2. **Batch Summarization:** Group similar failure logs into batched LLM prompts rather than individual calls.
 3. **Connection Pooling:** Use PgBouncer connection pooling with bounded statement timeouts to prevent database exhaustion.
 
-*(Word Count: 112 words | Limit: $\le 150$ words)*
-
 ---
 
 ### Q15. Distributed Tracing & Transaction Span Analysis
 
 #### 1. Collapsing Microservice
-The failure occurred in **Inventory Service** (`Span 5: InventoryDB`). The span error reveals `UPDATE stock SET qty = qty - 1 -> ERROR (Lock Wait Timeout Exceeded) (1315ms)`. Held row locks timed out, cascading an HTTP 500 up to the API Gateway.
+The trace indicates the transaction failed in `OrderEngine` at the `InventoryDB` layer (`Span 5`). The span shows `UPDATE stock SET qty = qty - 1 -> ERROR (Lock Wait Timeout Exceeded) (1315ms)`. Held row locks timed out, causing OrderEngine to fail at 1435ms and the API Gateway to return HTTP 500 at 1450ms.
 
 #### 2. Distributed Correlation Tracing
-The API Gateway generates a W3C `traceparent` header containing a unique `trace_id`. Microservices propagate this header across HTTP/gRPC boundaries. Distributed tracing APMs correlate all downstream spans by `trace_id`, reconstructing execution paths and pinpointing latency bottlenecks.
+The API Gateway generates a W3C `traceparent` header containing a unique `trace_id`. Downstream microservices propagate this header across HTTP/gRPC boundaries. Distributed tracing platforms aggregate spans sharing the same `trace_id`, reconstructing the execution tree and pinpointing latency bottlenecks.
 
 #### 3. Triage Notes
 ```text
 Root Cause: Pessimistic row locking on inventory held open during external ledger calls.
-Fix:
-1. Isolate inventory decrements into atomic post-payment transactions.
+Remediation:
+1. Isolate inventory decrements into an atomic transaction after ledger confirmation.
 2. Implement optimistic locking: UPDATE stock SET qty=qty-1, version=version+1 WHERE item_id=? AND version=?
 ```
-
-*(Word Count: 119 words | Limit: $\le 150$ words)*
 
 ---
 
@@ -224,71 +202,66 @@ Fix:
 
 #### 1. Architectural Mistakes
 The developer's conversational refinement failed due to:
-1. **Context Window Degradation:** Iterative trial-and-error added conflicting negative rules (`'still failing'`), polluting attention heads.
+1. **Context Window Degradation:** Iterative trial-and-error added conflicting negative instructions ("that doesn't work"), polluting the prompt context.
 2. **Underspecified Requirements:** Omitted regex dialect, dotAll flags, and nested structure specifications.
 3. **Missing Ground-Truth Exemplars:** Provided no concrete input/output test pairs.
 
 #### 2. High-Fidelity System Prompt
 ```markdown
-You are a Compiler Engineer. Generate an ECMAScript regex to parse multi-line JSON logs:
-- Inputs: ISO timestamp prefix (YYYY-MM-DDTHH:mm:ss.sssZ [LEVEL]) followed by nested JSON payloads.
+You are a Regex Engineer. Generate an ECMAScript regex to parse multi-line JSON logs:
+- Inputs: ISO timestamp prefix (YYYY-MM-DDTHH:mm:ss.sssZ [LEVEL]) followed by nested JSON.
 - Constraints: Use dotAll (s) and non-greedy matching. Output only raw regex and extraction code.
 - Exemplar:
   Input: "2026-11-24T10:00:00Z [INFO] {\"k\": {\"v\": 1}}"
   Pattern: /\{(?:[^{}]|\{[^{}]*\})*\}/s
 ```
 
-*(Word Count: 106 words | Limit: $\le 150$ words)*
-
 ---
 
 ### Q17. Quality Engineering Blueprint: Multi-Layer Testing Allocations
 
 #### 1. Testing Resource Allocation Budget
-For an enterprise healthcare platform ingesting real-time telemetry:
-- **Unit (35%):** Pure math, cryptographic hashing, HIPAA PHI masking.
+For an enterprise healthcare platform ingesting real-time wearable telemetry:
+- **Unit (35%):** Data parsing, algorithmic logic, HIPAA PHI masking.
 - **Contract/Schema (15%):** Pact verification of sensor telemetry payloads.
 - **Integration/API (20%):** Ingestion pipelines, Kafka topics, database writes.
 - **Security/Compliance (15%):** HIPAA audit logging, encryption, RBAC.
-- **Load/Chaos (10%):** Ingestion spikes ($50\text{k}$ events/sec) and node failover.
+- **Load/Chaos (10%):** Ingestion spikes (50k events/sec) and failover resilience.
 - **Visual Regression (5%):** Clinician dashboard UI stability.
 
 #### 2. Non-Overlapping Verification Roles
-- **Unit:** Millisecond isolation tests for core algorithmic logic.
+- **Unit:** Fast isolation tests for core algorithmic logic.
 - **Contract:** Guarantees firmware payload compatibility without deploying backends.
 - **API/Integration:** Validates end-to-end transactional workflows and idempotency.
-- **Security:** Audits regulatory access controls and data sanitization.
+- **Security:** Audits regulatory access controls and data protection.
 - **Chaos:** Validates cluster elasticity, connection pool recovery, and resilience under network partition.
-
-*(Word Count: 118 words | Limit: $\le 150$ words)*
 
 ---
 
 ### Q18. OpenAPI Schema Validation & Boundary Exploitation
 
 #### 1. Boundary-Value Edge Cases & Malicious Inputs
-For the `/api/v1/user/account-provision` POST endpoint:
-- **`corporate_age_bracket` (integer):**
+For the `/api/v1/user/account-provision` POST endpoint with query parameters:
+- **`corporate_age_bracket` (integer, query):**
   - Boundary: `-1`, `0`, `1`, `17`, `18`, `65`, `120`, `121`.
-  - Coercion/Overflow: $2^{63}$, `NaN`, `"25"`, `3.14`, `null`.
-- **`identity_email` (string):**
-  - Boundary: Empty string `""`, max length ($>255$ chars).
-  - Malicious injection: `' OR '1'='1' --`, `<script>alert(1)</script>`, null byte (`%00`).
-  - RFC 5322 compliance: `user+tag@domain.co.in`, missing `@`.
+  - Type-coercion/overflow: 64-bit max integer, `NaN`, `"25"`, `3.14`, empty string.
+- **`identity_email` (string, query):**
+  - Boundary: Empty string, maximum length (>255 chars).
+  - Injection: `' OR '1'='1' --`, `<script>alert(1)</script>`, null bytes (`%00`).
+  - Formatting: Missing `@`, duplicate `@`, invalid domain structures.
 
 #### 2. Input Verification Assertions
 ```python
-# Assert type validation rejecting strings for integer fields
+# Assert type validation rejecting strings for integer query param
 assert resp_age_str.status_code == 422
-assert "Input should be a valid integer" in resp_age_str.text
 
-# Assert business boundary and injection validation
+# Assert business boundary validation
 assert resp_negative_age.status_code in [400, 422]
+
+# Assert injection sanitization
 assert resp_injection.status_code in [400, 422]
 assert "<script>" not in resp_injection.text
 ```
-
-*(Word Count: 116 words | Limit: $\le 150$ words)*
 
 ---
 
@@ -296,38 +269,27 @@ assert "<script>" not in resp_injection.text
 
 #### 1. Architectural Flow & Rules Engine
 The AI-Native Sign-Off Gate automates release governance via policy-as-code:
-1. **Telemetry Ingestion:** Ingest quality metrics from CI/CD, SonarQube, Playwright, Trivy, and Jira.
+1. **Telemetry Ingestion:** Ingest quality metrics from CI test runs, SonarQube, security scanners, and bug trackers.
 2. **Policy Evaluation:** An Open Policy Agent (OPA) engine evaluates metrics against codified gates.
-3. **Automated Verdict:** Emits binary `GO` (promotes canary) or `NO-GO` (triggers automated rollback and alerts).
-
-```mermaid
-flowchart LR
-    CI["Test Metrics"] --> OPA{"OPA Engine"}
-    OPA -- Passed --> Go["GO: Deploy"]
-    OPA -- Breached --> NoGo["NO-GO: Rollback"]
-```
+3. **Automated Verdict:** Emits a binary Go (promotes canary) or No-Go (triggers automated rollback and alerts).
 
 #### 2. Decision Formula
-$$\text{QualityScore} = 0.3(\text{Coverage}) + 0.3(\text{PassRate}) + 0.25(\text{Security}) + 0.15(\text{Defects})$$
-- **Hard Blockers:** Critical CVEs $> 0$, unresolved P0/P1 bugs $> 0$, automated pass rate $< 100\%$.
-- **Advisory:** Coverage between $85\%$ and $90\%$.
-
-*(Word Count: 108 words | Limit: $\le 150$ words)*
+QualityScore = 0.3(Coverage) + 0.3(PassRate) + 0.25(Security) + 0.15(Defects)
+- **Hard Blockers:** Critical security CVEs > 0, unresolved P0 bugs > 0, or automated test pass rate < 100% trigger an immediate No-Go and automated rollback.
+- **Advisory:** Code coverage between 85% and 90%.
 
 ---
 
 ### Q20. Observability Loops: Adaptive Performance Feedback
 
 #### 1. Funneling APM Telemetry into Quality Validation
-Runtime telemetry from production APM agents (Datadog/Prometheus) is harvested continuously:
+Runtime telemetry from production APM agents is harvested continuously:
 1. **Traffic Profiling:** Ingest OpenTelemetry spans to extract real-world endpoint invocation distributions, concurrency peaks, and payload sizes.
-2. **Dynamic Workload Modeling:** Pipeline transforms telemetry into realistic k6 load test scripts, aligning pre-deployment testing with actual user traffic.
+2. **Dynamic Workload Modeling:** Pipeline transforms telemetry into realistic k6 load test scripts, aligning pre-deployment testing with actual user traffic patterns.
 
 #### 2. Adaptive Chaos Engineering Scenario
-During traffic surges, APM detects $70\%$ of traffic hitting `/api/checkout` and payment p99 latency spiking to 850ms.
-The adaptive performance engine detects this pattern, provisions a staging replica, scales checkout traffic to $150\%$ of peak, and injects chaos latency into payment dependencies to verify circuit breaker trip thresholds and graceful fallback before production releases.
-
-*(Word Count: 114 words | Limit: $\le 150$ words)*
+During traffic surges, APM detects 70% of traffic hitting `/api/checkout` and payment p99 latency spiking to 850ms.
+The adaptive performance engine detects this pattern, provisions a staging replica, scales checkout traffic to 150% of peak, and injects chaos latency into payment dependencies to verify circuit breaker trip thresholds and graceful fallback before production releases.
 
 ---
 
@@ -335,24 +297,16 @@ The adaptive performance engine detects this pattern, provisions a staging repli
 
 #### Situation A: The Undocumented Legacy Crash
 - **Selected Preference:** **Choice i**
-- **Engineering Reasoning:** In a business-critical legacy payment module, applying a superficial error-handling wrapper (Choice ii) introduces high risk: it masks underlying state corruption, risks silent double-charging, and creates technical debt. Isolating the module in a local sandbox, analyzing execution logs line-by-line, and identifying the true root cause ensures long-term system stability and transaction integrity.
-
-*(Word Count: 60 words | Limit: $\le 150$ words)*
+- **Engineering Reasoning:** In a business-critical legacy payment module, applying a superficial wrapper risks masking state corruption and double-charging. Isolating the module in a local sandbox, analyzing execution logs, and fixing the true root cause ensures long-term transaction integrity.
 
 #### Situation B: Autonomous AI Agent Alignment Conflicts
 - **Selected Preference:** **Choice i**
-- **Engineering Reasoning:** While high test coverage is valuable, non-standard code architectures that violate team conventions degrade long-term maintainability. Pausing the agent loop to audit prompts and embed strict structural linting rules ensures that generated automation remains readable, debuggable, and compliant with enterprise software engineering standards.
-
-*(Word Count: 51 words | Limit: $\le 150$ words)*
+- **Engineering Reasoning:** While test coverage is valuable, non-standard code architectures that violate team conventions degrade maintainability. Pausing agent generation to enforce team linting and architectural standards ensures that generated code remains readable and debuggable.
 
 #### Situation C: Technical Ambiguity vs. Speed to Market
 - **Selected Preference:** **Choice ii**
-- **Engineering Reasoning:** In fast-moving, highly ambiguous product spaces, extensive upfront modeling (Choice i) risks severe waste when requirements shift daily. Deploying a functional end-to-end prototype structure immediately provides live execution feedback, reveals true technical constraints, and enables rapid iterative refinement with stakeholders.
-
-*(Word Count: 48 words | Limit: $\le 150$ words)*
+- **Engineering Reasoning:** In fast-moving, ambiguous product spaces, extensive upfront modeling risks waste when requirements change. Deploying a functional end-to-end prototype rapidly provides live execution feedback, reveals actual technical constraints, and enables faster iterative refinement.
 
 #### Situation D: The Code-Coverage Metric Divergence
 - **Selected Preference:** **Choice i**
-- **Engineering Reasoning:** A dogmatic 95% statement coverage metric incentivizes superficial tests that assert trivial getters while ignoring critical edge-case failure modes. Proactively challenging the vanity metric and advocating for mutation testing, contract verification, and integration reliability aligns engineering focus with genuine software quality.
-
-*(Word Count: 49 words | Limit: $\le 150$ words)*
+- **Engineering Reasoning:** A rigid 95% statement coverage metric often incentivizes superficial tests on trivial code while missing complex edge cases. Advocating for mutation testing, contract verification, and integration reliability aligns engineering focus with genuine software quality.

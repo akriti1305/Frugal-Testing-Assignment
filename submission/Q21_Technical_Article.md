@@ -1,6 +1,6 @@
 # Architectural Chaos: Engineering Asynchronous Network Interception and Fault-Injection Frameworks inside Playwright CI/CD Pipelines
 
-**Author:** AI-Native Software Quality Engineering Team  
+**Author:** {{candidate_name}}  
 **Domain:** Distributed Systems Quality Engineering, Chaos Testing & Browser Automation  
 **Target Architecture:** Modern Single Page Applications (SPAs), Asynchronous State Machines & Headless Chromium  
 
@@ -8,11 +8,11 @@
 
 ## 1. Executive Summary & The Latency Fragility Paradox
 
-Modern Single Page Applications (SPAs) have evolved from static page renderers into complex client-side runtimes. As frontend architectures increasingly adopt asynchronous micro-frontends, federated GraphQL or REST gateways, and reactive state stores, client-side resilience has become a critical point of operational failure.
+Modern Single Page Applications (SPAs) have evolved from static page renderers into complex client-side runtimes. As frontend architectures increasingly adopt asynchronous micro-frontends, federated REST or GraphQL gateways, and reactive client-side stores, frontend resilience has become a critical point of operational failure.
 
-Traditional continuous integration (CI) test suites frequently fail to detect distributed frontend vulnerabilities. In standard CI pipelines, headless browser runners execute against local test servers on loopback interfaces. Under these idealized low-latency conditions ($\Delta t < 5\text{ms}$), asynchronous race conditions, skeleton loading transitions, DOM detachment traps, and state reconciliation errors remain hidden. Once deployed to production edge networks—where real-world mobile devices traverse variable 4G/5G connections with packet drops and latency spikes ($\Delta t \in [3000\text{ms}, 6000\text{ms}]$)—client applications encounter unexpected rendering shifts and broken interactions.
+Traditional continuous integration (CI) test suites frequently fail to detect distributed frontend vulnerabilities. In standard CI pipelines, headless browser runners execute against local test servers over low-latency loopback interfaces (Δt < 5ms). Under these idealized conditions, asynchronous race conditions, skeleton loading transitions, DOM detachment traps, and state reconciliation errors remain hidden. Once deployed to production edge networks—where mobile devices traverse variable 4G/5G connections with packet drops and latency spikes (Δt between 3000ms and 6000ms)—client applications encounter unexpected rendering shifts and broken interactions.
 
-To prevent production issues, software testing must progress from basic functional assertions to proactive **Architectural Chaos Engineering**. By using low-level Chrome DevTools Protocol hooks through Playwright's native asynchronous network routing engines (`page.route`), engineering teams can inject deterministic network delays, mutate inflight payloads, and test client-side circuit breakers under reproducible, automated conditions.
+To prevent production issues, software testing must progress from basic functional assertions to proactive Architectural Chaos Engineering. By using low-level Chrome DevTools Protocol hooks through Playwright's native asynchronous network routing engines (`page.route`), engineering teams can inject deterministic network delays, mutate inflight payloads, and test client-side circuit breakers under reproducible, automated conditions.
 
 ---
 
@@ -20,35 +20,23 @@ To prevent production issues, software testing must progress from basic function
 
 To understand how network latency creates UI instability, consider an asynchronous state cycle where a user interacts with a dynamic component during an in-flight API request:
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User as User Action
-    participant DOM as Browser DOM / VDOM
-    participant State as Reactive State Store
-    participant Net as Network Interceptor (Playwright)
-    participant API as Remote Microservice
-    
-    User->>DOM: Rapid Click (e.g. Size Selector / Add to Cart)
-    DOM->>State: Dispatch State Transition
-    DOM->>DOM: Mount Skeleton Layout (aria-busy="true")
-    State->>Net: GET /api/products (In-flight fetch)
-    Note over Net: Chaos Injected Latency (3000ms - 6000ms)
-    Net-->>API: Forward delayed request
-    API-->>Net: Return 200 OK + JSON Payload
-    Note over Net: Wire Mutation / Structural Drift Injected
-    Net->>DOM: Fulfill Response & Hydrate UI
-    DOM->>DOM: Unmount Skeletons & Mount Product Cards
-    User->>DOM: Rapid Double-Click (< 100ms)
-    Note over DOM: Target Element Detached / Stale Reference Exception
+```text
+[User Interaction] ---> [Optimistic State Update] ---> [Mount Skeletons (aria-busy="true")]
+                                                                   │
+                                                                   ▼
+[UI Hydration & Product Mount] <--- [Response 200 OK] <--- [In-flight fetch: 3s-6s Latency]
+          │
+          ▼
+[Rapid User Click (<100ms)] ---> [DOM Detachment / StaleElementReferenceException!]
 ```
 
 When client applications render skeleton placeholders while waiting for delayed network responses, the actual product card elements do not yet exist in the DOM. The moment the response fulfills, the DOM engine removes the skeleton placeholders and mounts the hydrated product cards.
 
 If an automation agent or high-velocity user clicks an element during this transition, a microsecond race window emerges:
-$$\Delta t_{\text{interact}} = t_{\text{click}} - t_{\text{skeleton\_unmount}}$$
 
-If $\Delta t_{\text{interact}} < 100\text{ms}$, the browser receives the click dispatch against a node whose parent container is undergoing structural reconciliation. In standard Playwright or Selenium runners, this manifests as an unhandled `StaleElementReferenceException` or `Target element is detached from DOM`. Without specialized asynchronous polling and structural resilience, both automation suites and real users experience interaction failures.
+`Δt_interact = t_click - t_skeleton_unmount`
+
+If Δt_interact < 100ms, the browser receives the click dispatch against a node whose parent container is undergoing structural reconciliation. In standard Playwright or Selenium runners, this manifests as an unhandled `StaleElementReferenceException` or `Target element is detached from DOM`. Without specialized asynchronous polling and structural resilience, both automation suites and real users experience interaction failures.
 
 ---
 
@@ -118,7 +106,7 @@ await page.wait_for_timeout(5000)
 assert await page.is_visible("#product-card")
 ```
 
-Static delays introduce artificial wait times in CI pipelines while remaining unreliable when network latency fluctuates beyond the static threshold. Software testing frameworks should instead enforce **Deterministic Predicate Polling** across state transitions:
+Static delays introduce artificial wait times in CI pipelines while remaining unreliable when network latency fluctuates beyond the static threshold. Software testing frameworks should instead enforce Deterministic Predicate Polling across state transitions:
 
 ```python
 async def poll_custom_dom_state(
@@ -144,7 +132,7 @@ async def poll_custom_dom_state(
 In our FrugalMart test harness, asynchronous state polling verifies the complete lifecycle:
 1. `aria-busy="true"` on the parent product grid container.
 2. Skeletons mount: `document.querySelectorAll('.skeleton-card').length === 8`.
-3. Persistence check: Verify loading state remains active at $t = 1500\text{ms}$ during the injected delay.
+3. Persistence check: Verify loading state remains active at t = 1500ms during the injected delay.
 4. Skeletons unmount: `document.querySelectorAll('.skeleton-card').length === 0`.
 5. Product cards populate: `document.querySelectorAll('.product-card').length === 8`.
 6. Accessibility release: `aria-busy="false"`.
@@ -153,21 +141,27 @@ In our FrugalMart test harness, asynchronous state polling verifies the complete
 
 ## 5. Client-Side Circuit Breaker Recovery Architecture
 
-When an asynchronous network call fails or returns corrupted payloads, unhardened frontend architectures can freeze or enter infinite loading loops. Modern frontends benefit from wrapping network clients within a stateful **Circuit Breaker Pattern**:
+When an asynchronous network call fails or returns corrupted payloads, unhardened frontend architectures can freeze or enter infinite loading loops. Modern frontends benefit from wrapping network clients within a stateful Circuit Breaker Pattern:
 
-```mermaid
-stateDiagram-v2
-    [*] --> CLOSED
-    CLOSED --> OPEN : Failure Threshold Breached (Consecutive Errors >= 3)
-    OPEN --> HALF_OPEN : Recovery Timeout Elapsed (Reset Timer >= 5000ms)
-    HALF_OPEN --> CLOSED : Probe Request Succeeds (Health Restored)
-    HALF_OPEN --> OPEN : Probe Request Fails (Trip Circuit Again)
+```text
+  [Normal Requests]
+         │
+         ▼
+     ┌────────┐   >= 3 Consecutive Failures   ┌────────┐
+     │ CLOSED │ ────────────────────────────> │  OPEN  │ (Blocks network requests;
+     └────────┘                               └────────┘  renders error banner)
+         ▲                                         │
+         │ Single probe request succeeds           │ Cooldown >= 5000ms
+         │                                         ▼
+         └─────────────────────────────────── ┌───────────┐
+                                              │ HALF_OPEN │
+                                              └───────────┘
 ```
 
-### Circuit Breaker Formalization
-The state machine transition function $\delta(S, e)$ is defined over states $S \in \{\text{CLOSED}, \text{OPEN}, \text{HALF\_OPEN}\}$:
-$$\delta(\text{CLOSED}, \text{fail}) = \begin{cases} \text{OPEN}, & \text{if } N_{\text{fail}} \ge K_{\text{thresh}} \\ \text{CLOSED}, & \text{otherwise} \end{cases}$$
-$$\delta(\text{OPEN}, t) = \begin{cases} \text{HALF\_OPEN}, & \text{if } (t - t_{\text{trip}}) \ge T_{\text{cooldown}} \\ \text{OPEN}, & \text{otherwise} \end{cases}$$
+### Circuit Breaker State Rules
+- **CLOSED to OPEN:** Tripped when consecutive network errors reach the failure threshold (N_fail >= 3).
+- **OPEN to HALF_OPEN:** Automatically transitions after the cooldown reset timer elapses (t_elapsed >= 5000ms).
+- **HALF_OPEN to CLOSED:** Successfully resets upon receiving a valid probe response. If the probe fails, the circuit re-opens immediately.
 
 ### Empirical Verification from Test Execution
 In our automated test harness (`test_04_circuit_breaker_recovery`):
@@ -190,7 +184,7 @@ Implementing asynchronous chaos engineering inside our Playwright test harness p
 | **Endpoint Outage** | 3x HTTP 500 Errors | Unresponsive UI | Circuit breaker trips to OPEN; accessible error banner shown |
 
 ### Practical Recommendations for CI/CD Chaos Automation
-1. **Simulate Real Latencies:** Inject randomized network delays ($3\text{s}-6\text{s}$) in integration test tiers.
+1. **Simulate Real Latencies:** Inject randomized network delays (3s to 6s) in integration test tiers.
 2. **Verify Accessibility States:** Assert `aria-busy` and `role="alert"` states to ensure screen-reader safety under network delays.
 3. **Validate Incoming Payloads:** Frontend stores must validate incoming API schemas before committing state updates.
 4. **Use Deterministic Polling:** Eliminate static `sleep()` calls across the test codebase.

@@ -16,10 +16,10 @@ This checklist tracks every question, technical constraint, deliverable, score a
 | **Section A: Q2** | Cryptographic API Chaining & Idempotency Testing | Q2.1 – Q2.4 | 4 Points | FastAPI booking gateway, SHA-256 hash keying, Replay attack test (<500ms; measured 0.12-0.24ms), 10 automated tests, Demo script | **100% Complete (10/10 Passed)** |
 | **Section A: Q3** | Dynamic Shadow DOM Pathfinding & Semantic Prompting | Q3.1 – Q3.2 | 1 Point | Nested closed/open Shadow DOM piercing script, accessibility tree CoT system prompt, local testbed & tests | **100% Complete (3/3 Passed)** |
 | **Section B** | Core Competencies, AI Reasoning & Scenarios | Q4 – Q20 | 70 Points (14 × 5 pts) | 17 technical scenario answers + 4 behavioral decisions (strictly $\le 150$ words each) | **100% Complete (21/21 Audited)** |
-| **Q21** | Professional Technical Article | Q21 | 5 Points | 750–1500 word engineering article (1,403 words) with real architectural trade-offs | **100% Complete** |
+| **Q21** | Professional Technical Article | Q21 | 5 Points | 750–1500 word engineering article (1,323 words) with real architectural trade-offs | **100% Complete** |
 | **Q22** | Profile & Technical Portfolio Compilation | Q22.1 – Q22.2 | Prerequisite & Compliance | Structured candidate profile, repository links, 10-channel social media engagement checklist | **Ready for Candidate Review** |
 | **Q23** | Video Evaluation Presentation (Video CV) | Q23 | 5 Points | 2–3 minute video presentation script addressing all 4 official prompts (`submission/video_guides/Q23_Personal_Video_Script.md`) | **Script Ready for Recording** |
-| **Master Doc** | Final Unified PDF Submission | All | Evaluation Prerequisite | Unified master document and draft PDF (`submission/Name_of_Candidate_CollegeName_Roll_Number_DRAFT.pdf`) | **100% Compiled (473 KB)** |
+| **Master Doc** | Final Unified PDF Submission | All | Evaluation Prerequisite | Unified master document and draft PDF (`submission/Name_of_Candidate_CollegeName_Roll_Number_DRAFT.pdf`, 27 pages) | **100% Compiled (648 KB)** |
 
 ---
 
@@ -68,7 +68,7 @@ Every submission must include four distinct video recordings:
 ## 4. Section B: Core Competencies, AI Reasoning & Scenarios (70 Points)
 
 - **Mandatory Constraint:** Maximum 150 words per question / scenario.
-- **Audit Verification:** All 21 items audited in `submission/Section_B_Word_Count_Audit.md` — **100% PASSED** (ranges from 48 to 128 words).
+- **Audit Verification:** All 21 items audited in `submission/Section_B_Word_Count_Audit.md` — **100% PASSED** (ranges from 40 to 149 words).
 
 | ID | Title / Scenario | Marks | Word Count | Status |
 | :--- | :--- | :---: | :---: | :---: |
@@ -98,7 +98,7 @@ Every submission must include four distinct video recordings:
 
 ## 5. Q21: Professional Technical Article (5 Points)
 - [x] **Selected Topic:** Topic A — *Architectural Chaos: Engineering Asynchronous Network Interception and Fault-Injection Frameworks inside Playwright CI/CD Pipelines*.
-- [x] **Word Count:** 1,403 words (Strictly between 750 and 1,500 words).
+- [x] **Word Count:** 1,323 words (Strictly between 750 and 1,500 words).
 - [x] **Content:** Natural engineering voice, Playwright code snippet, 8 product/skeleton baseline, Mermaid sequence and state diagrams, mathematical formalization, 5 practical CI/CD recommendations.
 
 ---
@@ -117,6 +117,6 @@ Every submission must include four distinct video recordings:
 
 ## 8. Google Drive Local Packages & File Naming
 - [x] Standalone folders in `submission/google_drive/Q1`, `Q2`, `Q3` each equipped with `requirements.txt`, code, tests, documentation, and evidence.
-- [x] Master submission markdown dossier compiled: `submission/Master_Submission_Document.md` (65.3 KB).
-- [x] Draft PDF generated via Playwright Chromium: `submission/Name_of_Candidate_CollegeName_Roll_Number_DRAFT.pdf` (473 KB).
+- [x] Master submission markdown dossier compiled: `submission/Master_Submission_Document.md` (61.8 KB).
+- [x] Draft PDF generated via Playwright Chromium: `submission/Name_of_Candidate_CollegeName_Roll_Number_DRAFT.pdf` (648 KB, 27 pages).
 - [ ] **Final PDF Naming Convention:** Rename to `<Name_of_Candidate>_<CollegeName>_<Roll_Number>.pdf` before submission.
