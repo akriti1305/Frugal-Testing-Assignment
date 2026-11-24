@@ -22,22 +22,27 @@ This repository hosts practical engineering implementations and test automation 
 
 ```text
 Frugal-Testing-Assignment/
-├── .gitignore               # Environment, cache, credential, and artifact exclusions
-├── .venv/                    # Isolated Python 3.14 virtual environment (gitignored)
-├── requirements.txt          # Verified dependency manifest
-├── README.md                 # Project architecture, environment, and setup guide
+├── .gitignore                   # Environment, cache, credential, and artifact exclusions
+├── .venv/                        # Isolated Python 3.14 virtual environment (gitignored)
+├── requirements.txt              # Verified dependency manifest
+├── README.md                     # Project architecture, environment, and setup guide
 │
-├── Q1-UI-Automation/         # [Pending Implementation]
-│   └── .gitkeep              # UI race conditions, state polling, circuit breaker, cart mutator
+├── Q1-UI-Automation/             # [Sandbox Built & Verified — Full Automation Pending]
+│   ├── app/                      # FrugalMart fashion marketplace application
+│   │   ├── main.py               # FastAPI backend & state store
+│   │   └── static/               # HTML5, CSS3, modular JS & SVG assets
+│   ├── tests/                    # Playwright smoke & sanity test suite
+│   ├── evidence/                 # UI screenshots and verification captures
+│   └── README.md                 # Detailed Q1 architecture & testbed documentation
 │
-├── Q2-API-Automation/        # [Pending Implementation]
-│   └── .gitkeep              # Stateful API chaining, SHA-256 idempotency keying, auth pivot testing
+├── Q2-API-Automation/            # [Pending Implementation]
+│   └── .gitkeep                  # Stateful API chaining, SHA-256 idempotency keying, auth pivot testing
 │
-├── Q3-Shadow-DOM/            # [Pending Implementation]
-│   └── .gitkeep              # Closed Shadow DOM piercing script & accessibility tree CoT system prompt
+├── Q3-Shadow-DOM/                # [Pending Implementation]
+│   └── .gitkeep                  # Closed Shadow DOM piercing script & accessibility tree CoT system prompt
 │
-└── evidence/                 # [Pending Implementation]
-    └── .gitkeep              # Terminal execution logs, verification snapshots, and walkthrough artifacts
+└── evidence/                     # [Evidence Archive]
+    └── q1/                       # FrugalMart catalog, cart, and structural drift captures
 ```
 
 ---
@@ -46,55 +51,31 @@ Frugal-Testing-Assignment/
 
 | Module | Focus Area | Technology | Status |
 | :--- | :--- | :--- | :--- |
-| **Q1** | UI Race Conditions & Multi-Modal Visual Regressions | Python, Playwright, Async State Polling | **Pending Implementation** |
+| **Q1** | UI Race Conditions & Multi-Modal Visual Regressions | Python, Playwright, FastAPI, Vanilla JS | **Sandbox Built & Verified** *(Automation Pending)* |
 | **Q2** | Cryptographic API Chaining & Idempotency Testing | Python, FastAPI, Requests, Pytest, Cryptography | **Pending Implementation** |
 | **Q3** | Dynamic Shadow DOM Pathfinding & Semantic Prompting | Vanilla JavaScript, Non-Visual Accessibility Tree Prompts | **Pending Implementation** |
-| **Evidence** | Run Logs, Execution Output, Walkthrough Proofs | Execution Logs, Screenshots, Artifact Records | **Pending Implementation** |
+| **Evidence** | Run Logs, Execution Output, Walkthrough Proofs | Execution Logs, Screenshots, Artifact Records | **Q1 Evidence Captured** |
 
 ---
 
-## Environment Setup Instructions
+## Quick Start: Running the FrugalMart Sandbox
 
-### 1. Prerequisites
-Ensure Python 3.14+ and Node.js v24+ are available on your system PATH:
+### 1. Activate Virtual Environment
 ```powershell
-python --version
-node --version
-```
-
-### 2. Virtual Environment Setup
-Clone the repository and initialize the isolated virtual environment:
-```powershell
-git clone https://github.com/akriti1305/Frugal-Testing-Assignment.git
-cd Frugal-Testing-Assignment
-
-# Create virtual environment
-python -m venv .venv
-
-# Activate virtual environment
 # On Windows (PowerShell):
 .\.venv\Scripts\Activate.ps1
-# On Windows (Command Prompt):
-.\.venv\Scripts\activate.bat
-# On macOS / Linux:
-source .venv/bin/activate
 ```
 
-### 3. Install Verified Dependencies
+### 2. Start the Local Server
 ```powershell
-pip install -r requirements.txt
+python -m uvicorn Q1-UI-Automation.app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
+Navigate to `http://127.0.0.1:8000` to interact with FrugalMart.  
+To test controlled structural drift mode, visit `http://127.0.0.1:8000/?drift=true`.
 
-### 4. Install Playwright Browsers
-Download the required Playwright Chromium browser binary:
+### 3. Run Q1 Smoke Verification Suite
 ```powershell
-playwright install chromium
-```
-
-### 5. Verification Test
-Confirm that all core packages and the headless Chromium browser launch successfully:
-```powershell
-python -c "import playwright, fastapi, uvicorn, requests, pytest; from playwright.sync_api import sync_playwright; p = sync_playwright().start(); b = p.chromium.launch(headless=True); print('Setup Verified: Headless Chromium launched successfully'); b.close(); p.stop()"
+pytest Q1-UI-Automation/tests/test_sandbox_smoke.py -v -s
 ```
 
 ---
