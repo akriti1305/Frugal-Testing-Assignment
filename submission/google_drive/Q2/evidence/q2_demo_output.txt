@@ -2,25 +2,25 @@
 >>> EXECUTING REPLAY DEMONSTRATION ITERATION #1 of 3 <<<
 --------------------------------------------------------------------------------
 STEP 1: Authenticating with local gateway (/auth/token)...
-  [+] Status: 200 OK (5.53ms)
-  [+] Bearer Token Issued: ft_sec_...e8c5
+  [+] Status: 200 OK (6.42ms)
+  [+] Bearer Token Issued: ft_sec_...0502
 
 STEP 2: Submitting POST /booking to create resource instance...
   [+] Status: 201 Created
   [+] Initial Booking Amount: ₹28,000
 
 STEP 3: Dynamically capturing resource ID from response payload...
-  [+] Extracted Booking ID: 'bk-0ed7dfe1' (Dynamic, no hardcoding)
+  [+] Extracted Booking ID: 'bk-e53fba42' (Dynamic, no hardcoding)
 
 STEP 4: Preparing raw update payload & computing SHA-256 X-Idempotency-Key...
   [+] Raw JSON Body (212 bytes): {"customer_name":"Kavita Verma (Iteration 1) - VIP Platinum","room_type":"Imperial Presidential Palace Suite","booking_amount":65000,"additional_needs":"Private chef, VIP airport limousine, champagne on arrival"}
-  [+] Localized Timestamp: 2026-11-24T15:54:22.132707+05:30 (Asia/Kolkata UTC+05:30)
+  [+] Localized Timestamp: 2026-11-26T02:36:03.921607+05:30 (Asia/Kolkata UTC+05:30)
   [+] Preimage String: '{"customer_name":"Kavita Verma (Iteration 1) - VIP Platinum"...'
-  [+] SHA-256 Digest: c06d7d6652f6fde2e844ec2c43128fbd1774f926bf14a5e6b55833a61903f9ed
+  [+] SHA-256 Digest: c3fed1697ff2c6132a14e3beb622b509f4b9b1e5d4bd85a12ed32347bf7545cf
   [*] Note: SHA-256 is an integrity digest, NOT authentication proof!
 
-STEP 5: Sending Authenticated PUT /booking/bk-0ed7dfe1 with token + key...
-  [+] Status: 200 OK (Elapsed: 13.47ms)
+STEP 5: Sending Authenticated PUT /booking/bk-e53fba42 with token + key...
+  [+] Status: 200 OK (Elapsed: 10.44ms)
   [+] Server Cache Status: MISS-MUTATED
   [+] Updated Room Type: Imperial Presidential Palace Suite
   [+] Mutation Processing Count: 1
@@ -28,9 +28,9 @@ STEP 5: Sending Authenticated PUT /booking/bk-0ed7dfe1 with token + key...
 STEP 6: Executing The Security Pivot — Immediate replay with token STRIPPED...
 
 STEP 7: High-Resolution Monotonic Replay Timing:
-  [+] Interval between PUT 1 completion & Replay initiation: 0.04 ms
-  [+] Constraint Check: 0.04 ms < 500.0 ms -> PASS (Within Window)
-  [+] Total Replay HTTP Roundtrip: 4.68 ms
+  [+] Interval between PUT 1 completion & Replay initiation: 0.87 ms
+  [+] Constraint Check: 0.87 ms < 500.0 ms -> PASS (Within Window)
+  [+] Total Replay HTTP Roundtrip: 12.01 ms
 
 STEP 8: Evaluating Backend Security Gate Response...
   [+] Replay Response Status: 401 Unauthorized
@@ -46,25 +46,25 @@ STEP 9: Final Security & Data Integrity Audit:
 >>> EXECUTING REPLAY DEMONSTRATION ITERATION #2 of 3 <<<
 --------------------------------------------------------------------------------
 STEP 1: Authenticating with local gateway (/auth/token)...
-  [+] Status: 200 OK (5.98ms)
-  [+] Bearer Token Issued: ft_sec_...9f9b
+  [+] Status: 200 OK (10.62ms)
+  [+] Bearer Token Issued: ft_sec_...62fd
 
 STEP 2: Submitting POST /booking to create resource instance...
   [+] Status: 201 Created
   [+] Initial Booking Amount: ₹28,000
 
 STEP 3: Dynamically capturing resource ID from response payload...
-  [+] Extracted Booking ID: 'bk-408ebd8c' (Dynamic, no hardcoding)
+  [+] Extracted Booking ID: 'bk-31da2e2f' (Dynamic, no hardcoding)
 
 STEP 4: Preparing raw update payload & computing SHA-256 X-Idempotency-Key...
   [+] Raw JSON Body (212 bytes): {"customer_name":"Kavita Verma (Iteration 2) - VIP Platinum","room_type":"Imperial Presidential Palace Suite","booking_amount":65000,"additional_needs":"Private chef, VIP airport limousine, champagne on arrival"}
-  [+] Localized Timestamp: 2026-11-24T15:54:22.168581+05:30 (Asia/Kolkata UTC+05:30)
+  [+] Localized Timestamp: 2026-11-26T02:36:03.986280+05:30 (Asia/Kolkata UTC+05:30)
   [+] Preimage String: '{"customer_name":"Kavita Verma (Iteration 2) - VIP Platinum"...'
-  [+] SHA-256 Digest: d22384ea85588581c7f13ac96e5b17c5aab7045bcf92125813e6608ec8491487
+  [+] SHA-256 Digest: 4133f89d9ac04b8a52c38f6b8fcd270e386ac9c7b1def793acf5e41d4b562b2a
   [*] Note: SHA-256 is an integrity digest, NOT authentication proof!
 
-STEP 5: Sending Authenticated PUT /booking/bk-408ebd8c with token + key...
-  [+] Status: 200 OK (Elapsed: 5.80ms)
+STEP 5: Sending Authenticated PUT /booking/bk-31da2e2f with token + key...
+  [+] Status: 200 OK (Elapsed: 4.68ms)
   [+] Server Cache Status: MISS-MUTATED
   [+] Updated Room Type: Imperial Presidential Palace Suite
   [+] Mutation Processing Count: 1
@@ -72,9 +72,9 @@ STEP 5: Sending Authenticated PUT /booking/bk-408ebd8c with token + key...
 STEP 6: Executing The Security Pivot — Immediate replay with token STRIPPED...
 
 STEP 7: High-Resolution Monotonic Replay Timing:
-  [+] Interval between PUT 1 completion & Replay initiation: 0.08 ms
-  [+] Constraint Check: 0.08 ms < 500.0 ms -> PASS (Within Window)
-  [+] Total Replay HTTP Roundtrip: 4.86 ms
+  [+] Interval between PUT 1 completion & Replay initiation: 0.87 ms
+  [+] Constraint Check: 0.87 ms < 500.0 ms -> PASS (Within Window)
+  [+] Total Replay HTTP Roundtrip: 16.01 ms
 
 STEP 8: Evaluating Backend Security Gate Response...
   [+] Replay Response Status: 401 Unauthorized
@@ -90,25 +90,25 @@ STEP 9: Final Security & Data Integrity Audit:
 >>> EXECUTING REPLAY DEMONSTRATION ITERATION #3 of 3 <<<
 --------------------------------------------------------------------------------
 STEP 1: Authenticating with local gateway (/auth/token)...
-  [+] Status: 200 OK (5.42ms)
-  [+] Bearer Token Issued: ft_sec_...7c41
+  [+] Status: 200 OK (8.44ms)
+  [+] Bearer Token Issued: ft_sec_...a6ce
 
 STEP 2: Submitting POST /booking to create resource instance...
   [+] Status: 201 Created
   [+] Initial Booking Amount: ₹28,000
 
 STEP 3: Dynamically capturing resource ID from response payload...
-  [+] Extracted Booking ID: 'bk-a612eb0c' (Dynamic, no hardcoding)
+  [+] Extracted Booking ID: 'bk-41e54725' (Dynamic, no hardcoding)
 
 STEP 4: Preparing raw update payload & computing SHA-256 X-Idempotency-Key...
   [+] Raw JSON Body (212 bytes): {"customer_name":"Kavita Verma (Iteration 3) - VIP Platinum","room_type":"Imperial Presidential Palace Suite","booking_amount":65000,"additional_needs":"Private chef, VIP airport limousine, champagne on arrival"}
-  [+] Localized Timestamp: 2026-11-24T15:54:22.196195+05:30 (Asia/Kolkata UTC+05:30)
+  [+] Localized Timestamp: 2026-11-26T02:36:04.042111+05:30 (Asia/Kolkata UTC+05:30)
   [+] Preimage String: '{"customer_name":"Kavita Verma (Iteration 3) - VIP Platinum"...'
-  [+] SHA-256 Digest: 2eb08bf33bb7f1033bd85141cf8f30a18f4d9faedbfa003e2c83a8c5a9eb164b
+  [+] SHA-256 Digest: 47e44dbc81175f0adff7ce152fd756f1ff6ba49439bcc8e491bacd80d52f0bd1
   [*] Note: SHA-256 is an integrity digest, NOT authentication proof!
 
-STEP 5: Sending Authenticated PUT /booking/bk-a612eb0c with token + key...
-  [+] Status: 200 OK (Elapsed: 4.99ms)
+STEP 5: Sending Authenticated PUT /booking/bk-41e54725 with token + key...
+  [+] Status: 200 OK (Elapsed: 8.70ms)
   [+] Server Cache Status: MISS-MUTATED
   [+] Updated Room Type: Imperial Presidential Palace Suite
   [+] Mutation Processing Count: 1
@@ -116,9 +116,9 @@ STEP 5: Sending Authenticated PUT /booking/bk-a612eb0c with token + key...
 STEP 6: Executing The Security Pivot — Immediate replay with token STRIPPED...
 
 STEP 7: High-Resolution Monotonic Replay Timing:
-  [+] Interval between PUT 1 completion & Replay initiation: 0.10 ms
-  [+] Constraint Check: 0.10 ms < 500.0 ms -> PASS (Within Window)
-  [+] Total Replay HTTP Roundtrip: 4.20 ms
+  [+] Interval between PUT 1 completion & Replay initiation: 0.49 ms
+  [+] Constraint Check: 0.49 ms < 500.0 ms -> PASS (Within Window)
+  [+] Total Replay HTTP Roundtrip: 13.08 ms
 
 STEP 8: Evaluating Backend Security Gate Response...
   [+] Replay Response Status: 401 Unauthorized

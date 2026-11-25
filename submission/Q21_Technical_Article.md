@@ -147,11 +147,11 @@ When an asynchronous network call fails or returns corrupted payloads, unhardene
   [Normal Requests]
          │
          ▼
-     ┌────────┐   >= 3 Consecutive Failures   ┌────────┐
-     │ CLOSED │ ────────────────────────────> │  OPEN  │ (Blocks network requests;
-     └────────┘                               └────────┘  renders error banner)
+     ┌────────┐   Failure Threshold Reached   ┌────────┐
+     │ CLOSED │ ────────────────────────────> │  OPEN  │ (Blocks stale/failing retry storm;
+     └────────┘                               └────────┘  triggers diagnostic recovery)
          ▲                                         │
-         │ Single probe request succeeds           │ Cooldown >= 5000ms
+         │ Fresh element / probe succeeds          │ Recovery Cooldown Elapsed (e.g., 150ms)
          │                                         ▼
          └─────────────────────────────────── ┌───────────┐
                                               │ HALF_OPEN │
@@ -159,29 +159,27 @@ When an asynchronous network call fails or returns corrupted payloads, unhardene
 ```
 
 ### Circuit Breaker State Rules
-- **CLOSED to OPEN:** Tripped when consecutive network errors reach the failure threshold (N_fail >= 3).
-- **OPEN to HALF_OPEN:** Automatically transitions after the cooldown reset timer elapses (t_elapsed >= 5000ms).
-- **HALF_OPEN to CLOSED:** Successfully resets upon receiving a valid probe response. If the probe fails, the circuit re-opens immediately.
+- **CLOSED to OPEN:** Tripped when transient interaction or network failures reach the configured threshold (`failure_threshold >= 1` for DOM detachment traps).
+- **OPEN to HALF_OPEN:** Automatically transitions after `recovery_timeout` elapses, re-resolving a fresh DOM reference or sending a single probe request.
+- **HALF_OPEN to CLOSED:** Resets cleanly once the recovery action succeeds; if failures persist up to `max_retries` or `overall_timeout`, it raises a bounded circuit-open failure instead of spinning indefinitely.
 
-### Empirical Verification from Test Execution
-In our automated test harness (`test_04_circuit_breaker_recovery`):
-- Under baseline conditions, the circuit operates in `CLOSED` mode.
-- Injected server errors tripped the circuit to `OPEN` after 3 consecutive failures.
-- In-flight requests during `OPEN` state were rejected client-side without sending network traffic, rendering an accessible `#cart-error-banner`.
-- After a 5000ms cooldown, the circuit transitioned to `HALF_OPEN`. A successful probe request reconciled the cart and restored the system to `CLOSED`.
+### Empirical Verification from Our Automated Test Suite
+In our verified Playwright harness (`Q1-UI-Automation/tests/`):
+- **DOM Detachment Recovery (`test_q1_latency_state_polling_race_and_recovery`):** Under `3,000–6,000 ms` API latency and structural drift, double-clicking a stale element within `< 100 ms` of skeleton removal reliably tripped `CircuitBreaker` (`failure_threshold=1`, `recovery_timeout=0.15 s`) from `CLOSED` to `OPEN`, re-queried a fresh DOM handle in `HALF_OPEN`, and returned to `CLOSED` with `Size: M` verified in the cart.
+- **Wire Corruption Guard (`test_cart_fractional_quantity_corruption` & `test_cart_mismatched_price_corruption`):** Mutating `PUT /quantity` responses on the wire to `quantity = 2.5` or `total = 99999` triggered `validateCartPayload()`, mounting `#cart-error-banner` (`role="alert"`) while preserving the prior valid UI cart (`qty=1`, `₹2,499`) until manual **Reconcile Cart** synchronization.
 
 ---
 
-## 6. Empirical Findings & Engineering Recommendations
+## 6. Empirical Findings & Architectural Trade-Offs
 
-Implementing asynchronous chaos engineering inside our Playwright test harness produced actionable benchmarks:
+Evaluating asynchronous fault injection inside our Playwright test harness highlights concrete architectural outcomes across failure modes:
 
-| Test Scenario | Injected Condition | Baseline Frontend Reaction | Frontend with Circuit Breaker & Polling |
+| Test Scenario | Injected Condition | Unhardened Frontend Reaction | Hardened Polling & Validation Outcome |
 | :--- | :--- | :--- | :--- |
-| **Jitter Latency** | 3000ms–6000ms Delay | Race condition on rapid clicks | Poller waits for state transitions; 100% reliable interaction |
-| **Structural Drift** | DOM Re-render on Load | Target element detached exception | Poller re-evaluates element handle; interaction succeeds |
-| **Wire Corruption** | Floating Qty (2.5) | Broken cart total calculation | Client validator rejects payload; reverts to cached state |
-| **Endpoint Outage** | 3x HTTP 500 Errors | Unresponsive UI | Circuit breaker trips to OPEN; accessible error banner shown |
+| **Jitter Latency** | 3000ms–6000ms Delay | Race condition on rapid clicks | `AsyncDOMStatePoller` waits for `aria-busy` & card mount |
+| **Structural Drift** | DOM Re-render on Load | Unhandled element detached exception | `CircuitBreaker` re-queries fresh handle in `HALF_OPEN` |
+| **Wire Corruption** | Fractional Qty (`2.5`) / Price (`99999`) | Corrupt cart total calculation | Client validator rejects payload; preserves valid UI state |
+| **Persistent Failure** | Repeated DOM Detachment | Infinite retry loop or timeout hang | `CircuitBreaker` trips to `OPEN` and enforces `max_retries` |
 
 ### Practical Recommendations for CI/CD Chaos Automation
 1. **Simulate Real Latencies:** Inject randomized network delays (3s to 6s) in integration test tiers.

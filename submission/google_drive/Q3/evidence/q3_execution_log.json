@@ -5,7 +5,7 @@
     {
       "test_case": "nested_shadow_dom_pathfinding_and_ledger_authorization",
       "semantic_text": "Authorize Ledger",
-      "detected_uuid": "uuid-91eef04c-253a-42e3-bcfd-70bd9a7e6ab7",
+      "detected_uuid": "uuid-47ddaece-b216-44c1-9930-4792f3ce1a28",
       "role": "button",
       "status": "PASSED"
     },
@@ -13,9 +13,9 @@
       "test_case": "dynamic_uuid_resilience_across_page_refreshes",
       "refreshes_executed": 3,
       "unique_uuids_captured": [
-        "uuid-5fbf6e98-44c5-4d7f-8de3-375266679566",
-        "uuid-307c7ea2-0bee-4c3d-bb4b-cd3a3c0aab42",
-        "uuid-cbc803c5-4982-4915-9fee-c16ab8d6f62c"
+        "uuid-a9a5f59f-7b9d-410b-8130-32f5785f0bae",
+        "uuid-9bd38b84-aadc-44db-8678-ccb54df40e7e",
+        "uuid-362dfea0-c2f9-4bee-9381-f000f84e04b1"
       ],
       "all_unique": true,
       "pathfinding_success_rate": "100%",
