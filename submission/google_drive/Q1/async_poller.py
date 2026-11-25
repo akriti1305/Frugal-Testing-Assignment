@@ -94,6 +94,7 @@ class AsyncDOMStatePoller:
         self,
         page: Page,
         timeout_seconds: float = 12.0,
+        button_selector: str = '[data-testid="size-btn-prod-101-M"]',
     ) -> Dict[str, Any]:
         """
         Custom asynchronous state polling using an in-browser DOM predicate.
@@ -105,6 +106,7 @@ class AsyncDOMStatePoller:
         directly within the V8 animation frame, ensuring reaction delta is strictly < 100ms.
         """
         t0 = time.perf_counter()
+        selector_json = button_selector.replace("'", "\\'")
         predicate_js = f"""() => {{
             const c = document.querySelector('{self.container_selector}');
             if (!c) return false;
@@ -115,7 +117,7 @@ class AsyncDOMStatePoller:
                 const ev = window.__FRUGAL_DIAGNOSTICS__?.find(x => x.event === 'skeleton:removed');
                 const now = performance.now();
                 const disappearedEpoch = ev ? ev.epoch : now;
-                const btn = document.querySelector('[data-testid="size-btn-prod-101-M"]');
+                const btn = document.querySelector('{selector_json}');
                 return {{
                     btn: btn,
                     disappearedEpoch: disappearedEpoch,

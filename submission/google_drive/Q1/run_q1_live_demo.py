@@ -2,15 +2,18 @@
 Standalone Live Video Demonstration Runner for Q1:
 UI Race Conditions, Structural DOM Drift, Circuit Breaker Recovery, and Wire-Level Cart Defense.
 
-Designed specifically for visible screen recording during evaluation walkthroughs:
-  - Launches a visible headed Chromium browser (headless=False, NO global slow_mo).
+Designed for effortless single-take side-by-side recording on Windows laptops:
+  - Positions a visible headed Chromium window on the right half of the screen
+    (headless=False, NO global slow_mo) so the left-side Terminal stays visible.
+  - Targets Size 'L' (changing visually from default 'M' -> 'L') on prod-101 so
+    Circuit Breaker recovery produces an unmistakable visual UI state update.
   - Reuses FrugalMart FastAPI app, AsyncDOMStatePoller, and CircuitBreaker modules.
-  - Preserves exact < 100ms race-condition timing without artificial slowdowns before interaction.
-  - Separately measures element handle acquisition latency and interaction initiation latency.
-  - Inserts brief observation pauses AFTER predicate verification so each state can be narrated live.
+  - Preserves exact < 100ms race-condition timing with zero pauses between skeleton
+    disappearance, double-click initiation, structural drift, and recovery.
+  - Supports `--recording-mode` for presenter-paced ENTER checkpoints between scenarios.
 
 Usage (from repository root):
-  .\\.venv\\Scripts\\python.exe Q1-UI-Automation\\run_q1_live_demo.py
+  .\\.venv\\Scripts\\python.exe Q1-UI-Automation\\run_q1_live_demo.py --recording-mode
 """
 
 import argparse
@@ -39,6 +42,11 @@ SERVER_HOST = "127.0.0.1"
 SERVER_PORT = 8000
 BASE_URL = f"http://{SERVER_HOST}:{SERVER_PORT}"
 
+TARGET_PRODUCT_ID = "prod-101"
+TARGET_SIZE = "L"
+TARGET_SIZE_SELECTOR = f'[data-testid="size-btn-{TARGET_PRODUCT_ID}-{TARGET_SIZE}"]'
+TARGET_CART_ITEM_ID = f"cart-{TARGET_PRODUCT_ID}-{TARGET_SIZE}"
+
 
 class DemoServerThread(threading.Thread):
     """Runs FrugalMart FastAPI app locally when no external server is already listening."""
@@ -60,7 +68,7 @@ def ensure_server_running() -> Optional[DemoServerThread]:
     try:
         resp = requests.get(f"{BASE_URL}/api/health", timeout=0.5)
         if resp.status_code == 200:
-            print(f"[Server] Reusing active FrugalMart instance at {BASE_URL}")
+            log(f"[Server] Reusing active FrugalMart instance at {BASE_URL}")
             return None
     except Exception:
         pass
@@ -73,7 +81,7 @@ def ensure_server_running() -> Optional[DemoServerThread]:
         try:
             resp = requests.get(f"{BASE_URL}/api/health", timeout=0.5)
             if resp.status_code == 200:
-                print(f"[Server] Started FrugalMart sandbox server at {BASE_URL}")
+                log(f"[Server] Started FrugalMart sandbox server at {BASE_URL}")
                 return server_thread
         except Exception:
             time.sleep(0.15)
@@ -81,25 +89,62 @@ def ensure_server_running() -> Optional[DemoServerThread]:
     raise RuntimeError("Timed out waiting for FrugalMart sandbox server startup.")
 
 
+def log(message: str = ""):
+    print(message, flush=True)
+
+
 def print_banner(step_title: str):
-    print("\n" + "=" * 74)
-    print(f"  {step_title}")
-    print("=" * 74)
+    log("\n" + "=" * 66)
+    log(f"  {step_title}")
+    log("=" * 66)
 
 
-async def run_live_demonstration(step_pause: float, hold_seconds: float, wait_for_enter: bool):
+async def checkpoint_pause(
+    checkpoint_label: str,
+    next_action: str,
+    recording_mode: bool,
+    step_pause: float,
+):
+    """Pauses cleanly after a verified state for presenter narration."""
+    if recording_mode:
+        log(f"\n>>> [CHECKPOINT: {checkpoint_label}] Press ENTER to {next_action}...")
+        await asyncio.to_thread(input)
+    else:
+        log(f"[Demo Pause] Observing {checkpoint_label} for {step_pause:.1f}s...")
+        await asyncio.sleep(step_pause)
+
+
+async def run_live_demonstration(
+    recording_mode: bool,
+    step_pause: float,
+    hold_seconds: float,
+    wait_for_enter: bool,
+    browser_zoom: float,
+):
     server_thread = ensure_server_running()
     requests.post(f"{BASE_URL}/api/cart/reset", timeout=2.0)
 
     try:
         async with async_playwright() as p:
-            print_banner("LAUNCHING VISIBLE HEADED CHROMIUM (NO GLOBAL slow_mo)")
+            print_banner("SIDE-BY-SIDE CHROMIUM LAUNCH (RIGHT HALF, NO slow_mo)")
+            # Sized for standard 1280x672 DPI-scaled Windows laptop working areas:
+            # Left half (x=0..540): Terminal/IDE | Right half (x=540..1280): Chromium
             browser = await p.chromium.launch(
                 headless=False,
-                args=["--window-size=1320,900"],
+                args=[
+                    "--window-position=540,0",
+                    "--window-size=740,672",
+                ],
             )
-            context = await browser.new_context(viewport={"width": 1280, "height": 820})
+            context = await browser.new_context(no_viewport=True)
             page = await context.new_page()
+
+            # Apply gentle presentation scaling inside live demo only so header +
+            # Row 1 Size Selector + Add to Cart + Cart Drawer fit cleanly on screen
+            await page.add_init_script(
+                f"document.addEventListener('DOMContentLoaded', () => {{ "
+                f"document.documentElement.style.zoom = '{browser_zoom}'; }});"
+            )
 
             poller = AsyncDOMStatePoller(container_selector="#product-catalog-container")
 
@@ -111,64 +156,73 @@ async def run_live_demonstration(step_pause: float, hold_seconds: float, wait_fo
             baseline_ready = await poller.poll_until_catalog_ready(page, timeout_seconds=10.0)
             cards_count = await page.locator(".product-card:not(.skeleton-card)").count()
             drift_pill_text = (await page.locator("#test-mode-drift-pill").text_content()).strip()
-            print(f"[Verified] Normal catalogue rendered in {baseline_ready['poll_duration_ms']:.1f} ms.")
-            print(f"[Verified] Visible product cards: {cards_count} | Header toggle: '{drift_pill_text}'")
-            print(f"[Demo Pause] Observing normal product catalogue for {step_pause:.1f}s...")
-            await asyncio.sleep(step_pause)
+            initial_size_text = (await page.locator(f"#preview-size-{TARGET_PRODUCT_ID}").text_content()).strip()
+            log(f"[Verified] Normal catalogue rendered in {baseline_ready['poll_duration_ms']:.1f} ms.")
+            log(f"[Verified] Cards: {cards_count} | Header: '{drift_pill_text}' | Hoodie default: '{initial_size_text}'")
+
+            await checkpoint_pause(
+                "1/7 Normal Catalogue",
+                "run Latency (3-6s) + Drift + Race Recovery",
+                recording_mode,
+                step_pause,
+            )
 
             # -----------------------------------------------------------------
-            # SCENARIO 2: Randomized 3000-6000ms Delay + Visible Skeletons
+            # SCENARIO 2 & 3 (CONTINUOUS TIMING-CRITICAL BLOCK):
+            # 3000-6000ms Delay -> Skeletons -> Drift -> <100ms DblClick -> Circuit Breaker
+            # Zero manual pauses are inserted anywhere in this section!
             # -----------------------------------------------------------------
-            print_banner("SCENARIO 2: 3000-6000ms API LATENCY & VISIBLE SKELETON LOADING")
+            print_banner("SCENARIO 2: 3000-6000ms LATENCY & SKELETON PERSISTENCE")
             selected_delay_sec = round(random.uniform(3.2, 5.2), 3)
             selected_delay_ms = int(selected_delay_sec * 1000)
             route_stats = {"selected_delay_ms": selected_delay_ms, "actual_delay_ms": 0}
 
             async def inject_catalog_latency(route):
                 t_start = time.perf_counter()
-                print(f"[Network Proxy] Intercepted {route.request.url}")
-                print(f"[Network Proxy] Injecting randomized delay: {selected_delay_ms} ms...")
+                log(f"[Network Proxy] Intercepted {route.request.url}")
+                log(f"[Network Proxy] Injecting randomized delay: {selected_delay_ms} ms...")
                 await asyncio.sleep(selected_delay_sec)
                 route_stats["actual_delay_ms"] = int((time.perf_counter() - t_start) * 1000)
-                print(f"[Network Proxy] Delay elapsed ({route_stats['actual_delay_ms']} ms). Fulfilling /api/products.")
+                log(f"[Network Proxy] Delay elapsed ({route_stats['actual_delay_ms']} ms). Fulfilling route.")
                 await route.continue_()
 
             await page.route("**/api/products*", inject_catalog_latency)
 
             drift_url = f"{BASE_URL}/?drift=true&driftDelay=100"
-            print(f"[Navigation] Opening {drift_url} (Structural Drift ON, driftDelay=100ms)")
+            log(f"[Navigation] Opening {drift_url} (driftDelay=100ms)")
             await page.goto(drift_url, wait_until="domcontentloaded")
 
             active_pill = (await page.locator("#test-mode-drift-pill").text_content()).strip()
-            print(f"[UI State] Header badge now shows: '{active_pill}'")
-            print("[Async Poller] Sampling DOM to verify aria-busy='true' and 8 visible skeleton cards...")
+            log(f"[UI State] Header badge now shows: '{active_pill}'")
+            log("[Async Poller] Sampling DOM for aria-busy='true' & 8 pulsing skeletons...")
 
             persistence = await poller.assert_loading_persistence(
                 page, duration_seconds=1.5, interval_seconds=0.05
             )
-            print(
+            log(
                 f"[Verified] Skeleton layout persisted across {persistence['samples_taken']} samples "
                 f"({persistence['duration_measured_ms']:.1f} ms elapsed)."
             )
 
-            # -----------------------------------------------------------------
-            # SCENARIO 3: Structural Drift + <100ms Double-Click + Circuit Breaker
-            # -----------------------------------------------------------------
-            print_banner("SCENARIO 3: STRUCTURAL DRIFT, RAPID DOUBLE-CLICK & CIRCUIT BREAKER")
-            ready_result = await poller.poll_until_catalog_ready_with_handle(page, timeout_seconds=12.0)
+            print_banner("SCENARIO 3: STRUCTURAL DRIFT, <100ms RACE & CIRCUIT BREAKER")
+            ready_result = await poller.poll_until_catalog_ready_with_handle(
+                page,
+                timeout_seconds=12.0,
+                button_selector=TARGET_SIZE_SELECTOR,
+            )
             t_handle_acquired = time.perf_counter()
 
             timing_data = ready_result["timing_data"]
             handle_acquisition_delta_ms = timing_data["deltaMs"]
             stale_btn_handle = ready_result["element_handle"]
-            assert stale_btn_handle is not None, "Expected size button element handle"
+            assert stale_btn_handle is not None, f"Expected element handle for {TARGET_SIZE_SELECTOR}"
             assert handle_acquisition_delta_ms < 100.0, (
                 f"Handle acquisition took {handle_acquisition_delta_ms:.2f}ms (expected < 100ms)"
             )
 
-            print(
-                f"[Timing] Element handle acquired in {handle_acquisition_delta_ms:.2f} ms "
-                f"after skeleton removal (requirement: < 100.00 ms)."
+            log(
+                f"[Timing] Size '{TARGET_SIZE}' handle acquired in {handle_acquisition_delta_ms:.2f} ms "
+                f"after skeleton removal (< 100.00 ms)."
             )
 
             cb = CircuitBreaker(
@@ -187,19 +241,19 @@ async def run_live_demonstration(step_pause: float, hold_seconds: float, wait_fo
                 attempt_counter += 1
                 if attempt_counter == 1:
                     interaction_init_ms = (time.perf_counter() - t_handle_acquired) * 1000.0
-                    print(
-                        f"[Timing] Rapid double-click initiated {interaction_init_ms:.2f} ms "
-                        f"after handle acquisition (Attempt #{attempt_counter})."
+                    log(
+                        f"[Timing] Rapid dblclick on Size '{TARGET_SIZE}' initiated "
+                        f"{interaction_init_ms:.2f} ms after handle ready (Attempt #1)."
                     )
                 else:
-                    print(f"[Circuit Breaker] Executing recovery double-click on fresh element (Attempt #{attempt_counter})...")
+                    log(f"[Circuit Breaker] Recovery dblclick on fresh Size '{TARGET_SIZE}' (Attempt #{attempt_counter})...")
                 await btn_element.dblclick(timeout=1000)
                 return True
 
             async def fresh_element_resolver():
-                print("[Circuit Breaker] HALF_OPEN: Re-querying DOM for fresh [data-testid='size-btn-prod-101-M']...")
+                log(f"[Circuit Breaker] HALF_OPEN: Re-querying fresh {TARGET_SIZE_SELECTOR}...")
                 return await page.wait_for_selector(
-                    '[data-testid="size-btn-prod-101-M"]',
+                    TARGET_SIZE_SELECTOR,
                     state="visible",
                     timeout=3000,
                 )
@@ -208,7 +262,7 @@ async def run_live_demonstration(step_pause: float, hold_seconds: float, wait_fo
                 action=select_size_action,
                 resolver=fresh_element_resolver,
                 initial_target=stale_btn_handle,
-                action_name="Double-Click Size Selector 'M'",
+                action_name=f"Double-Click Size Selector '{TARGET_SIZE}'",
             )
             assert recovered is True, "Circuit breaker recovery failed"
 
@@ -216,50 +270,60 @@ async def run_live_demonstration(step_pause: float, hold_seconds: float, wait_fo
 
             cb_summary = cb.get_summary()
             states_visited = [entry["new_state"] for entry in cb_summary["history"]]
-            print("\n[Circuit Breaker Telemetry Log]")
+            log("\n[Circuit Breaker Telemetry Log]")
             for entry in cb_summary["history"]:
                 meta = entry.get("metadata", {})
                 err_msg = meta.get("exception_message")
-                extra = f" | Error: {err_msg}" if err_msg else ""
-                print(
-                    f"  -> State: {entry['new_state']:9s} | Reason: {entry['reason']}{extra}"
-                )
+                extra = f"\n     Error: {err_msg}" if err_msg else ""
+                log(f"  -> {entry['new_state']:9s} | {entry['reason']}{extra}")
 
             assert CircuitState.OPEN.value in states_visited, "Expected CircuitBreaker to trip OPEN on DOM detachment"
             assert CircuitState.HALF_OPEN.value in states_visited, "Expected HALF_OPEN trial recovery"
             assert cb_summary["current_state"] == CircuitState.CLOSED.value
 
-            preview_text = (await page.locator("#preview-size-prod-101").text_content()).strip()
-            assert "Size: M" in preview_text
-            print(f"[Verified] Genuine detachment caught -> Recovered -> UI shows '{preview_text}'")
-            print(f"[Verified] Total transition path: {' -> '.join(states_visited)}")
-            print(f"[Demo Pause] Observing recovered size selection for {step_pause:.1f}s...")
-            await asyncio.sleep(step_pause)
+            preview_text = (await page.locator(f"#preview-size-{TARGET_PRODUCT_ID}").text_content()).strip()
+            assert f"Size: {TARGET_SIZE}" in preview_text, f"Expected 'Size: {TARGET_SIZE}', got '{preview_text}'"
+            log(f"[Verified] UI visibly updated from 'Size: M' -> '{preview_text}'")
+            log(f"[Verified] Transition path: {' -> '.join(states_visited)}")
+
+            await checkpoint_pause(
+                "2/7 Latency + Race Recovery (Size: L)",
+                "add Size 'L' hoodie to Cart",
+                recording_mode,
+                step_pause,
+            )
 
             # -----------------------------------------------------------------
-            # SCENARIO 4: Successful Product Addition to Cart
+            # SCENARIO 4: Valid Cart Containing One Product (Size L)
             # -----------------------------------------------------------------
-            print_banner("SCENARIO 4: ADDING RECOVERED PRODUCT TO CART")
-            await page.click('[data-testid="add-to-cart-btn-prod-101"]')
+            print_banner("SCENARIO 4: ADDING RECOVERED SIZE 'L' PRODUCT TO CART")
+            await page.click(f'[data-testid="add-to-cart-btn-{TARGET_PRODUCT_ID}"]')
             await page.wait_for_selector("#cart-drawer-backdrop.open", timeout=4000)
-            cart_item = page.locator('[data-testid="cart-item-cart-prod-101-M"]')
+            cart_item = page.locator(f'[data-testid="cart-item-{TARGET_CART_ITEM_ID}"]')
             await cart_item.wait_for(state="visible", timeout=4000)
 
-            qty_el = page.locator('[data-testid="qty-value-cart-prod-101-M"]')
+            qty_el = page.locator(f'[data-testid="qty-value-{TARGET_CART_ITEM_ID}"]')
             subtotal_el = page.locator("#cart-subtotal-val")
             total_el = page.locator("#cart-total-val")
 
             initial_qty = (await qty_el.text_content()).strip()
             initial_sub = (await subtotal_el.text_content()).strip()
+            size_tag_text = (await cart_item.locator(".item-size-tag").text_content()).strip()
             assert initial_qty == "1" and "2,499" in initial_sub
-            print(f"[Verified] Cart Drawer opened: Classic Oversized Heavyweight Hoodie (M) | Qty={initial_qty} | Subtotal={initial_sub}")
-            print(f"[Demo Pause] Observing valid Cart Drawer before wire corruption for {step_pause:.1f}s...")
-            await asyncio.sleep(step_pause)
+            assert TARGET_SIZE in size_tag_text
+            log(f"[Verified] Cart Drawer: Hoodie ({size_tag_text}) | Qty={initial_qty} | Subtotal={initial_sub}")
+
+            await checkpoint_pause(
+                "3/7 Valid Cart (1 Product, Size L)",
+                "inject Fractional Quantity (2.5) corruption",
+                recording_mode,
+                step_pause,
+            )
 
             # -----------------------------------------------------------------
-            # SCENARIO 5: Fractional Quantity Corruption (2.5) + Error Banner
+            # SCENARIO 5: Fractional Quantity Corruption (2.5) & Error Banner
             # -----------------------------------------------------------------
-            print_banner("SCENARIO 5: FRACTIONAL QUANTITY CORRUPTION (2.5) & ERROR BANNER")
+            print_banner("SCENARIO 5: FRACTIONAL QUANTITY CORRUPTION (2.5)")
 
             async def inject_fractional_corruption(route):
                 if route.request.method != "PUT":
@@ -269,7 +333,7 @@ async def run_live_demonstration(step_pause: float, hold_seconds: float, wait_fo
                 orig_body = await response.json()
                 corrupted_body = copy.deepcopy(orig_body)
                 corrupted_body["items"][0]["quantity"] = 2.5
-                print("[Network Proxy] Intercepted PUT /quantity -> Corrupted quantity from 2 to 2.5 on wire.")
+                log("[Network Proxy] Intercepted PUT /quantity -> Corrupted qty 2 -> 2.5 on wire.")
                 await route.fulfill(
                     status=response.status,
                     headers=response.headers,
@@ -277,7 +341,7 @@ async def run_live_demonstration(step_pause: float, hold_seconds: float, wait_fo
                 )
 
             await page.route("**/api/cart/items/*/quantity", inject_fractional_corruption)
-            await page.click('[data-testid="qty-increment-cart-prod-101-M"]')
+            await page.click(f'[data-testid="qty-increment-{TARGET_CART_ITEM_ID}"]')
 
             error_banner = page.locator("#cart-error-banner")
             await error_banner.wait_for(state="visible", timeout=5000)
@@ -288,16 +352,21 @@ async def run_live_demonstration(step_pause: float, hold_seconds: float, wait_fo
 
             assert retained_qty == "1" and "2,499" in retained_sub
             assert backend_cart["items"][0]["quantity"] == 2
-            print(f"[UI Alert Visible] #cart-error-banner: {banner_text}")
-            print(f"[State Preserved] Frontend retained last valid state: Qty={retained_qty}, Subtotal={retained_sub}")
-            print(f"[Divergence] Authoritative Server Qty={backend_cart['items'][0]['quantity']} vs Protected UI Qty={retained_qty}")
-            print(f"[Demo Pause] Observing visible Integrity Error Banner for {step_pause + 1.0:.1f}s...")
-            await asyncio.sleep(step_pause + 1.0)
+            log(f"[UI Alert Visible] {banner_text}")
+            log(f"[State Preserved] Frontend retained valid state: Qty={retained_qty}, Subtotal={retained_sub}")
+            log(f"[Divergence] Authoritative Server Qty={backend_cart['items'][0]['quantity']} vs Protected UI Qty={retained_qty}")
+
+            await checkpoint_pause(
+                "4/7 Fractional 2.5 Corruption & Error Banner",
+                "click 'Reconcile Cart'",
+                recording_mode,
+                step_pause + 1.0,
+            )
 
             # -----------------------------------------------------------------
             # SCENARIO 6: Successful Cart Reconciliation
             # -----------------------------------------------------------------
-            print_banner("SCENARIO 6: ONE-CLICK CART RECONCILIATION WITH SERVER TRUTH")
+            print_banner("SCENARIO 6: ONE-CLICK CART RECONCILIATION")
             await page.unroute("**/api/cart/items/*/quantity")
             await page.click('[data-testid="reconcile-cart-btn"]')
             await page.wait_for_function(
@@ -309,14 +378,19 @@ async def run_live_demonstration(step_pause: float, hold_seconds: float, wait_fo
             reconciled_sub = (await subtotal_el.text_content()).strip()
             reconciled_tot = (await total_el.text_content()).strip()
             assert reconciled_qty == "2" and "4,998" in reconciled_sub
-            print(f"[Verified] Error banner dismissed. Frontend synced: Qty={reconciled_qty} | Subtotal={reconciled_sub} | Total={reconciled_tot}")
-            print(f"[Demo Pause] Observing reconciled cart state for {step_pause:.1f}s...")
-            await asyncio.sleep(step_pause)
+            log(f"[Verified] Banner dismissed. Frontend synced: Qty={reconciled_qty} | Subtotal={reconciled_sub} | Total={reconciled_tot}")
+
+            await checkpoint_pause(
+                "5/7 Successful Cart Reconciliation",
+                "inject Price Mismatch (99,999) corruption",
+                recording_mode,
+                step_pause,
+            )
 
             # -----------------------------------------------------------------
-            # SCENARIO 7: Mismatched Price Corruption (99,999) & Rejection
+            # SCENARIO 7: Mismatched Price Corruption (99,999) & Error Banner
             # -----------------------------------------------------------------
-            print_banner("SCENARIO 7: MISMATCHED PRICE CORRUPTION (99,999) & VISIBLE REJECTION")
+            print_banner("SCENARIO 7: PRICE MISMATCH CORRUPTION (99,999) & REJECTION")
 
             async def inject_price_corruption(route):
                 if route.request.method != "PUT":
@@ -328,7 +402,7 @@ async def run_live_demonstration(step_pause: float, hold_seconds: float, wait_fo
                 corrupted_body["items"][0]["total"] = 99999
                 corrupted_body["subtotal"] = 99999
                 corrupted_body["total"] = 99999
-                print("[Network Proxy] Intercepted PUT /quantity -> Corrupted line total/subtotal/total to 99999.")
+                log("[Network Proxy] Intercepted PUT /quantity -> Corrupted totals to 99999 on wire.")
                 await route.fulfill(
                     status=response.status,
                     headers=response.headers,
@@ -336,68 +410,97 @@ async def run_live_demonstration(step_pause: float, hold_seconds: float, wait_fo
                 )
 
             await page.route("**/api/cart/items/*/quantity", inject_price_corruption)
-            await page.click('[data-testid="qty-increment-cart-prod-101-M"]')
+            await page.click(f'[data-testid="qty-increment-{TARGET_CART_ITEM_ID}"]')
 
             await error_banner.wait_for(state="visible", timeout=5000)
             price_banner_text = " ".join((await error_banner.text_content()).split())
             final_qty = (await qty_el.text_content()).strip()
             final_sub = (await subtotal_el.text_content()).strip()
-            item_total_text = (await page.locator('[data-testid="cart-item-total-cart-prod-101-M"]').text_content()).strip()
+            item_total_text = (await page.locator(f'[data-testid="cart-item-total-{TARGET_CART_ITEM_ID}"]').text_content()).strip()
 
             assert "99,999" not in item_total_text and "99999" not in item_total_text
             assert "99,999" not in final_sub and "99999" not in final_sub
             assert final_qty == "2" and "4,998" in final_sub
 
-            print(f"[UI Alert Visible] #cart-error-banner: {price_banner_text}")
-            print(f"[Verified] Malicious price 99,999 blocked! UI retained Qty={final_qty}, Subtotal={final_sub}")
+            log(f"[UI Alert Visible] {price_banner_text}")
+            log(f"[Verified] Malicious 99,999 blocked! UI retained Qty={final_qty}, Subtotal={final_sub}")
 
+            await checkpoint_pause(
+                "6/7 Price 99,999 Corruption & Error Banner",
+                "display Final Execution Summary",
+                recording_mode,
+                step_pause,
+            )
+
+            # -----------------------------------------------------------------
+            # CHECKPOINT 7: Final Execution Summary
+            # -----------------------------------------------------------------
             print_banner("Q1 LIVE DEMONSTRATION SUMMARY")
-            print(f"  1. Product API Delay Injected  : {route_stats['selected_delay_ms']} ms (Actual: {route_stats['actual_delay_ms']} ms)")
-            print(f"  2. Skeleton Persistence        : {persistence['samples_taken']} verified samples (aria-busy='true')")
-            print(f"  3. Handle Acquisition Delta    : {handle_acquisition_delta_ms:.2f} ms (< 100 ms)")
-            print(f"  4. Interaction Initiation      : {interaction_init_ms:.2f} ms after handle ready")
-            print(f"  5. Circuit Breaker Transitions : {' -> '.join(states_visited)}")
-            print(f"  6. Fractional 2.5 Corruption   : Blocked via #cart-error-banner (State held at Qty=1)")
-            print(f"  7. Cart Reconciliation         : Synced cleanly to Qty=2 (₹4,998)")
-            print(f"  8. Price 99,999 Corruption     : Blocked via #cart-error-banner (State held at Qty=2)")
+            log(f"  1. Product API Delay     : {route_stats['selected_delay_ms']} ms (Actual: {route_stats['actual_delay_ms']} ms)")
+            log(f"  2. Skeleton Persistence  : {persistence['samples_taken']} samples (aria-busy='true')")
+            log(f"  3. Size '{TARGET_SIZE}' Handle Delta : {handle_acquisition_delta_ms:.2f} ms (< 100 ms)")
+            log(f"  4. Click Init Delta      : {interaction_init_ms:.2f} ms after handle ready")
+            log(f"  5. Circuit Breaker Path  : {' -> '.join(states_visited)}")
+            log(f"  6. UI Size Recovery      : Size: M -> Size: {TARGET_SIZE} (Visible)")
+            log(f"  7. Fractional 2.5 Block  : Error banner shown (UI held at Qty=1)")
+            log(f"  8. Cart Reconciliation   : Synced cleanly to Qty=2 (₹4,998)")
+            log(f"  9. Price 99,999 Block    : Error banner shown (UI held at Qty=2)")
 
-            if wait_for_enter:
-                print("\n[Live Hold] Browser kept open. Press ENTER in this terminal to close browser and exit...")
+            if recording_mode or wait_for_enter:
+                log("\n>>> [CHECKPOINT: 7/7 Final Execution Summary] Press ENTER to close browser and exit...")
                 await asyncio.to_thread(input)
             else:
-                print(f"\n[Final Observation] Keeping browser visible for {hold_seconds:.1f}s...")
+                log(f"\n[Final Observation] Keeping browser visible for {hold_seconds:.1f}s...")
                 await asyncio.sleep(hold_seconds)
 
             await browser.close()
     finally:
         if server_thread is not None:
             server_thread.stop()
-        print("\n[Done] FrugalMart Q1 live demonstration completed cleanly.")
+        log("\n[Done] FrugalMart Q1 live demonstration completed cleanly.")
 
 
 def main():
     parser = argparse.ArgumentParser(description="Run FrugalMart Q1 visible live browser demonstration.")
     parser.add_argument(
+        "--recording-mode",
+        action="store_true",
+        help="Pause at each verified observation checkpoint and wait for ENTER before continuing.",
+    )
+    parser.add_argument(
         "--step-pause",
         type=float,
         default=2.5,
-        help="Seconds to pause for voiceover narration after verifying each state (default: 2.5).",
+        help="Seconds to pause per step when --recording-mode is disabled (default: 2.5).",
     )
     parser.add_argument(
         "--hold-seconds",
         type=float,
         default=6.0,
-        help="Seconds to keep browser open on final result before closing (default: 6.0).",
+        help="Seconds to keep browser open on final result when not waiting for ENTER (default: 6.0).",
     )
     parser.add_argument(
         "--wait-for-enter",
         action="store_true",
-        help="Hold browser open indefinitely at the end until ENTER is pressed in terminal.",
+        help="Hold browser open on final summary until ENTER is pressed.",
+    )
+    parser.add_argument(
+        "--zoom",
+        type=float,
+        default=0.72,
+        help="CSS zoom inside headed demo window so side-by-side layout shows full cards & cart (default: 0.72).",
     )
     args = parser.parse_args()
-    asyncio.run(run_live_demonstration(args.step_pause, args.hold_seconds, args.wait_for_enter))
+    asyncio.run(
+        run_live_demonstration(
+            recording_mode=args.recording_mode,
+            step_pause=args.step_pause,
+            hold_seconds=args.hold_seconds,
+            wait_for_enter=args.wait_for_enter,
+            browser_zoom=args.zoom,
+        )
+    )
 
 
 if __name__ == "__main__":
     main()
-
