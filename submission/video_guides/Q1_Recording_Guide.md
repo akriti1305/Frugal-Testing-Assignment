@@ -2,64 +2,71 @@
 
 **Task:** Q1 — UI Race Conditions & Multi-Modal Visual Regressions  
 **Target Duration:** 2 to 3 minutes  
-**Format:** Screen recording with voiceover (Loom, OBS, or QuickTime)  
+**Format:** Screen recording with voiceover (Loom, OBS, or Windows Snipping Tool / Game Bar)  
 **Required Windows to Display:**
-1. **Terminal / Output Window:** Running the automated pytest suite and observing live server logs.
-2. **IDE / Source Code:** Highlighting key functions in `circuit_breaker.py`, `async_poller.py`, and `test_q1_race_conditions.py`.
-3. **Browser / Web App:** Displaying FrugalMart UI at `http://127.0.0.1:8000/` showing skeleton loading and cart error boundary.
+1. **Live Headed Browser Window:** Automatically launched by `run_q1_live_demo.py` displaying FrugalMart (`http://127.0.0.1:8000`) in real time.
+2. **Terminal / Output Window:** Running `run_q1_live_demo.py` and the full `pytest` regression suite, showing latency metrics, `< 100ms` timing, and Circuit Breaker state transitions.
+3. **IDE / Source Code:** Briefly highlighting `async_poller.py`, `circuit_breaker.py`, `catalog.js`, and `cart.js`.
 
 ---
 
 ## 1. Setup Instructions Before Recording
 
-1. Open VS Code / Antigravity with `Frugal-Testing-Assignment` workspace.
-2. Open two split terminal panes:
-   - **Terminal 1 (Backend Sandbox Server):**
+1. Open Antigravity / VS Code with the `Frugal-Testing-Assignment` workspace.
+2. Open a PowerShell terminal at the repository root:
+   - **Live Visual Demo Command (Recommended for Video Walkthrough):**
      ```powershell
      cd "D:\Frugal Testing\Frugal-Testing-Assignment"
-     .\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir Q1-UI-Automation --host 127.0.0.1 --port 8000
+     .\.venv\Scripts\python.exe Q1-UI-Automation\run_q1_live_demo.py
      ```
-   - **Terminal 2 (Test Execution):**
-     ```bash
-     .venv\Scripts\activate
-     pytest Q1-UI-Automation/tests -v
+     *(Tip: Pass `--wait-for-enter` if you want the browser to stay open indefinitely on the final result until you press Enter, or `--step-pause 3.5` for extra narration time between scenarios.)*
+   - **Full Automated Regression Suite Command (Headless Pytest Verification):**
+     ```powershell
+     cd "D:\Frugal Testing\Frugal-Testing-Assignment"
+     .\.venv\Scripts\pytest.exe Q1-UI-Automation\tests -v
      ```
-3. Open files in editor tabs:
-   - `Q1-UI-Automation/app/static/js/cart.js`
-   - `Q1-UI-Automation/circuit_breaker.py`
+3. Arrange your screen so the terminal sits on one side (or bottom) and the headed Chromium window opens cleanly next to it.
+4. Keep these source files open in IDE tabs for a quick architectural overview:
    - `Q1-UI-Automation/async_poller.py`
-   - `Q1-UI-Automation/tests/test_q1_race_conditions.py`
+   - `Q1-UI-Automation/circuit_breaker.py`
+   - `Q1-UI-Automation/app/static/js/catalog.js`
+   - `Q1-UI-Automation/app/static/js/cart.js`
+   - `Q1-UI-Automation/tests/test_q1_race_and_circuit_breaker.py`
 
 ---
 
-## 2. Minute-by-Minute Speaking Script
+## 2. Live Demonstration Sequence (Show & Speak Script)
 
-### [0:00 - 0:45] Introduction & The Latency Fragility Challenge
-> *"Hello! In this video, I will demonstrate our technical solution for Question 1: UI Race Conditions and Multi-Modal Visual Regressions in our local e-commerce sandbox, FrugalMart.*
-> 
-> *The challenge here is that under real-world network conditions, asynchronous API responses experience unpredictable latency (3000 to 6000 milliseconds). If an application lacks robust state management, rapid user interactions—such as selecting product sizes within 100 milliseconds of skeleton loading disappearance—cause microsecond race conditions and unhandled DOM detachment exceptions.*
-> 
-> *Here in `app/main.py`, we created a full-featured fashion e-commerce sandbox with skeleton loading animations, responsive grids, and an accessible shopping cart."*
+Run `.\.venv\Scripts\python.exe Q1-UI-Automation\run_q1_live_demo.py` and narrate along as each scenario executes visibly in Chromium:
 
-### [0:45 - 1:30] Source Code Architecture & Key Innovations
-> *(Switch screen to IDE tabs)*  
-> *"To solve this, we engineered three core architectural mechanisms:*
-> 
-> *First, in `async_poller.py`, we built a 6-stage asynchronous DOM state poller that non-blockingly asserts `aria-busy="true"`, skeleton mounting, persistence during network delay, skeleton unmounting, product card population, and `aria-busy="false"`, completely eliminating brittle static sleeps.*
-> 
-> *Second, in `test_q1_race_conditions.py`, we enabled structural DOM drift using `?drift=true` and executed rapid double-clicks within 100 milliseconds. We successfully caught Playwright's genuine DOM detachment exception and proved that our poller recovers seamlessly.*
-> 
-> *Third, in `circuit_breaker.py` and `cart.js`, we implemented a stateful 3-state Circuit Breaker (`CLOSED`, `OPEN`, `HALF_OPEN`). When corrupted API payloads (such as floating-point quantities or price mismatches) or repeated 500 errors hit the frontend, the circuit trips to `OPEN`, immediately shielding the server and rendering an accessible `#cart-error-banner`."*
+### [0:00 - 0:25] Intro & Scenario 1 — Normal Product Catalogue
+- **What is visible on screen:** Headed Chromium opens `http://127.0.0.1:8000/`, displaying all 8 fashion product cards (`DRIFT: OFF`).
+- **What to say:**
+  > *"Hi! This is our Q1 demonstration for FrugalMart, our controlled fashion marketplace sandbox. Here you see the normal catalogue with 8 products and `DRIFT: OFF`. Note that our `pytest` suite runs headless (`headless=True`), so I am running `run_q1_live_demo.py` to demonstrate every fault-injection and recovery flow live in a visible Chromium window."*
 
-### [1:30 - 2:30] Live Execution & Verification
-> *(Switch screen to Terminal pane)*  
-> *"Now let's execute the complete Q1 test suite using pytest:*
-> 
-> `pytest Q1-UI-Automation/tests -v`
-> 
-> *(Watch all 12 tests execute and turn green)*  
-> 
-> *As you can see, all 12 automated tests pass deterministically! We observe the randomized network delay recorded at over 3,000ms, the rapid double-click executed in under 75 milliseconds, the deliberate DOM detachment caught and logged, the circuit breaker transitioning through `CLOSED`, `OPEN`, and `HALF_OPEN`, and the wire-level cart response mutation rejected cleanly.*
-> 
-> *All execution traces, video replays, and 12 high-resolution screenshots are stored in `Q1-UI-Automation/evidence/`. Thank you!"*
+### [0:25 - 0:50] Scenario 2 — 3000–6000 ms Latency Injection & Visible Skeleton Loading
+- **What is visible on screen:** Navigation to `/?drift=true&driftDelay=100`, header pill flips to `DRIFT: ON (Q1 Mode)`, and 8 shimmer skeleton cards pulse while `AsyncDOMStatePoller` samples `aria-busy="true"`.
+- **What to say:**
+  > *"Now Playwright intercepts `/api/products` and injects a randomized 3 to 6 second delay. Notice the visible animated skeleton cards—our custom `AsyncDOMStatePoller` continuously polls `aria-busy="true"` without using `time.sleep` or static waits."*
 
+### [0:50 - 1:25] Scenario 3 — Structural DOM Drift, `< 100ms` Double-Click & Circuit Breaker Recovery
+- **What is visible on screen:** Skeletons vanish, `prod-101` mounts and is silently re-rendered at 100 ms (`oldCard.replaceWith(freshCard)`), terminal logs genuine `Element is not attached to the DOM` failure and Circuit Breaker transitions (`CLOSED -> OPEN -> HALF_OPEN -> CLOSED`), and UI recovers to `Size: M`.
+- **What to say:**
+  > *"The moment skeletons disappear, our poller acquires the size button handle within a few milliseconds—strictly under 100 ms—and fires a rapid double-click with zero `slow_mo`. Because `?drift=true` replaced the DOM card at 100 ms, Playwright throws a genuine `Element is not attached to the DOM` error. Look at the terminal: our `CircuitBreaker` trips from `CLOSED` to `OPEN`, transitions to `HALF_OPEN`, resolves a fresh handle, retries cleanly, and recovers `Size: M`."*
+
+### [1:25 - 1:50] Scenarios 4 & 5 — Cart Addition & Fractional Quantity (`2.5`) Corruption
+- **What is visible on screen:** Cart drawer opens with `Qty: 1` (`₹2,499`). Incrementing triggers wire-level interception corrupting quantity to `2.5`. Red `#cart-error-banner` alert visibly mounts while Cart Qty stays `1`.
+- **What to say:**
+  > *"After adding the hoodie (`Qty: 1`, `₹2,499`), we click increment and intercept the `PUT /quantity` response, mutating `quantity` from `2` to a corrupt fractional `2.5`. Immediately, `cart.js` rejects the non-integer payload, mounts the accessible `#cart-error-banner`, and preserves the last valid UI state at `Qty: 1` while the server holds `2`."*
+
+### [1:50 - 2:15] Scenario 6 — One-Click Cart Reconciliation
+- **What is visible on screen:** Script clicks `Reconcile Cart`, red error banner disappears, and cart updates cleanly to `Qty: 2` (`₹4,998`).
+- **What to say:**
+  > *"Clicking `Reconcile Cart` queries authoritative server truth from `/api/cart`, dismisses the error banner, and synchronizes the UI cleanly to `Qty: 2` and `₹4,998`."*
+
+### [2:15 - 2:45] Scenario 7 — Mismatched Price (`99,999`) Corruption & Full Regression Check
+- **What is visible on screen:** Next increment corrupts line total and subtotal to `99999`; `#cart-error-banner` rejects `"Line-item calculation mismatch"`, `99,999` never enters the DOM, and Qty remains `2`.
+- **What to say:**
+  > *"Finally, we inject a malicious pricing mismatch of `99,999` while keeping integer quantity valid. The client-side math validator catches the mismatch, shows the alert banner, and prevents `99,999` from ever rendering."*
+  > *(Optionally run `pytest Q1-UI-Automation\tests -v` in terminal or summarize)*
+  > *"All 12 automated tests in `Q1-UI-Automation/tests` pass, and every trace and screenshot is saved in `Q1-UI-Automation/evidence/`. Thank you!"*

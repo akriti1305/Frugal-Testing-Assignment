@@ -256,8 +256,11 @@ All evidence is preserved in both `Q1-UI-Automation/evidence/` and the root `evi
 cd "D:\Frugal Testing\Frugal-Testing-Assignment"
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir Q1-UI-Automation --host 127.0.0.1 --port 8000
 
-# 2. Run the entire Q1 test suite (all 12 tests):
-pytest Q1-UI-Automation/tests -v -s
+# 2. Launch the visible headed live demonstration (ideal for video walkthroughs):
+.\.venv\Scripts\python.exe Q1-UI-Automation\run_q1_live_demo.py
+
+# 3. Run the entire Q1 test suite (all 12 automated tests, headless):
+.\.venv\Scripts\pytest.exe Q1-UI-Automation/tests -v -s
 
 # 2. Run the Cart Mutator and Fault Injection suite:
 pytest Q1-UI-Automation/tests/test_q1_cart_mutator.py -v -s
