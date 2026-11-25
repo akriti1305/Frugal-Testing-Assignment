@@ -25,6 +25,7 @@ import random
 import sys
 import threading
 import time
+import traceback
 from pathlib import Path
 from typing import Any, Dict, Optional
 
@@ -280,7 +281,31 @@ DEMO_UI_INIT_SCRIPT = r"""
     if (!body) return;
     let html = '';
 
-    if (!st.race && !st.cart && !st.reconcile) {
+    if (st.error) {
+      const e = st.error;
+      const runBtn = document.getElementById('q1-btn-run-race');
+      if (runBtn) {
+        runBtn.disabled = false;
+        runBtn.textContent = '⚡ Run Q1 Race Test';
+      }
+      const cartBtn = document.getElementById('q1-btn-run-cart-test');
+      if (cartBtn) {
+        cartBtn.disabled = false;
+        cartBtn.textContent = '🧪 Run Cart Integrity Test (2.5)';
+      }
+      html += `
+        <div class="q1-res-section" style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:0.55rem 0.65rem;">
+          <div class="q1-res-title" style="color:#991b1b;">
+            <span>Execution Error (${escapeHtml(e.command || 'Q1')})</span>
+            <span style="background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:999px;padding:0.05rem 0.45rem;font-size:0.7rem;font-weight:700;">${escapeHtml(e.type || 'ERROR')}</span>
+          </div>
+          <div class="q1-kv-grid">
+            <span class="q1-k">Message:</span><span class="q1-v-err">${escapeHtml(e.message || 'Unknown error')}</span>
+            <span class="q1-k">Trace:</span><span class="q1-v" style="font-size:0.7rem;">${escapeHtml((e.traceback || []).join(' | '))}</span>
+          </div>
+        </div>
+      `;
+    } else if (!st.race && !st.cart && !st.reconcile) {
       html = `<div style="color:#64748b;">
         <strong>Ready for live rehearsal:</strong><br/>
         1. Click <strong>DRIFT: OFF</strong> or <strong>Run Q1 Race Test</strong> in the header to execute Playwright latency (3–6s), async polling, and Circuit Breaker recovery.<br/>
@@ -522,11 +547,12 @@ async def execute_race_test(page, state_store: Dict[str, Any]):
     await page.route("**/api/products*", inject_catalog_latency)
 
     try:
-        drift_url = f"{BASE_URL}/?drift=true&driftDelay=100"
+        # 35ms drift delay matches ~40ms hydration timing so fresh <100ms handle collides reliably mid-dblclick
+        drift_url = f"{BASE_URL}/?drift=true&driftDelay=35"
         await page.goto(drift_url, wait_until="domcontentloaded")
 
         # Update collapsed badge while skeletons load cleanly
-        await push_panel_state(page, {**state_store, "status": "Polling Skeletons..."})
+        await push_panel_state(page, {**state_store, "status": "Polling Skeletons...", "error": None})
 
         persistence = await poller.assert_loading_persistence(
             page, duration_seconds=1.5, interval_seconds=0.05
@@ -575,30 +601,39 @@ async def execute_race_test(page, state_store: Dict[str, Any]):
             initial_target=stale_btn_handle,
             action_name=f"Double-Click Size '{TARGET_SIZE}'",
         )
-        assert recovered is True
+        assert recovered is True, "CircuitBreaker failed to complete recovered size selection"
     finally:
         await page.unroute("**/api/products*")
 
     cb_summary = cb.get_summary()
     states_visited = [entry["new_state"] for entry in cb_summary["history"]]
-    assert CircuitState.OPEN.value in states_visited
-    assert CircuitState.HALF_OPEN.value in states_visited
-    assert cb_summary["current_state"] == CircuitState.CLOSED.value
+    assert CircuitState.OPEN.value in states_visited, (
+        f"CircuitBreaker did not trip to OPEN (visited={states_visited}, "
+        f"handle_delta_ms={handle_delta_ms:.2f}, click_init_ms={click_init_ms:.2f})"
+    )
+    assert CircuitState.HALF_OPEN.value in states_visited, (
+        f"CircuitBreaker did not enter HALF_OPEN recovery (visited={states_visited})"
+    )
+    assert cb_summary["current_state"] == CircuitState.CLOSED.value, (
+        f"Expected CircuitBreaker CLOSED after recovery, got {cb_summary['current_state']}"
+    )
 
-    caught_err = "ElementHandle.dblclick: Element is not attached to the DOM"
+    caught_err = ""
     for entry in cb_summary["history"]:
         msg = entry.get("metadata", {}).get("exception_message")
         if msg:
             caught_err = msg
             break
+    assert caught_err, f"Expected captured transient DOM exception message in CircuitBreaker history: {cb_summary['history']}"
 
     preview_text = (await page.locator(f"#preview-size-{TARGET_PRODUCT_ID}").text_content()).strip()
-    assert f"Size: {TARGET_SIZE}" in preview_text
+    assert f"Size: {TARGET_SIZE}" in preview_text, f"Expected UI size preview 'Size: {TARGET_SIZE}', got '{preview_text}'"
 
     log(f"[Verified] Circuit Breaker path: {' -> '.join(states_visited)} | UI -> {preview_text}")
 
     state_store["collapsed"] = False
     state_store["status"] = "Race Recovery PASSED"
+    state_store["error"] = None
     state_store["race"] = {
         "verdict": "PASSED",
         "selected_delay_ms": route_stats["selected_delay_ms"],
@@ -647,7 +682,7 @@ async def execute_cart_integrity_test(page, state_store: Dict[str, Any]):
         error_banner = page.locator("#cart-error-banner")
         await error_banner.wait_for(state="visible", timeout=5000)
         banner_role = await error_banner.get_attribute("role")
-        assert banner_role == "alert"
+        assert banner_role == "alert", f"Expected #cart-error-banner role='alert', got {banner_role!r}"
 
         qty_el = page.locator(f'[data-testid="qty-value-{item_id}"]')
         subtotal_el = page.locator("#cart-subtotal-val")
@@ -655,11 +690,15 @@ async def execute_cart_integrity_test(page, state_store: Dict[str, Any]):
         retained_sub = (await subtotal_el.text_content()).strip()
 
         assert retained_qty == str(pre_qty), f"Expected preserved qty {pre_qty}, got {retained_qty}"
-        assert f"{pre_subtotal:,}" in retained_sub
+        assert f"{pre_subtotal:,}" in retained_sub, (
+            f"Expected preserved subtotal '{pre_subtotal:,}', got '{retained_sub}'"
+        )
 
         backend_after = requests.get(f"{BASE_URL}/api/cart", timeout=2.0).json()
         server_qty = backend_after["items"][0]["quantity"]
-        assert server_qty == corrupt_target_qty
+        assert server_qty == corrupt_target_qty, (
+            f"Expected backend qty {corrupt_target_qty} after server commit, got {server_qty}"
+        )
     finally:
         await page.unroute("**/api/cart/items/*/quantity")
 
@@ -668,6 +707,7 @@ async def execute_cart_integrity_test(page, state_store: Dict[str, Any]):
 
     state_store["collapsed"] = False
     state_store["status"] = "Cart Corruption Blocked"
+    state_store["error"] = None
     state_store["cart"] = {
         "verdict": "PASSED",
         "mutation": f"PUT /quantity wire mutated {server_qty} → 2.5",
@@ -694,11 +734,14 @@ async def verify_user_reconciliation(page, state_store: Dict[str, Any]):
         ui_qty = (await page.locator(f'[data-testid="qty-value-{item_id}"]').text_content()).strip()
         ui_sub = (await page.locator("#cart-subtotal-val").text_content()).strip()
 
-        assert ui_qty == str(item["quantity"])
+        assert ui_qty == str(item["quantity"]), (
+            f"Expected reconciled UI qty {item['quantity']}, got {ui_qty}"
+        )
         log(f"[Verified] Manual Reconcile Cart synced UI -> Qty={ui_qty}, Subtotal={ui_sub}")
 
         state_store["collapsed"] = False
         state_store["status"] = "All Q1 Checks PASSED"
+        state_store["error"] = None
         state_store["reconcile"] = {
             "verdict": "PASSED",
             "banner": "Dismissed cleanly",
@@ -719,6 +762,7 @@ async def run_interactive_demo():
         "race": None,
         "cart": None,
         "reconcile": None,
+        "error": None,
     }
     command_queue: asyncio.Queue[str] = asyncio.Queue()
     browser_closed = asyncio.Event()
@@ -777,13 +821,25 @@ async def run_interactive_demo():
                             "race": None,
                             "cart": None,
                             "reconcile": None,
+                            "error": None,
                         })
                         await page.goto(f"{BASE_URL}/", wait_until="domcontentloaded")
                         await poller.poll_until_catalog_ready(page, timeout_seconds=10.0)
                         await push_panel_state(page, state_store)
                 except Exception as exc:
-                    log(f"[Error] Command '{cmd}' failed: {exc}")
-                    state_store["status"] = f"Error: {exc}"
+                    err_type = type(exc).__name__
+                    err_msg = str(exc).strip() or repr(exc)
+                    tb_lines = traceback.format_exc().strip().splitlines()
+                    log(f"[Error] Command '{cmd}' failed ({err_type}): {err_msg}")
+                    log("\n".join(tb_lines))
+                    state_store["collapsed"] = False
+                    state_store["status"] = f"Error ({err_type})"
+                    state_store["error"] = {
+                        "command": cmd,
+                        "type": err_type,
+                        "message": err_msg,
+                        "traceback": tb_lines[-3:],
+                    }
                     await push_panel_state(page, state_store)
 
             if browser.is_connected():
