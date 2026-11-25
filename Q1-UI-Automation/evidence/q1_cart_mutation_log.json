@@ -107,8 +107,8 @@
     },
     {
       "test_case": "complete_sequential_q1_e2e_workflow",
-      "latency_ms": 4970,
-      "reaction_delta_ms": 57.8999999910593,
+      "latency_ms": 3541,
+      "reaction_delta_ms": 27.799999997019768,
       "circuit_breaker_transitions": [
         "CLOSED",
         "OPEN",

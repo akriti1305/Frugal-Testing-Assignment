@@ -256,8 +256,8 @@ All evidence is preserved in both `Q1-UI-Automation/evidence/` and the root `evi
 cd "D:\Frugal Testing\Frugal-Testing-Assignment"
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir Q1-UI-Automation --host 127.0.0.1 --port 8000
 
-# 2. Launch the visible headed live demonstration in interactive recording mode (side-by-side layout, ENTER checkpoints):
-.\.venv\Scripts\python.exe Q1-UI-Automation\run_q1_live_demo.py --recording-mode
+# 2. Launch the full-screen FrugalMart browser experience with in-browser Q1 controls:
+.\.venv\Scripts\python.exe Q1-UI-Automation\run_q1_live_demo.py
 
 # 3. Run the entire Q1 test suite (all 12 automated tests, headless):
 .\.venv\Scripts\pytest.exe Q1-UI-Automation/tests -v -s
